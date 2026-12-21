@@ -10,4 +10,6 @@
 
 - 두 칩 모두 "286 BIOS HI / Award Software" 재활용 스티커가 붙어 있음. 내용과는 무관.
 - 한 칩 뒷면에 `JL2764HS/177003 SINGAPORE` 표기, 한 칩 스티커에 "64" 수기.
-- 보드의 어느 소켓에서 나온 칩인지 (layout.html의 ROM-A / ROM-B 위치) 다시 확인 필요.
+- 소켓 위치 확인 완료 (layout.html 기준):
+  - ROM-A (보드 왼쪽, IC34 아래, 영상 회로 쪽) → `romA_2764.bin`
+  - ROM-B (보드 오른쪽, 크리스털 옆, CPU 쪽) → `romB_2764.bin`
