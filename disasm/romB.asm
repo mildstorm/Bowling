@@ -1,7 +1,7 @@
 ; Disassembly of rom\romB_27128.bin at base 0x0000 (linear sweep)
 ; Labels Lxxxx = jump/call targets inside this ROM.
 
-    0000  C3 68 00              JP 0x0068
+    0000  C3 68 00              JP 0x0068    ; RESET
 
     ; 0003-0037  empty (FF x 53)
 
@@ -10,7 +10,7 @@
     ; 003A-0067  empty (FF x 46)
 
 
-L0068:
+L0068:  ; === RESET ===
     0068  F3                    DI
     0069  31 F0 5F              LD SP,0x5ff0
     006C  AF                    XOR A
@@ -52,10 +52,10 @@ L00B4:
     00C1  32 F0 40              LD (0x40f0),A
 
 L00C4:
-    00C4  CD B0 01              CALL 0x01b0
+    00C4  CD B0 01              CALL 0x01b0    ; DRAW_MAIN_SCREEN
     00C7  CD 92 04              CALL 0x0492
     00CA  CD 1D 05              CALL 0x051d
-    00CD  CD 7E 05              CALL 0x057e
+    00CD  CD 7E 05              CALL 0x057e    ; SCAN_TABLE_SWITCHES
     00D0  3E FF                 LD A,0xff
     00D2  21 06 42              LD HL,0x4206
     00D5  77                    LD (HL),A
@@ -71,9 +71,9 @@ L00C4:
     00EB  3E FF                 LD A,0xff
     00ED  32 00 40              LD (0x4000),A
 
-L00F0:
-    00F0  CD F4 06              CALL 0x06f4
-    00F3  18 FB                 JR 0x00f0
+L00F0:  ; === MAIN_LOOP ===
+    00F0  CD F4 06              CALL 0x06f4    ; MENU
+    00F3  18 FB                 JR 0x00f0    ; MAIN_LOOP
 
 L00F5:  ; <- called x1
     00F5  3E 30                 LD A,0x30
@@ -200,7 +200,7 @@ L019A:  ; <- called x1
     01AE  7E                    LD A,(HL)
     01AF  C9                    RET
 
-L01B0:  ; <- called x2
+L01B0:  ; === DRAW_MAIN_SCREEN ===  ; <- called x2
     01B0  CD 2C 01              CALL 0x012c
     01B3  AF                    XOR A
     01B4  32 60 40              LD (0x4060),A    ; CUR_X
@@ -242,7 +242,7 @@ L0369:
     039B  13 1A 1A 1B 1A 1A ..  DB "·──┴────┴──────┴──────┴────┴──┴──────┴─┘·──┴────┴──────┴──────┴────┴──┴──────┴─┘",0
     03EC  C9                    RET
 
-L03ED:  ; <- called x45
+L03ED:  ; === PRINT_INLINE ===  ; <- called x45
     03ED  AF                    XOR A
     03EE  32 73 40              LD (0x4073),A
     03F1  E1                    POP HL
@@ -260,7 +260,7 @@ L03F9:
     03FC  23                    INC HL
     03FD  18 F3                 JR 0x03f2
 
-L03FF:  ; <- called x57
+L03FF:  ; === PUTCHAR ===  ; <- called x57
     03FF  F5                    PUSH AF
     0400  32 62 40              LD (0x4062),A
     0403  C5                    PUSH BC
@@ -436,7 +436,7 @@ L04FE:
     0501  58                    LD E,B
     0502  59                    LD E,C
 
-L0503:  ; <- called x31
+L0503:  ; === PRINT_HEX2 ===  ; <- called x31
     0503  F5                    PUSH AF
     0504  CB 3F                 SRL A
     0506  CB 3F                 SRL A
@@ -512,7 +512,7 @@ L0576:
     057C  F1                    POP AF
     057D  C9                    RET
 
-L057E:  ; <- called x1
+L057E:  ; === SCAN_TABLE_SWITCHES ===  ; <- called x1
     057E  3A 1A 42              LD A,(0x421a)
     0581  32 70 42              LD (0x4270),A
     0584  3A 1B 42              LD A,(0x421b)
@@ -632,7 +632,7 @@ L0624:
     063A  3A 60 40              LD A,(0x4060)    ; CUR_X
     063D  C6 06                 ADD A,6
     063F  32 60 40              LD (0x4060),A    ; CUR_X
-    0642  CD 89 06              CALL 0x0689
+    0642  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     0645  DD 2A 6B 40           LD IX,(0x406b)
     0649  DD 7E 00              LD A,(IX)
     064C  6F                    LD L,A
@@ -673,7 +673,7 @@ L0676:
     0685  D1                    POP DE
     0686  C3 0A 06              JP 0x060a
 
-L0689:  ; <- called x8
+L0689:  ; === GAME_REC_PTR ===  ; <- called x8
     0689  F5                    PUSH AF
     068A  C5                    PUSH BC
     068B  D5                    PUSH DE
@@ -761,7 +761,7 @@ L06C2:
     06F2  60                    LD H,B
     06F3  5E                    LD E,(HL)
 
-L06F4:  ; <- called x2
+L06F4:  ; === MENU ===  ; <- called x2
     06F4  3E 0F                 LD A,15
     06F6  32 61 40              LD (0x4061),A    ; CUR_Y
     06F9  32 FB 44              LD (0x44fb),A
@@ -799,18 +799,18 @@ L06F4:  ; <- called x2
     07D7  32 7B 44              LD (0x447b),A
 
 L07DA:
-    07DA  CD D1 08              CALL 0x08d1
+    07DA  CD D1 08              CALL 0x08d1    ; GETKEY
     07DD  FE 30                 CP 0x30
     07DF  28 F9                 JR z,0x07da
     07E1  FE 36                 CP 0x36
-    07E3  38 0C                 JR c,0x07f1
+    07E3  38 0C                 JR c,0x07f1    ; MENU_DISPATCH
     07E5  FE 47                 CP 0x47
-    07E7  CA 24 08              JP z,0x0824
+    07E7  CA 24 08              JP z,0x0824    ; KEY_G_SET_PASSWORD
     07EA  FE 46                 CP 0x46
     07EC  20 EC                 JR nz,0x07da
-    07EE  C3 DE 09              JP 0x09de
+    07EE  C3 DE 09              JP 0x09de    ; KEY_F_CLEAR_ALL
 
-L07F1:
+L07F1:  ; === MENU_DISPATCH ===
     07F1  3E 0F                 LD A,15
     07F3  32 FB 44              LD (0x44fb),A
     07F6  AF                    XOR A
@@ -842,8 +842,8 @@ L080D:
     0821  0E 97                 LD C,0x97
     0823  0B                    DEC BC
 
-L0824:
-    0824  CD 01 0B              CALL 0x0b01
+L0824:  ; === KEY_G_SET_PASSWORD ===
+    0824  CD 01 0B              CALL 0x0b01    ; ASK_PASSWORD
     0827  3E 11                 LD A,0x11
     0829  32 61 40              LD (0x4061),A    ; CUR_Y
     082C  32 FB 44              LD (0x44fb),A
@@ -855,7 +855,7 @@ L0824:
     084F  32 7B 44              LD (0x447b),A
 
 L0852:
-    0852  CD D1 08              CALL 0x08d1
+    0852  CD D1 08              CALL 0x08d1    ; GETKEY
     0855  FE 42                 CP 0x42
     0857  C8                    RET z
     0858  FE 3A                 CP 0x3a
@@ -871,7 +871,7 @@ L0852:
     086F  34                    INC (HL)
 
 L0870:
-    0870  CD D1 08              CALL 0x08d1
+    0870  CD D1 08              CALL 0x08d1    ; GETKEY
     0873  FE 42                 CP 0x42
     0875  C8                    RET z
     0876  FE 3A                 CP 0x3a
@@ -886,7 +886,7 @@ L0870:
     0889  34                    INC (HL)
 
 L088A:
-    088A  CD D1 08              CALL 0x08d1
+    088A  CD D1 08              CALL 0x08d1    ; GETKEY
     088D  FE 42                 CP 0x42
     088F  C8                    RET z
     0890  FE 3A                 CP 0x3a
@@ -902,7 +902,7 @@ L088A:
     08A7  34                    INC (HL)
 
 L08A8:
-    08A8  CD D1 08              CALL 0x08d1
+    08A8  CD D1 08              CALL 0x08d1    ; GETKEY
     08AB  FE 42                 CP 0x42
     08AD  C8                    RET z
     08AE  FE 3A                 CP 0x3a
@@ -913,7 +913,7 @@ L08A8:
     08B9  21 F4 40              LD HL,0x40f4
     08BC  B6                    OR (HL)
     08BD  77                    LD (HL),A
-    08BE  CD C1 0A              CALL 0x0ac1
+    08BE  CD C1 0A              CALL 0x0ac1    ; ASK_YES_NO
     08C1  FE 45                 CP 0x45
     08C3  C0                    RET nz
     08C4  3A F4 40              LD A,(0x40f4)
@@ -922,19 +922,19 @@ L08A8:
     08CD  32 F1 40              LD (0x40f1),A
     08D0  C9                    RET
 
-L08D1:  ; <- called x36
+L08D1:  ; === GETKEY ===  ; <- called x36
     08D1  CD 52 01              CALL 0x0152
     08D4  CD 03 09              CALL 0x0903
 
 L08D7:
-    08D7  CD 23 09              CALL 0x0923
+    08D7  CD 23 09              CALL 0x0923    ; SCAN_KEYPAD
     08DA  CD 00 28              CALL 0x2800
     08DD  A7                    AND A
     08DE  28 F7                 JR z,0x08d7
     08E0  32 67 40              LD (0x4067),A
 
 L08E3:
-    08E3  CD 23 09              CALL 0x0923
+    08E3  CD 23 09              CALL 0x0923    ; SCAN_KEYPAD
     08E6  CD 00 28              CALL 0x2800
     08E9  A7                    AND A
     08EA  20 F7                 JR nz,0x08e3
@@ -975,7 +975,7 @@ L0903:  ; <- called x1
     091F  32 01 C0              LD (0xc001),A
     0922  C9                    RET
 
-L0923:  ; <- called x2
+L0923:  ; === SCAN_KEYPAD ===  ; <- called x2
     0923  3E 0E                 LD A,14
     0925  32 00 F0              LD (0xf000),A
     0928  00                    NOP
@@ -1131,10 +1131,10 @@ L09DB:
     09DB  3E 00                 LD A,0
     09DD  C9                    RET
 
-L09DE:
-    09DE  CD 01 0B              CALL 0x0b01
+L09DE:  ; === KEY_F_CLEAR_ALL ===
+    09DE  CD 01 0B              CALL 0x0b01    ; ASK_PASSWORD
     09E1  00                    NOP
-    09E2  CD C1 0A              CALL 0x0ac1
+    09E2  CD C1 0A              CALL 0x0ac1    ; ASK_YES_NO
     09E5  FE 45                 CP 0x45
     09E7  C0                    RET nz
     09E8  F3                    DI
@@ -1171,7 +1171,7 @@ L0A4E:
     0A5A  DB 03                 IN A,(0x0003)
     0A5C  EE FF                 XOR 0xff
     0A5E  20 EE                 JR nz,0x0a4e
-    0A60  CD B0 01              CALL 0x01b0
+    0A60  CD B0 01              CALL 0x01b0    ; DRAW_MAIN_SCREEN
     0A63  CD 92 04              CALL 0x0492
     0A66  21 00 45              LD HL,0x4500
     0A69  11 01 45              LD DE,0x4501
@@ -1208,10 +1208,10 @@ L0A4E:
     0AB9  32 00 40              LD (0x4000),A
 
 L0ABC:
-    0ABC  CD F4 06              CALL 0x06f4
+    0ABC  CD F4 06              CALL 0x06f4    ; MENU
     0ABF  18 FB                 JR 0x0abc
 
-L0AC1:  ; <- called x5
+L0AC1:  ; === ASK_YES_NO ===  ; <- called x5
     0AC1  3E 14                 LD A,0x14
     0AC3  32 61 40              LD (0x4061),A    ; CUR_Y
     0AC6  32 FB 44              LD (0x44fb),A
@@ -1223,7 +1223,7 @@ L0AC1:  ; <- called x5
     0AF0  32 7B 44              LD (0x447b),A
 
 L0AF3:
-    0AF3  CD D1 08              CALL 0x08d1
+    0AF3  CD D1 08              CALL 0x08d1    ; GETKEY
     0AF6  FE C9                 CP 0xc9
     0AF8  C8                    RET z
     0AF9  FE 45                 CP 0x45
@@ -1232,7 +1232,7 @@ L0AF3:
     0AFE  C8                    RET z
     0AFF  18 F2                 JR 0x0af3
 
-L0B01:  ; <- called x3
+L0B01:  ; === ASK_PASSWORD ===  ; <- called x3
     0B01  3E 0F                 LD A,15
     0B03  32 FB 44              LD (0x44fb),A
     0B06  3E 00                 LD A,0
@@ -1247,7 +1247,7 @@ L0B01:  ; <- called x3
     0B1E  44 20 2E 20 2F 20 ..  DB "암 호 를  입 력 하 시 요 !",0
     0B31  3E 28                 LD A,0x28
     0B33  32 7B 44              LD (0x447b),A
-    0B36  CD D1 08              CALL 0x08d1
+    0B36  CD D1 08              CALL 0x08d1    ; GETKEY
     0B39  FE 3A                 CP 0x3a
     0B3B  30 4B                 JR nc,0x0b88
     0B3D  CB 27                 SLA A
@@ -1255,7 +1255,7 @@ L0B01:  ; <- called x3
     0B41  CB 27                 SLA A
     0B43  CB 27                 SLA A
     0B45  32 F5 40              LD (0x40f5),A
-    0B48  CD D1 08              CALL 0x08d1
+    0B48  CD D1 08              CALL 0x08d1    ; GETKEY
     0B4B  FE 3A                 CP 0x3a
     0B4D  30 39                 JR nc,0x0b88
     0B4F  E6 0F                 AND 15
@@ -1263,7 +1263,7 @@ L0B01:  ; <- called x3
     0B52  3A F5 40              LD A,(0x40f5)
     0B55  B0                    OR B
     0B56  32 F5 40              LD (0x40f5),A
-    0B59  CD D1 08              CALL 0x08d1
+    0B59  CD D1 08              CALL 0x08d1    ; GETKEY
     0B5C  FE 3A                 CP 0x3a
     0B5E  30 28                 JR nc,0x0b88
     0B60  CB 27                 SLA A
@@ -1271,7 +1271,7 @@ L0B01:  ; <- called x3
     0B64  CB 27                 SLA A
     0B66  CB 27                 SLA A
     0B68  32 F4 40              LD (0x40f4),A
-    0B6B  CD D1 08              CALL 0x08d1
+    0B6B  CD D1 08              CALL 0x08d1    ; GETKEY
     0B6E  FE 3A                 CP 0x3a
     0B70  30 16                 JR nc,0x0b88
     0B72  E6 0F                 AND 15
@@ -1296,7 +1296,9 @@ L0B89:
     0B90  32 7B 44              LD (0x447b),A
     0B93  CD 3A 01              CALL 0x013a
     0B96  C9                    RET
-    0B97  CD 01 0B              CALL 0x0b01
+
+L0B97:  ; === MENU5_SET_TIME ===
+    0B97  CD 01 0B              CALL 0x0b01    ; ASK_PASSWORD
     0B9A  3E 0F                 LD A,15
     0B9C  32 61 40              LD (0x4061),A    ; CUR_Y
     0B9F  3E 01                 LD A,1
@@ -1313,7 +1315,7 @@ L0BC9:
     0BD6  32 7B 44              LD (0x447b),A
 
 L0BD9:
-    0BD9  CD D1 08              CALL 0x08d1
+    0BD9  CD D1 08              CALL 0x08d1    ; GETKEY
     0BDC  FE 30                 CP 0x30
     0BDE  28 13                 JR z,0x0bf3
     0BE0  FE 31                 CP 0x31
@@ -1350,7 +1352,7 @@ L0BFB:
     0C3B  32 7B 44              LD (0x447b),A
 
 L0C3E:
-    0C3E  CD D1 08              CALL 0x08d1
+    0C3E  CD D1 08              CALL 0x08d1    ; GETKEY
     0C41  FE 30                 CP 0x30
     0C43  28 09                 JR z,0x0c4e
     0C45  FE 31                 CP 0x31
@@ -1366,7 +1368,7 @@ L0C4E:
     0C57  34                    INC (HL)
 
 L0C58:
-    0C58  CD D1 08              CALL 0x08d1
+    0C58  CD D1 08              CALL 0x08d1    ; GETKEY
     0C5B  FE 42                 CP 0x42
     0C5D  C8                    RET z
     0C5E  FE 3A                 CP 0x3a
@@ -1402,7 +1404,7 @@ L0C7C:
     0CBD  32 7B 44              LD (0x447b),A
 
 L0CC0:
-    0CC0  CD D1 08              CALL 0x08d1
+    0CC0  CD D1 08              CALL 0x08d1    ; GETKEY
     0CC3  FE 42                 CP 0x42
     0CC5  C8                    RET z
     0CC6  FE 36                 CP 0x36
@@ -1413,7 +1415,7 @@ L0CC0:
     0CD3  34                    INC (HL)
 
 L0CD4:
-    0CD4  CD D1 08              CALL 0x08d1
+    0CD4  CD D1 08              CALL 0x08d1    ; GETKEY
     0CD7  FE 42                 CP 0x42
     0CD9  C8                    RET z
     0CDA  FE 41                 CP 0x41
@@ -1434,7 +1436,7 @@ L0CD4:
     0D1F  32 7B 44              LD (0x447b),A
 
 L0D22:
-    0D22  CD D1 08              CALL 0x08d1
+    0D22  CD D1 08              CALL 0x08d1    ; GETKEY
     0D25  FE 42                 CP 0x42
     0D27  C8                    RET z
     0D28  FE 36                 CP 0x36
@@ -1445,7 +1447,7 @@ L0D22:
     0D35  34                    INC (HL)
 
 L0D36:
-    0D36  CD D1 08              CALL 0x08d1
+    0D36  CD D1 08              CALL 0x08d1    ; GETKEY
     0D39  FE 42                 CP 0x42
     0D3B  C8                    RET z
     0D3C  FE 41                 CP 0x41
@@ -1503,7 +1505,7 @@ L0D97:
     0DD3  32 7B 44              LD (0x447b),A
 
 L0DD6:
-    0DD6  CD D1 08              CALL 0x08d1
+    0DD6  CD D1 08              CALL 0x08d1    ; GETKEY
     0DD9  FE 45                 CP 0x45
     0DDB  28 0A                 JR z,0x0de7
     0DDD  FE 42                 CP 0x42
@@ -1528,20 +1530,20 @@ L0DE7:
     0E06  32 0D D0              LD (0xd00d),A    ; RTC_MODE
     0E09  C9                    RET
 
-L0E0A:
+L0E0A:  ; === MENU4_SET_RATE ===
     0E0A  3E 10                 LD A,0x10
     0E0C  32 61 40              LD (0x4061),A    ; CUR_Y
     0E0F  32 FB 44              LD (0x44fb),A
     0E12  3E 01                 LD A,1
     0E14  32 60 40              LD (0x4060),A    ; CUR_X
     0E17  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E1A  3D 20 0A 20 06 20 ..  DB "요 금 조 정      보 통?  ( 0 )  특? 대  ( 1 ) !",0
+    0E1A  3D 20 0A 20 06 20 ..  DB "요 금 조 정      보 통  ( 0 )  특 대  ( 1 ) !",0
     0E40  3E 26                 LD A,0x26
     0E42  32 60 40              LD (0x4060),A    ; CUR_X
     0E45  32 7B 44              LD (0x447b),A
 
 L0E48:
-    0E48  CD D1 08              CALL 0x08d1
+    0E48  CD D1 08              CALL 0x08d1    ; GETKEY
     0E4B  FE 42                 CP 0x42
     0E4D  C8                    RET z
     0E4E  FE 30                 CP 0x30
@@ -1549,23 +1551,23 @@ L0E48:
     0E52  FE 31                 CP 0x31
     0E54  20 F2                 JR nz,0x0e48
     0E56  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E59  47 20 4E 20 00        DB "특? 대 ",0
+    0E59  47 20 4E 20 00        DB "특 대 ",0
     0E5E  3E 11                 LD A,0x11
     0E60  32 61 40              LD (0x4061),A    ; CUR_Y
     0E63  32 FB 44              LD (0x44fb),A
     0E66  3E 05                 LD A,5
     0E68  32 60 40              LD (0x4060),A    ; CUR_X
-    0E6B  CD C1 0E              CALL 0x0ec1
+    0E6B  CD C1 0E              CALL 0x0ec1    ; ASK_TABLE_NO
     0E6E  FE 42                 CP 0x42
     0E70  C8                    RET z
-    0E71  CD 71 0F              CALL 0x0f71
+    0E71  CD 71 0F              CALL 0x0f71    ; ASK_AMOUNT
     0E74  FE 42                 CP 0x42
     0E76  C8                    RET z
-    0E77  CD C1 0A              CALL 0x0ac1
+    0E77  CD C1 0A              CALL 0x0ac1    ; ASK_YES_NO
     0E7A  FE 45                 CP 0x45
     0E7C  28 06                 JR z,0x0e84
     0E7E  FE 41                 CP 0x41
-    0E80  CA 0A 0E              JP z,0x0e0a
+    0E80  CA 0A 0E              JP z,0x0e0a    ; MENU4_SET_RATE
     0E83  C9                    RET
 
 L0E84:
@@ -1579,15 +1581,15 @@ L0E84:
 
 L0E93:
     0E93  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E96  45 20 46 20 00        DB "보 통? ",0
-    0E9B  CD 71 0F              CALL 0x0f71
+    0E96  45 20 46 20 00        DB "보 통 ",0
+    0E9B  CD 71 0F              CALL 0x0f71    ; ASK_AMOUNT
     0E9E  FE 42                 CP 0x42
     0EA0  28 0D                 JR z,0x0eaf
-    0EA2  CD C1 0A              CALL 0x0ac1
+    0EA2  CD C1 0A              CALL 0x0ac1    ; ASK_YES_NO
     0EA5  FE 45                 CP 0x45
     0EA7  28 06                 JR z,0x0eaf
     0EA9  FE 41                 CP 0x41
-    0EAB  CA 0A 0E              JP z,0x0e0a
+    0EAB  CA 0A 0E              JP z,0x0e0a    ; MENU4_SET_RATE
     0EAE  C9                    RET
 
 L0EAF:
@@ -1599,7 +1601,7 @@ L0EAF:
     0EBC  ED B0                 LDIR
     0EBE  C3 1D 05              JP 0x051d
 
-L0EC1:  ; <- called x3
+L0EC1:  ; === ASK_TABLE_NO ===  ; <- called x3
     0EC1  3E 01                 LD A,1
     0EC3  32 60 40              LD (0x4060),A    ; CUR_X
     0EC6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
@@ -1609,7 +1611,7 @@ L0EC1:  ; <- called x3
     0F02  32 7B 44              LD (0x447b),A
 
 L0F05:
-    0F05  CD D1 08              CALL 0x08d1
+    0F05  CD D1 08              CALL 0x08d1    ; GETKEY
     0F08  FE 42                 CP 0x42
     0F0A  C8                    RET z
     0F0B  FE 32                 CP 0x32
@@ -1624,7 +1626,7 @@ L0F05:
     0F20  34                    INC (HL)
 
 L0F21:
-    0F21  CD D1 08              CALL 0x08d1
+    0F21  CD D1 08              CALL 0x08d1    ; GETKEY
     0F24  FE 42                 CP 0x42
     0F26  C8                    RET z
     0F27  FE 30                 CP 0x30
@@ -1676,7 +1678,7 @@ L0F67:
     0F6F  3C                    INC A
     0F70  C9                    RET
 
-L0F71:  ; <- called x2
+L0F71:  ; === ASK_AMOUNT ===  ; <- called x2
     0F71  3E 12                 LD A,0x12
     0F73  32 61 40              LD (0x4061),A    ; CUR_Y
     0F76  32 FB 44              LD (0x44fb),A
@@ -1689,7 +1691,7 @@ L0F71:  ; <- called x2
     0FB3  32 7B 44              LD (0x447b),A
 
 L0FB6:
-    0FB6  CD D1 08              CALL 0x08d1
+    0FB6  CD D1 08              CALL 0x08d1    ; GETKEY
     0FB9  FE 42                 CP 0x42
     0FBB  C8                    RET z
     0FBC  FE 3A                 CP 0x3a
@@ -1704,7 +1706,7 @@ L0FB6:
     0FD1  34                    INC (HL)
 
 L0FD2:
-    0FD2  CD D1 08              CALL 0x08d1
+    0FD2  CD D1 08              CALL 0x08d1    ; GETKEY
     0FD5  FE 42                 CP 0x42
     0FD7  C8                    RET z
     0FD8  FE 3A                 CP 0x3a
@@ -1718,13 +1720,13 @@ L0FD2:
     0FE9  AF                    XOR A
     0FEA  C9                    RET
 
-L0FEB:
+L0FEB:  ; === MENU3_MEMO ===
     0FEB  3E 0F                 LD A,15
     0FED  32 61 40              LD (0x4061),A    ; CUR_Y
     0FF0  32 FB 44              LD (0x44fb),A
     0FF3  3E 05                 LD A,5
     0FF5  32 60 40              LD (0x4060),A    ; CUR_X
-    0FF8  CD C1 0E              CALL 0x0ec1
+    0FF8  CD C1 0E              CALL 0x0ec1    ; ASK_TABLE_NO
     0FFB  FE 42                 CP 0x42
     0FFD  C8                    RET z
     0FFE  3E 10                 LD A,0x10
@@ -1751,7 +1753,7 @@ L0FEB:
     10AB  32 7B 44              LD (0x447b),A
 
 L10AE:
-    10AE  CD D1 08              CALL 0x08d1
+    10AE  CD D1 08              CALL 0x08d1    ; GETKEY
     10B1  FE 36                 CP 0x36
     10B3  38 05                 JR c,0x10ba
     10B5  FE 42                 CP 0x42
@@ -1766,7 +1768,7 @@ L10BA:
     10C4  32 60 40              LD (0x4060),A    ; CUR_X
     10C7  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
     10CA  20 20 20 24 20 3F ..  DB "   종 합 일? 반? 요 금 ",0
-    10DA  CD 89 06              CALL 0x0689
+    10DA  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     10DD  DD 2A 6B 40           LD IX,(0x406b)
     10E1  DD 7E 06              LD A,(IX+6)
     10E4  CD 03 05              CALL 0x0503    ; PRINT_HEX2
@@ -1781,7 +1783,7 @@ L10BA:
     111F  32 7B 44              LD (0x447b),A
 
 L1122:
-    1122  CD D1 08              CALL 0x08d1
+    1122  CD D1 08              CALL 0x08d1    ; GETKEY
     1125  FE 42                 CP 0x42
     1127  C8                    RET z
     1128  FE 3A                 CP 0x3a
@@ -1796,7 +1798,7 @@ L1122:
     113D  34                    INC (HL)
 
 L113E:
-    113E  CD D1 08              CALL 0x08d1
+    113E  CD D1 08              CALL 0x08d1    ; GETKEY
     1141  FE 42                 CP 0x42
     1143  C8                    RET z
     1144  FE 3A                 CP 0x3a
@@ -1815,7 +1817,7 @@ L1155:
     115C  32 60 40              LD (0x4060),A    ; CUR_X
     115F  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
     1162  20 20 20 24 20 3F ..  DB "   종 합 저? 녁? 요 금 ",0
-    1172  CD 89 06              CALL 0x0689
+    1172  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     1175  DD 2A 6B 40           LD IX,(0x406b)
     1179  DD 7E 07              LD A,(IX+7)
     117C  CD 03 05              CALL 0x0503    ; PRINT_HEX2
@@ -1830,7 +1832,7 @@ L1155:
     11B8  32 7B 44              LD (0x447b),A
 
 L11BB:
-    11BB  CD D1 08              CALL 0x08d1
+    11BB  CD D1 08              CALL 0x08d1    ; GETKEY
     11BE  FE 42                 CP 0x42
     11C0  C8                    RET z
     11C1  FE 3A                 CP 0x3a
@@ -1845,7 +1847,7 @@ L11BB:
     11D6  34                    INC (HL)
 
 L11D7:
-    11D7  CD D1 08              CALL 0x08d1
+    11D7  CD D1 08              CALL 0x08d1    ; GETKEY
     11DA  FE 42                 CP 0x42
     11DC  C8                    RET z
     11DD  FE 3A                 CP 0x3a
@@ -1864,7 +1866,7 @@ L11EE:
     11F5  32 60 40              LD (0x4060),A    ; CUR_X
     11F8  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
     11FB  20 20 20 24 20 3F ..  DB "   종 합 시 대 요 금 ",0
-    120B  CD 89 06              CALL 0x0689
+    120B  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     120E  DD 2A 6B 40           LD IX,(0x406b)
     1212  DD 7E 08              LD A,(IX+8)
     1215  CD 03 05              CALL 0x0503    ; PRINT_HEX2
@@ -1879,7 +1881,7 @@ L11EE:
     1251  32 60 40              LD (0x4060),A    ; CUR_X
 
 L1254:
-    1254  CD D1 08              CALL 0x08d1
+    1254  CD D1 08              CALL 0x08d1    ; GETKEY
     1257  FE 42                 CP 0x42
     1259  C8                    RET z
     125A  FE 3A                 CP 0x3a
@@ -1894,7 +1896,7 @@ L1254:
     126F  34                    INC (HL)
 
 L1270:
-    1270  CD D1 08              CALL 0x08d1
+    1270  CD D1 08              CALL 0x08d1    ; GETKEY
     1273  FE 42                 CP 0x42
     1275  C8                    RET z
     1276  FE 3A                 CP 0x3a
@@ -1912,7 +1914,7 @@ L1287:
     128A  32 7B 44              LD (0x447b),A
 
 L128D:
-    128D  CD D1 08              CALL 0x08d1
+    128D  CD D1 08              CALL 0x08d1    ; GETKEY
     1290  FE 42                 CP 0x42
     1292  C8                    RET z
     1293  FE 30                 CP 0x30
@@ -1924,7 +1926,7 @@ L128D:
     12A1  34                    INC (HL)
 
 L12A2:
-    12A2  CD D1 08              CALL 0x08d1
+    12A2  CD D1 08              CALL 0x08d1    ; GETKEY
     12A5  FE 42                 CP 0x42
     12A7  C8                    RET z
     12A8  FE 39                 CP 0x39
@@ -1941,7 +1943,7 @@ L12B9:
     12BF  34                    INC (HL)
 
 L12C0:
-    12C0  CD D1 08              CALL 0x08d1
+    12C0  CD D1 08              CALL 0x08d1    ; GETKEY
     12C3  FE 42                 CP 0x42
     12C5  C8                    RET z
     12C6  FE 3A                 CP 0x3a
@@ -1962,7 +1964,7 @@ L12C0:
     1317  32 7B 44              LD (0x447b),A
 
 L131A:
-    131A  CD D1 08              CALL 0x08d1
+    131A  CD D1 08              CALL 0x08d1    ; GETKEY
     131D  FE 42                 CP 0x42
     131F  C8                    RET z
     1320  FE 37                 CP 0x37
@@ -1988,12 +1990,12 @@ L1340:
     1345  CD FF 03              CALL 0x03ff    ; PUTCHAR
 
 L1348:
-    1348  CD C1 0A              CALL 0x0ac1
+    1348  CD C1 0A              CALL 0x0ac1    ; ASK_YES_NO
     134B  FE 42                 CP 0x42
     134D  C8                    RET z
     134E  FE 45                 CP 0x45
-    1350  C2 EB 0F              JP nz,0x0feb
-    1353  CD 89 06              CALL 0x0689
+    1350  C2 EB 0F              JP nz,0x0feb    ; MENU3_MEMO
+    1353  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     1356  DD 2A 6B 40           LD IX,(0x406b)
     135A  3A 00 41              LD A,(0x4100)
     135D  FE 31                 CP 0x31
@@ -2149,7 +2151,7 @@ L1457:
     1466  32 7B 44              LD (0x447b),A
     1469  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
     146C  21 21 20 45 52 52 ..  DB "   보ssYs       P\x6C\x65\x61\x73\x65 \x70\x72\x65\x73\x73 \x61\x6E\x79 \x6B\x65\x79",0
-    1490  CD D1 08              CALL 0x08d1
+    1490  CD D1 08              CALL 0x08d1    ; GETKEY
     1493  C9                    RET
 
 L1494:  ; <- called x1
@@ -2304,7 +2306,7 @@ L15A6:
     15AF  C8                    RET z
     15B0  3A 8A 40              LD A,(0x408a)
     15B3  32 68 40              LD (0x4068),A
-    15B6  CD 89 06              CALL 0x0689
+    15B6  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     15B9  21 A1 40              LD HL,0x40a1
     15BC  ED 5B 6B 40           LD DE,(0x406b)
     15C0  01 09 00              LD BC,9
@@ -2363,12 +2365,14 @@ L160C:
 L1612:
     1612  3E FF                 LD A,0xff
     1614  32 A0 40              LD (0x40a0),A
-    1617  CD 89 06              CALL 0x0689
+    1617  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     161A  2A 6B 40              LD HL,(0x406b)
     161D  11 A1 40              LD DE,0x40a1
     1620  01 09 00              LD BC,9
     1623  ED B0                 LDIR
     1625  C9                    RET
+
+L1626:  ; === MENU2_TOTALS ===
     1626  3E 0F                 LD A,15
     1628  32 61 40              LD (0x4061),A    ; CUR_Y
     162B  3E 05                 LD A,5
@@ -2526,7 +2530,7 @@ L1780:  ; <- called x4
     17B0  32 7B 44              LD (0x447b),A
 
 L17B3:
-    17B3  CD D1 08              CALL 0x08d1
+    17B3  CD D1 08              CALL 0x08d1    ; GETKEY
     17B6  FE 36                 CP 0x36
     17B8  C8                    RET z
     17B9  FE 42                 CP 0x42
@@ -3575,13 +3579,13 @@ L1ECB:
     1ED4  32 39 41              LD (0x4139),A
     1ED7  C9                    RET
 
-L1ED8:
+L1ED8:  ; === MENU1_TABLE_DETAIL ===
     1ED8  3E 0F                 LD A,15
     1EDA  32 61 40              LD (0x4061),A    ; CUR_Y
     1EDD  32 FB 44              LD (0x44fb),A
     1EE0  3E 05                 LD A,5
     1EE2  32 60 40              LD (0x4060),A    ; CUR_X
-    1EE5  CD C1 0E              CALL 0x0ec1
+    1EE5  CD C1 0E              CALL 0x0ec1    ; ASK_TABLE_NO
     1EE8  FE 42                 CP 0x42
     1EEA  C8                    RET z
     1EEB  3E 0F                 LD A,15
@@ -3660,7 +3664,7 @@ L1FBE:
     1FBE  CD 80 17              CALL 0x1780
     1FC1  FE 36                 CP 0x36
     1FC3  20 20                 JR nz,0x1fe5
-    1FC5  CD 89 06              CALL 0x0689
+    1FC5  CD 89 06              CALL 0x0689    ; GAME_REC_PTR
     1FC8  DD 2A 6B 40           LD IX,(0x406b)
     1FCC  DD 7E 05              LD A,(IX+5)
     1FCF  F6 F0                 OR 0xf0
@@ -3681,7 +3685,7 @@ L1FE5:
     1FED  AF                    XOR A
     1FEE  32 7B 44              LD (0x447b),A
     1FF1  CD 3A 01              CALL 0x013a
-    1FF4  C3 D8 1E              JP 0x1ed8
+    1FF4  C3 D8 1E              JP 0x1ed8    ; MENU1_TABLE_DETAIL
 
 L1FF7:
     1FF7  CD 72 20              CALL 0x2072
@@ -6227,9 +6231,9 @@ L3612:
 ;  0C8F  "            분    ( 0 0 - 5 9 ) !"
 ;  0CF1  "            초    ( 0 0 - 5 9 ) !"
 ;  0DA7  "            진 행 ( Y e s )   정 지 ( N o ) !"
-;  0E1A  "요 금 조 정      보 통?  ( 0 )  특? 대  ( 1 ) !"
-;  0E59  "특? 대 "
-;  0E96  "보 통? "
+;  0E1A  "요 금 조 정      보 통  ( 0 )  특 대  ( 1 ) !"
+;  0E59  "특 대 "
+;  0E96  "보 통 "
 ;  0EC9  "             테 이 블  번 호 를  입 력  하 시 요 ( 01 - 18 ) !"
 ;  0F81  "             요 금 입 력  ( 0000 - 9900 ) ! 0000"
 ;  100B  "메  \x8F            1 - 일? 반? ( C? )          2 - 저? 녁? ( B? )"

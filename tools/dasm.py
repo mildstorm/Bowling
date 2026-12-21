@@ -25,6 +25,26 @@ INLINE_STR_CALLS = {0x03ED}
 
 # Names for known addresses (filled as analysis progresses)
 NAMES = {
+    0x0068: "RESET",
+    0x00F0: "MAIN_LOOP",      # CALL MENU forever
+    0x01B0: "DRAW_MAIN_SCREEN",
+    0x057E: "SCAN_TABLE_SWITCHES",  # IN 01-03, debounce, start/stop per table
+    0x0689: "GAME_REC_PTR",   # (4068)=table -> (406B)=record of current game
+    0x06F4: "MENU",           # draw big menu, read key, dispatch
+    0x07F1: "MENU_DISPATCH",  # keys 1-5 via table at 081A
+    0x0824: "KEY_G_SET_PASSWORD",
+    0x08D1: "GETKEY",         # wait key press+release, beep, A = key code
+    0x0923: "SCAN_KEYPAD",    # 4x4 matrix: row via F000, cols via IN 00
+    0x09DE: "KEY_F_CLEAR_ALL",
+    0x0AC1: "ASK_YES_NO",     # 진행(Yes)/정지(No): A = 45 yes, 42 cancel
+    0x0B01: "ASK_PASSWORD",   # wrong password -> returns to menu
+    0x0B97: "MENU5_SET_TIME",
+    0x0E0A: "MENU4_SET_RATE",
+    0x0EC1: "ASK_TABLE_NO",   # 01-18 -> (4068) = 0-17
+    0x0F71: "ASK_AMOUNT",     # 0000-9900 -> (46B9) BCD hundreds
+    0x0FEB: "MENU3_MEMO",
+    0x1626: "MENU2_TOTALS",
+    0x1ED8: "MENU1_TABLE_DETAIL",
     0x03ED: "PRINT_INLINE",   # CALL then 00-terminated text
     0x03FF: "PUTCHAR",        # A = character
     0x0503: "PRINT_HEX2",     # A = byte printed as 2 hex/BCD digits
@@ -103,8 +123,11 @@ for addr, kind, n, txt in items:
     if kind == "empty":
         lines.append(f"\n    ; {addr:04X}-{addr+n-1:04X}  empty (FF x {n})\n")
         continue
-    if addr in labels:
+    named = addr < 0x4000 and addr in NAMES
+    if addr in labels or named:
         tag = "  ; <- called x%d" % calls_int[addr] if calls_int[addr] else ""
+        if named:
+            tag = f"  ; === {NAMES[addr]} ===" + tag
         lines.append(f"\nL{addr:04X}:{tag}")
     hexb = ROM[addr - BASE:addr - BASE + min(n, 6)].hex(" ").upper() + (" .." if n > 6 else "")
     lines.append(f"    {addr:04X}  {hexb:<20}  {txt}")
