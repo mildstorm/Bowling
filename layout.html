@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>볼링장 기계 보드 레이아웃</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; margin: 20px; background: #f4f4f2; color: #222; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-top: 36px; }
+  .note { font-size: 13px; color: #555; max-width: 1000px; }
+  .wrap { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  svg { background: #1f5f35; border-radius: 8px; max-width: 100%; height: auto; }
+  svg text { font-family: Consolas, "Malgun Gothic", monospace; }
+  .chip rect { stroke: #000; stroke-width: 1.5; }
+  .chip.empty rect { fill: none !important; stroke: #ddd; stroke-dasharray: 6 4; }
+  .chip:hover rect { stroke: #ff0; stroke-width: 3; }
+  table { border-collapse: collapse; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 3px 8px; text-align: left; }
+  th { background: #e5e5e5; }
+  .legend span { display: inline-block; margin-right: 14px; font-size: 13px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; border: 1px solid #000; }
+</style>
+</head>
+<body>
+<h1>볼링장 기계 제어 보드 레이아웃 (사진 기준)</h1>
+<p class="note">
+사진의 방향 그대로 그렸습니다(메인 보드는 실크 인쇄가 위아래가 뒤집힌 방향). 위치와 크기는 사진을 보고 잡은 근사치입니다.
+IC 번호는 보드의 실크 인쇄를 읽은 것입니다. <b>?</b> 표시가 붙은 것은 사진으로 판독하지 못해 추정한 값입니다.
+I/O 보드에는 IC 번호 인쇄가 보이지 않아 U1~U12를 임의로 붙였습니다. 칩에 마우스를 올리면 설명이 나옵니다.
+</p>
+<div class="legend" id="legend"></div>
+
+<h2>1. 메인 CPU 보드 (Z80 + MC6845 영상 컨트롤러) — 사진 20261221_214553 / 215019</h2>
+<div class="wrap">
+  <svg id="main" viewBox="0 0 1000 1250" width="760"></svg>
+  <table id="mainTable"></table>
+</div>
+
+<h2>2. I/O 드라이버 보드 ("SEMI AUTO…" 인쇄) — 사진 20261221_214557 / 215009</h2>
+<div class="wrap">
+  <svg id="io" viewBox="0 0 1000 1220" width="760"></svg>
+  <table id="ioTable"></table>
+</div>
+
+<script>
+const COLORS = {
+  cpu:   ["#c0392b", "CPU / 영상"],
+  mem:   ["#2e6fb7", "RAM"],
+  rom:   ["#8e44ad", "EPROM"],
+  buf:   ["#d68910", "버스 버퍼 (74LS245)"],
+  logic: ["#444",    "TTL 로직"],
+  io:    ["#16a085", "I/O·드라이버"],
+  misc:  ["#7f8c8d", "기타 (크리스털·RTC·배터리)"],
+  conn:  ["#e8e0c8", "커넥터"],
+  empty: ["none",    "미실장 자리"],
+};
+document.getElementById("legend").innerHTML = Object.values(COLORS)
+  .map(([c, n]) => `<span><i style="background:${c === "none" ? "transparent" : c};${c === "none" ? "border-style:dashed" : ""}"></i>${n}</span>`).join("");
+
+// [ref, part, type, x, y, w, h, 설명]
+const MAIN = [
+  ["IC5",  "GM68B45 (MC6845)",   "cpu",   40,  50, 390, 105, "GoldStar CRT 컨트롤러 (CRTC), 40핀. 화면 타이밍/주소 생성"],
+  ["CPU",  "Z8400B PS (Z80B)",   "cpu",  560,  35, 390, 105, "GoldStar Z80 CPU, 6MHz급, 40핀. 실크 번호는 사진상 미확인"],
+  ["IC9",  "8핀 IC ?",           "logic",465, 115,  60,  45, "8핀 소형 IC (리셋/클럭용 추정), 표기 판독 불가"],
+  ["IC2",  "HD74LS245P",         "buf",  610, 190, 170,  50, "데이터 버스 버퍼 (CPU 쪽)"],
+  ["IC25", "HD74LS245P",         "buf",   80, 240, 170,  50, "버스 버퍼 (CRTC/VRAM 쪽)"],
+  ["X1",   "17.430 MHz",         "misc", 555, 275,  85,  60, "HSL 메인 크리스털"],
+  ["ROM-B","EPROM 28p (286 BIOS HI 스티커)", "rom", 720, 270, 250, 110, "프로그램 EPROM. 재활용 스티커가 붙어 있음 (IC 번호 가려짐)"],
+  ["IC8",  "HD74LS393P",         "logic",360, 320, 130,  45, "4비트 이진 카운터 ×2 (도트/문자 클럭 분주 추정)"],
+  ["IC24", "HY2116-10",          "mem",   80, 350, 230, 110, "Hyundai 2K×8 SRAM, 24핀 (비디오 RAM 추정)"],
+  ["IC21", "HD74LS157P",         "logic",360, 410, 130,  45, "2:1 멀티플렉서 (CPU/CRTC 주소 전환)"],
+  ["IC10", "HD74LS04P ?",        "logic",545, 410, 130,  45, "인버터 추정 (중간 글자 판독 불확실)"],
+  ["RAM",  "GM76C88AL-15",       "mem",  730, 440, 240, 110, "LG 8K×8 CMOS SRAM, 28핀. 배터리 백업 (점수/설정 저장 추정)"],
+  ["IC34", "HD74LS374P",         "logic",100, 490, 180,  50, "8비트 D 래치 (옥탈 플립플롭)"],
+  ["IC22", "HD74LS157P",         "logic",370, 500, 130,  45, "2:1 멀티플렉서"],
+  ["IC6",  "HD74LS139P",         "logic",560, 500, 130,  45, "2-to-4 디코더 ×2 (메모리/IO 선택)"],
+  ["ROM-A","EPROM 28p (286 BIOS HI, \"64\" 수기)", "rom", 110, 600, 260, 110, "두 번째 EPROM (문자 ROM 또는 프로그램 추정)"],
+  ["IC23", "HD74LS157P",         "logic",380, 600, 130,  45, "2:1 멀티플렉서"],
+  ["IC30", "HD74LS74AP",         "logic",565, 600, 130,  45, "D 플립플롭 ×2"],
+  ["IC12", "HD74?? (20p)",       "logic",800, 640, 150,  45, "표기 앞부분만 보임 (HD74…), 20핀"],
+  ["BAT",  "3.6V 60mAh NiCd",    "misc", 700, 700,  80,  80, "백업 배터리. 누액/부식 흔적 있음 — 주변 패턴 점검 필요"],
+  ["IC27", "HD74LS86P",          "logic",390, 700, 130,  45, "XOR ×4"],
+  ["IC31", "HD74LS74AP",         "logic",570, 700, 130,  45, "D 플립플롭 ×2"],
+  ["IC1?", "HD74?? (20p) ?",     "logic",820, 730, 130,  45, "실크 번호 판독 불가"],
+  ["IC32", "HD74LS166AP",        "logic",240, 780, 150,  45, "8비트 병렬→직렬 시프트 레지스터 (픽셀 출력)"],
+  ["IC11", "HD74LS00P",          "logic",400, 800, 130,  45, "NAND ×4"],
+  ["IC7",  "HD74LS138P",         "logic",580, 800, 130,  45, "3-to-8 디코더 (주소 디코딩)"],
+  ["IC13", "HD74LS245P",         "buf",  810, 850, 170,  45, "I/O 버스 버퍼"],
+  ["IC29", "HD74LS175P",         "logic",250, 880, 150,  45, "4비트 D 래치 (영상 출력 래치 추정)"],
+  ["IC20", "HD74LS161AP",        "logic",410, 900, 140,  45, "4비트 동기 카운터"],
+  ["IC33", "RICOH RP5C01",       "misc", 600, 900, 150,  50, "실시간 시계 (RTC), 18핀. 옆에 32kHz 크리스털"],
+  ["IC14", "HD74LS245P",         "buf",  810, 940, 170,  45, "I/O 버스 버퍼"],
+  ["IC26", "HD74LS32P",          "logic",420,1000, 140,  45, "OR ×4"],
+  ["IC15", "미실장",              "empty",810,1030, 170,  45, "빈 자리 (20핀)"],
+  ["IC18", "미실장",              "empty",240,1090, 170,  45, "빈 자리 (20핀)"],
+  ["IC17", "HD74LS245P",         "buf",  450,1090, 170,  45, "I/O 버스 버퍼"],
+  ["IC16", "HD74LS245P",         "buf",  640,1080, 170,  45, "I/O 버스 버퍼"],
+];
+const MAIN_EXTRA = [ // 커넥터, 저항 어레이 등
+  ["CN10", "DB-9", "conn", 0, 800, 55, 180],
+  ["CN", "20p 헤더", "conn", 950, 600, 40, 230],
+  ["", "하네스", "conn", 960, 880, 40, 130],
+  ["", "8p", "conn", 640, 1170, 150, 45],
+  ["", "3p", "conn", 545, 1175, 60, 35],
+  ["J10", "", "conn", 160, 1110, 40, 30],
+  ["J11", "", "conn", 180, 960, 35, 60],
+  ["J8", "", "conn", 240, 1205, 230, 18],
+  ["AR1", "", "conn", 640, 8, 80, 16],
+  ["AR2", "", "conn", 810, 830, 110, 10],
+  ["AR3", "", "conn", 810, 920, 160, 12],
+  ["AR4", "", "conn", 810, 1012, 150, 12],
+  ["AR9", "", "conn", 620, 1050, 150, 12],
+  ["AR7", "", "conn", 450, 1145, 160, 12],
+  ["AR6", "", "conn", 640, 1135, 160, 12],
+  ["AR8", "", "conn", 240, 1150, 160, 12],
+  ["X2", "", "misc", 600, 965, 45, 22],
+  ["Q6", "", "misc", 235, 980, 30, 30],
+];
+
+const IO = [
+  ["U1",  "14p IC ?",         "io",   185, 120,  70, 150, "전선에 가려 표기 판독 불가"],
+  ["U2",  "SN74LS06N",        "io",   185, 290,  70, 170, "오픈 컬렉터 인버터 버퍼 (TI)"],
+  ["Q1-7","파워 드라이버 ×7", "io",   540, 100,  90, 660, "탭 달린 검은 패키지 7개 + TO-92 트랜지스터·다이오드·전해콘덴서. 솔레노이드/모터 구동 채널 추정"],
+  ["U3",  "74LS06N ?",        "io",   860, 170,  70, 170, "오픈 컬렉터 인버터 추정"],
+  ["U4",  "74LS06N ?",        "io",   860, 380,  70, 170, "오픈 컬렉터 인버터 추정"],
+  ["U5",  "TC40xx",           "logic",150, 600,  70, 170, "도시바 CMOS 40계열 (정확한 번호 판독 필요)"],
+  ["U6",  "TC40xx",           "logic",270, 600,  70, 170, "도시바 CMOS 40계열"],
+  ["U7",  "TC40xx",           "logic",390, 600,  70, 170, "도시바 CMOS 40계열"],
+  ["U8",  "TC40xx",           "logic",170, 820,  70, 170, "도시바 CMOS 40계열"],
+  ["U-a", "미실장",            "empty",290, 820,  70, 170, "빈 자리 (14핀)"],
+  ["U-b", "미실장",            "empty",410, 820,  70, 170, "빈 자리 (14핀)"],
+  ["U9",  "MC14xxx ?",        "logic",160,1010, 180,  60, "Motorola CMOS (MC14…), 표기 판독 필요"],
+  ["U10", "14p IC ?",         "logic",360,1010, 180,  60, "표기 판독 불가"],
+  ["U11", "SN74LS06N",        "io",   860, 720,  70, 170, "오픈 컬렉터 인버터"],
+  ["U12", "SN74LS06N",        "io",   870, 920,  70, 170, "오픈 컬렉터 인버터"],
+  ["D-x4","미실장 채널 ×4",   "empty",530, 800, 300, 300, "트랜지스터·다이오드 자리만 있는 4채널 (옵션 사양)"],
+];
+const IO_EXTRA = [
+  ["CN-L", "10p 하네스", "conn", 0, 130, 45, 240],
+  ["CN-R", "10p 하네스", "conn", 950, 200, 45, 240],
+  ["", "10p (상단)", "conn", 420, 0, 230, 30],
+  ["", "4p", "conn", 700, 18, 90, 18],
+  ["", "4p", "conn", 965, 470, 20, 90],
+  ["PWR", "+/- 전원선", "conn", 320, 0, 70, 30],
+  ["CN-E", "카드엣지 커넥터 (메인보드와 연결)", "conn", 190, 1160, 480, 40],
+  ["R", "저항 열", "misc", 300, 90, 120, 380],
+  ["C", "전해 콘덴서 ×9", "misc", 150, 1090, 330, 55],
+];
+
+function draw(svgId, chips, extras) {
+  const svg = document.getElementById(svgId);
+  let s = "";
+  for (const [ref, label, t, x, y, w, h] of extras) {
+    s += `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${COLORS[t][0]}" stroke="#000" opacity="0.85" rx="3"/>` +
+         `<text x="${x + w / 2}" y="${y + h / 2 + 4}" font-size="11" text-anchor="middle" fill="#000">${ref} ${label}</text></g>`;
+  }
+  for (const [ref, part, t, x, y, w, h, desc] of chips) {
+    const vertical = h > w;
+    const cx = x + w / 2, cy = y + h / 2;
+    const rot = vertical ? `transform="rotate(-90 ${cx} ${cy})"` : "";
+    const fill = COLORS[t][0];
+    const txt = t === "empty" ? "#ddd" : "#fff";
+    s += `<g class="chip ${t}"><title>${ref}: ${part}\n${desc}</title>` +
+         `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="3"/>` +
+         `<text ${rot} x="${cx}" y="${cy - 3}" font-size="15" font-weight="bold" text-anchor="middle" fill="#ffeb3b">${ref}</text>` +
+         `<text ${rot} x="${cx}" y="${cy + 14}" font-size="12" text-anchor="middle" fill="${txt}">${part}</text></g>`;
+  }
+  svg.innerHTML = s;
+}
+function table(id, chips) {
+  document.getElementById(id).innerHTML = "<tr><th>번호</th><th>부품</th><th>설명</th></tr>" +
+    chips.map(([r, p, , , , , , d]) => `<tr><td><b>${r}</b></td><td>${p}</td><td>${d}</td></tr>`).join("");
+}
+draw("main", MAIN, MAIN_EXTRA); table("mainTable", MAIN);
+draw("io", IO, IO_EXTRA); table("ioTable", IO);
+</script>
+</body>
+</html>
