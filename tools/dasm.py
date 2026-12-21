@@ -1,6 +1,6 @@
 """Z80 disassembler for the bowling board ROMs (linear sweep + labels).
 
-Usage: python tools/dasm.py rom/romB_2764.bin 0x2000 disasm/romB.asm
+Usage: python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm
 Requires: pip install z80dis
 
 Known conventions of this firmware (found during analysis):

@@ -2,14 +2,14 @@
 
 > **업데이트:** ROM-B를 27128로 다시 읽어 16KB 전체를 확보함 (`rom/romB_27128.bin`).
 > 앞쪽 절반은 `JP 0068h`로 시작하는 메인 프로그램이고, 아래에서 "없다"고 적은 0x0000대 루틴이 모두 들어 있음.
-> 전체 디스어셈블: `disasm/romB_full.asm` (`python tools/dasm.py rom/romB_27128.bin 0 disasm/romB_full.asm`)
+> 전체 디스어셈블: `disasm/romB.asm` (`python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm`)
 >
 > 확인된 것: 0068h 리셋 → `DI; LD SP,5FF0h` (RAM은 0x4000-0x5FFF, GM76C88 8K),
 > 03EDh 인라인 문자열 출력, 03FFh 문자 출력, 0503h 바이트 출력, 0038h는 `RETI`만 있음,
 > 2800h 루틴(시계·입력)은 인터럽트가 아니라 메인 루프에서 CALL로 호출 (0486h, 08DAh, 08E6h, 1882h).
 > 문자열은 전용 문자 코드(ROM-A 글꼴)로 되어 있어 ASCII 외 코드가 많음.
 
-디스어셈블: `python tools/dasm.py rom/romB_2764.bin 0x2000 disasm/romB.asm` (z80dis 필요)
+(아래는 처음 8KB만 있던 때의 기록. 주소는 그대로 유효)
 
 ## 1. ROM-B는 0x2000번지에 놓인다
 

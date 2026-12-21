@@ -1,7 +1,3693 @@
-; Disassembly of rom\romB_2764.bin at base 0x2000 (linear sweep)
+; Disassembly of rom\romB_27128.bin at base 0x0000 (linear sweep)
 ; Labels Lxxxx = jump/call targets inside this ROM.
 
-    2000  40                    LD B,B
+    0000  C3 68 00              JP 0x0068
+
+    ; 0003-0037  empty (FF x 53)
+
+    0038  ED 4D                 RETI
+
+    ; 003A-0067  empty (FF x 46)
+
+
+L0068:
+    0068  F3                    DI
+    0069  31 F0 5F              LD SP,0x5ff0
+    006C  AF                    XOR A
+    006D  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    0070  21 00 D0              LD HL,0xd000    ; RTC_REG0
+    0073  11 0C 42              LD DE,0x420c
+    0076  01 06 00              LD BC,6
+    0079  ED B0                 LDIR
+    007B  32 0E D0              LD (0xd00e),A
+    007E  32 0F D0              LD (0xd00f),A
+    0081  3C                    INC A
+    0082  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    0085  32 0A D0              LD (0xd00a),A
+    0088  AF                    XOR A
+    0089  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    008C  11 00 D0              LD DE,0xd000    ; RTC_REG0
+    008F  21 0C 42              LD HL,0x420c
+    0092  01 06 00              LD BC,6
+    0095  ED B0                 LDIR
+    0097  3E 08                 LD A,8
+    0099  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    009C  AF                    XOR A
+    009D  32 00 40              LD (0x4000),A
+    00A0  CD F5 00              CALL 0x00f5
+    00A3  CD 2C 01              CALL 0x012c
+    00A6  3A F3 40              LD A,(0x40f3)
+    00A9  FE 12                 CP 0x12
+    00AB  20 07                 JR nz,0x00b4
+    00AD  3A F2 40              LD A,(0x40f2)
+    00B0  FE 34                 CP 0x34
+    00B2  28 10                 JR z,0x00c4
+
+L00B4:
+    00B4  3E 12                 LD A,0x12
+    00B6  32 F3 40              LD (0x40f3),A
+    00B9  32 F1 40              LD (0x40f1),A
+    00BC  3E 34                 LD A,0x34
+    00BE  32 F2 40              LD (0x40f2),A
+    00C1  32 F0 40              LD (0x40f0),A
+
+L00C4:
+    00C4  CD B0 01              CALL 0x01b0
+    00C7  CD 92 04              CALL 0x0492
+    00CA  CD 1D 05              CALL 0x051d
+    00CD  CD 7E 05              CALL 0x057e
+    00D0  3E FF                 LD A,0xff
+    00D2  21 06 42              LD HL,0x4206
+    00D5  77                    LD (HL),A
+    00D6  11 07 42              LD DE,0x4207
+    00D9  01 05 00              LD BC,5
+    00DC  ED B0                 LDIR
+    00DE  AF                    XOR A
+    00DF  21 A0 45              LD HL,0x45a0
+    00E2  77                    LD (HL),A
+    00E3  11 A1 45              LD DE,0x45a1
+    00E6  01 17 00              LD BC,0x17
+    00E9  ED B0                 LDIR
+    00EB  3E FF                 LD A,0xff
+    00ED  32 00 40              LD (0x4000),A
+
+L00F0:
+    00F0  CD F4 06              CALL 0x06f4
+    00F3  18 FB                 JR 0x00f0
+
+L00F5:  ; <- called x1
+    00F5  3E 30                 LD A,0x30
+    00F7  32 7B 46              LD (0x467b),A
+    00FA  32 FB 46              LD (0x46fb),A
+    00FD  AF                    XOR A
+    00FE  32 FB 45              LD (0x45fb),A
+    0101  CD 2C 01              CALL 0x012c
+    0104  DD 21 1C 01           LD IX,0x11c
+    0108  06 10                 LD B,0x10
+    010A  AF                    XOR A
+    010B  4F                    LD C,A
+
+L010C:
+    010C  79                    LD A,C
+    010D  32 00 C0              LD (0xc000),A
+    0110  DD 7E 00              LD A,(IX)
+    0113  32 01 C0              LD (0xc001),A
+    0116  DD 23                 INC IX
+    0118  0C                    INC C
+    0119  10 F1                 DJNZ 0x010c
+    011B  C9                    RET
+    011C  7B                    LD A,E
+    011D  50                    LD D,B
+    011E  60                    LD H,B
+    011F  3F                    CCF
+    0120  1B                    DEC DE
+    0121  0E 15                 LD C,0x15
+    0123  19                    ADD HL,DE
+    0124  00                    NOP
+    0125  09                    ADD HL,BC
+    0126  E0                    RET po
+    0127  08                    EX AF,AF'
+    0128  00                    NOP
+    0129  00                    NOP
+    012A  04                    INC B
+    012B  00                    NOP
+
+L012C:  ; <- called x4
+    012C  AF                    XOR A
+    012D  32 7B 44              LD (0x447b),A
+    0130  32 FB 44              LD (0x44fb),A
+    0133  CD 52 01              CALL 0x0152
+    0136  AF                    XOR A
+    0137  4F                    LD C,A
+    0138  18 07                 JR 0x0141
+
+L013A:  ; <- called x9
+    013A  3A 7B 44              LD A,(0x447b)
+    013D  4F                    LD C,A
+    013E  3A FB 44              LD A,(0x44fb)
+
+L0141:
+    0141  F5                    PUSH AF
+    0142  CD 55 01              CALL 0x0155
+    0145  CD 78 01              CALL 0x0178
+    0148  0E 00                 LD C,0
+    014A  F1                    POP AF
+    014B  3C                    INC A
+    014C  FE 18                 CP 0x18
+    014E  38 F1                 JR c,0x0141
+    0150  18 00                 JR 0x0152
+
+L0152:  ; <- called x2
+    0152  3A FB 44              LD A,(0x44fb)
+
+L0155:  ; <- called x1
+    0155  57                    LD D,A
+    0156  CB 27                 SLA A
+    0158  CB 27                 SLA A
+    015A  82                    ADD A,D
+    015B  21 FB 45              LD HL,0x45fb
+    015E  86                    ADD A,(HL)
+    015F  57                    LD D,A
+    0160  CB 3F                 SRL A
+    0162  CB 3F                 SRL A
+    0164  CB 3F                 SRL A
+    0166  CB 3F                 SRL A
+    0168  32 FB 43              LD (0x43fb),A
+    016B  7A                    LD A,D
+    016C  CB 27                 SLA A
+    016E  CB 27                 SLA A
+    0170  CB 27                 SLA A
+    0172  CB 27                 SLA A
+    0174  32 7B 43              LD (0x437b),A
+    0177  C9                    RET
+
+L0178:  ; <- called x1
+    0178  3E A0                 LD A,0xa0
+    017A  CD 84 01              CALL 0x0184
+    017D  0C                    INC C
+    017E  79                    LD A,C
+    017F  FE 50                 CP 0x50
+    0181  38 F5                 JR c,0x0178
+    0183  C9                    RET
+
+L0184:  ; <- called x1
+    0184  CB 27                 SLA A
+    0186  47                    LD B,A
+    0187  3A FB 46              LD A,(0x46fb)
+    018A  CB 3F                 SRL A
+    018C  CB 18                 RR B
+    018E  CD 9A 01              CALL 0x019a
+    0191  7B                    LD A,E
+    0192  E6 01                 AND 1
+    0194  C6 80                 ADD A,0x80
+    0196  67                    LD H,A
+    0197  6A                    LD L,D
+    0198  70                    LD (HL),B
+    0199  C9                    RET
+
+L019A:  ; <- called x1
+    019A  3A 7B 43              LD A,(0x437b)
+    019D  81                    ADD A,C
+    019E  57                    LD D,A
+    019F  3A FB 43              LD A,(0x43fb)
+    01A2  CE 00                 ADC A,0
+    01A4  5F                    LD E,A
+    01A5  CB 27                 SLA A
+    01A7  E6 0C                 AND 12
+    01A9  21 00 C0              LD HL,0xc000
+    01AC  85                    ADD A,L
+    01AD  6F                    LD L,A
+    01AE  7E                    LD A,(HL)
+    01AF  C9                    RET
+
+L01B0:  ; <- called x2
+    01B0  CD 2C 01              CALL 0x012c
+    01B3  AF                    XOR A
+    01B4  32 60 40              LD (0x4060),A    ; CUR_X
+    01B7  32 61 40              LD (0x4061),A    ; CUR_Y
+    01BA  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    01BD  20 20 20 20 20 20 ..  DB "                     \xE2\xD1 \x66\x67 \xA6\xA7 \x78\x79 \x62\x63   \x6E\x6F \x72\x73 \x76\x77 \x7A\x7B \x7E\x7F \x82\x83 ",0
+    01F6  AF                    XOR A
+    01F7  32 60 40              LD (0x4060),A    ; CUR_X
+    01FA  3E 01                 LD A,1
+    01FC  32 61 40              LD (0x4061),A    ; CUR_Y
+    01FF  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0202  20 20 20 41 4D 20 ..  DB "   AM 00:00·00       \xE3\xD3 \x68\x69 \xC4\xC5 \xC4\xC5 \x64\x65   \x70\x71 \x74\x75 \x70\x71 \x7C\x7D \x80\x81 \x84\x85        (02)  924-3545",0
+    0250  AF                    XOR A
+    0251  32 60 40              LD (0x4060),A    ; CUR_X
+    0254  3E 02                 LD A,2
+    0256  32 61 40              LD (0x4061),A    ; CUR_Y
+    0259  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    025C  16 1A 1A 1E 1A 1A ..  DB "┌──┬────┬──────┬──────┬────┬──┬──────┬─┐┌──┬────┬──────┬──────┬────┬──┬──────┬─┐",0
+    02AD  AF                    XOR A
+    02AE  32 60 40              LD (0x4060),A    ; CUR_X
+    02B1  3E 03                 LD A,3
+    02B3  32 61 40              LD (0x4061),A    ; CUR_Y
+    02B6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    02B9  15 53 54 15 20 FF ..  DB "│No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M││No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M│",0
+    030A  AF                    XOR A
+    030B  32 60 40              LD (0x4060),A    ; CUR_X
+    030E  3E 04                 LD A,4
+    0310  32 61 40              LD (0x4061),A    ; CUR_Y
+    0313  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0316  17 1A 1A 1F 1A 1A ..  DB "├──┼────┼──────┼──────┼────┼──┼──────┼─┤├──┼────┼──────┼──────┼────┼──┼──────┼─┤",0
+    0367  0E 12                 LD C,0x12
+
+L0369:
+    0369  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    036C  15 20 20 15 20 20 ..  DB "│  │    │      │      │    │  │      │ │",0
+    0395  0D                    DEC C
+    0396  20 D1                 JR nz,0x0369
+    0398  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    039B  13 1A 1A 1B 1A 1A ..  DB "·──┴────┴──────┴──────┴────┴──┴──────┴─┘·──┴────┴──────┴──────┴────┴──┴──────┴─┘",0
+    03EC  C9                    RET
+
+L03ED:  ; <- called x45
+    03ED  AF                    XOR A
+    03EE  32 73 40              LD (0x4073),A
+    03F1  E1                    POP HL
+
+L03F2:
+    03F2  7E                    LD A,(HL)
+    03F3  A7                    AND A
+    03F4  20 03                 JR nz,0x03f9
+    03F6  23                    INC HL
+    03F7  E5                    PUSH HL
+    03F8  C9                    RET
+
+L03F9:
+    03F9  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    03FC  23                    INC HL
+    03FD  18 F3                 JR 0x03f2
+
+L03FF:  ; <- called x57
+    03FF  F5                    PUSH AF
+    0400  32 62 40              LD (0x4062),A
+    0403  C5                    PUSH BC
+    0404  D5                    PUSH DE
+    0405  E5                    PUSH HL
+    0406  DD E5                 PUSH IX
+    0408  FD E5                 PUSH IY
+    040A  3A 60 40              LD A,(0x4060)    ; CUR_X
+    040D  FE 50                 CP 0x50
+    040F  38 14                 JR c,0x0425
+    0411  AF                    XOR A
+    0412  32 60 40              LD (0x4060),A    ; CUR_X
+    0415  3A 61 40              LD A,(0x4061)    ; CUR_Y
+    0418  3C                    INC A
+    0419  32 61 40              LD (0x4061),A    ; CUR_Y
+    041C  FE 14                 CP 0x14
+    041E  38 05                 JR c,0x0425
+    0420  3E 14                 LD A,0x14
+    0422  32 61 40              LD (0x4061),A    ; CUR_Y
+
+L0425:
+    0425  AF                    XOR A
+    0426  32 63 40              LD (0x4063),A
+    0429  47                    LD B,A
+    042A  3A 61 40              LD A,(0x4061)    ; CUR_Y
+    042D  CB 27                 SLA A
+    042F  CB 10                 RL B
+    0431  CB 27                 SLA A
+    0433  CB 10                 RL B
+    0435  CB 27                 SLA A
+    0437  CB 10                 RL B
+    0439  CB 27                 SLA A
+    043B  CB 10                 RL B
+    043D  50                    LD D,B
+    043E  5F                    LD E,A
+    043F  CB 27                 SLA A
+    0441  CB 10                 RL B
+    0443  CB 27                 SLA A
+    0445  CB 10                 RL B
+    0447  83                    ADD A,E
+    0448  5F                    LD E,A
+    0449  78                    LD A,B
+    044A  8A                    ADC A,D
+    044B  57                    LD D,A
+    044C  3A 60 40              LD A,(0x4060)    ; CUR_X
+    044F  83                    ADD A,E
+    0450  5F                    LD E,A
+    0451  30 01                 JR nc,0x0454
+    0453  14                    INC D
+
+L0454:
+    0454  3A FB 45              LD A,(0x45fb)
+    0457  0F                    RRCA
+    0458  0F                    RRCA
+    0459  0F                    RRCA
+    045A  0F                    RRCA
+    045B  47                    LD B,A
+    045C  E6 F0                 AND 0xf0
+    045E  83                    ADD A,E
+    045F  5F                    LD E,A
+    0460  30 06                 JR nc,0x0468
+    0462  78                    LD A,B
+    0463  E6 0F                 AND 15
+    0465  3C                    INC A
+    0466  18 03                 JR 0x046b
+
+L0468:
+    0468  78                    LD A,B
+    0469  E6 0F                 AND 15
+
+L046B:
+    046B  82                    ADD A,D
+    046C  57                    LD D,A
+    046D  CB 27                 SLA A
+    046F  E6 0C                 AND 12
+    0471  21 00 C0              LD HL,0xc000
+    0474  85                    ADD A,L
+    0475  6F                    LD L,A
+    0476  7E                    LD A,(HL)
+    0477  7A                    LD A,D
+    0478  E6 01                 AND 1
+    047A  C6 80                 ADD A,0x80
+    047C  67                    LD H,A
+    047D  6B                    LD L,E
+    047E  3A 62 40              LD A,(0x4062)
+    0481  77                    LD (HL),A
+    0482  21 60 40              LD HL,0x4060    ; CUR_X
+    0485  34                    INC (HL)
+    0486  CD 00 28              CALL 0x2800
+    0489  FD E1                 POP IY
+    048B  DD E1                 POP IX
+    048D  E1                    POP HL
+    048E  D1                    POP DE
+    048F  C1                    POP BC
+    0490  F1                    POP AF
+    0491  C9                    RET
+
+L0492:  ; <- called x2
+    0492  06 09                 LD B,9
+    0494  0E 05                 LD C,5
+    0496  DD 21 C8 04           LD IX,0x4c8
+
+L049A:
+    049A  3E 01                 LD A,1
+    049C  32 60 40              LD (0x4060),A    ; CUR_X
+    049F  79                    LD A,C
+    04A0  32 61 40              LD (0x4061),A    ; CUR_Y
+    04A3  DD 7E 00              LD A,(IX)
+    04A6  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    04A9  DD 23                 INC IX
+    04AB  0C                    INC C
+    04AC  10 EC                 DJNZ 0x049a
+    04AE  06 09                 LD B,9
+    04B0  0E 05                 LD C,5
+
+L04B2:
+    04B2  3E 29                 LD A,0x29
+    04B4  32 60 40              LD (0x4060),A    ; CUR_X
+    04B7  79                    LD A,C
+    04B8  32 61 40              LD (0x4061),A    ; CUR_Y
+    04BB  DD 7E 00              LD A,(IX)
+    04BE  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    04C1  DD 23                 INC IX
+    04C3  0C                    INC C
+    04C4  10 EC                 DJNZ 0x04b2
+    04C6  C9                    RET
+    04C7  00                    NOP
+    04C8  01 02 03              LD BC,0x302
+    04CB  04                    INC B
+    04CC  05                    DEC B
+    04CD  06 07                 LD B,7
+    04CF  08                    EX AF,AF'
+    04D0  09                    ADD HL,BC
+    04D1  10 11                 DJNZ 0x04e4
+    04D3  12                    LD (DE),A
+    04D4  13                    INC DE
+    04D5  14                    INC D
+    04D6  15                    DEC D
+    04D7  16 17                 LD D,0x17
+    04D9  18 19                 JR 0x04f4
+    04DB  20 21                 JR nz,0x04fe
+    04DD  22 23 24              LD (0x2423),HL
+    04E0  25                    DEC H
+    04E1  26 27                 LD H,0x27
+    04E3  28 29                 JR z,0x050e
+    04E5  30 31                 JR nc,0x0518
+    04E7  32 33 34              LD (0x3433),A
+    04EA  35                    DEC (HL)
+    04EB  36 37                 LD (HL),0x37
+    04ED  38 39                 JR c,0x0528
+    04EF  40                    LD B,B
+    04F0  41                    LD B,C
+    04F1  42                    LD B,D
+    04F2  43                    LD B,E
+    04F3  44                    LD B,H
+
+L04F4:
+    04F4  45                    LD B,L
+    04F5  46                    LD B,(HL)
+    04F6  47                    LD B,A
+    04F7  48                    LD C,B
+    04F8  49                    LD C,C
+    04F9  50                    LD D,B
+    04FA  51                    LD D,C
+    04FB  52                    LD D,D
+    04FC  53                    LD D,E
+    04FD  54                    LD D,H
+
+L04FE:
+    04FE  55                    LD D,L
+    04FF  56                    LD D,(HL)
+    0500  57                    LD D,A
+    0501  58                    LD E,B
+    0502  59                    LD E,C
+
+L0503:  ; <- called x31
+    0503  F5                    PUSH AF
+    0504  CB 3F                 SRL A
+    0506  CB 3F                 SRL A
+    0508  CB 3F                 SRL A
+    050A  CB 3F                 SRL A
+    050C  CD 12 05              CALL 0x0512
+    050F  F1                    POP AF
+    0510  E6 0F                 AND 15
+
+L0512:  ; <- called x1
+    0512  F6 30                 OR 0x30
+    0514  FE BA                 CP 0xba
+    0516  38 02                 JR c,0x051a
+
+L0518:
+    0518  C6 07                 ADD A,7
+
+L051A:
+    051A  C3 FF 03              JP 0x03ff    ; PUTCHAR
+
+L051D:  ; <- called x2
+    051D  0E 00                 LD C,0
+    051F  06 12                 LD B,0x12
+    0521  DD 21 80 46           LD IX,0x4680
+
+L0525:
+    0525  79                    LD A,C
+    0526  32 68 40              LD (0x4068),A
+    0529  CD 61 05              CALL 0x0561
+    052C  3A 60 40              LD A,(0x4060)    ; CUR_X
+    052F  C6 03                 ADD A,3
+    0531  32 60 40              LD (0x4060),A    ; CUR_X
+    0534  DD 7E 20              LD A,(IX+0x20)
+    0537  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    053A  3E 30                 LD A,0x30
+    053C  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    053F  3E 30                 LD A,0x30
+    0541  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0544  3A 60 40              LD A,(0x4060)    ; CUR_X
+    0547  C6 14                 ADD A,0x14
+    0549  32 60 40              LD (0x4060),A    ; CUR_X
+    054C  DD 7E 00              LD A,(IX)
+    054F  21 C7 04              LD HL,0x4c7
+    0552  85                    ADD A,L
+    0553  6F                    LD L,A
+    0554  30 01                 JR nc,0x0557
+    0556  24                    INC H
+
+L0557:
+    0557  7E                    LD A,(HL)
+    0558  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    055B  DD 23                 INC IX
+    055D  0C                    INC C
+    055E  10 C5                 DJNZ 0x0525
+    0560  C9                    RET
+
+L0561:  ; <- called x6
+    0561  F5                    PUSH AF
+    0562  E5                    PUSH HL
+    0563  3E 01                 LD A,1
+    0565  32 60 40              LD (0x4060),A    ; CUR_X
+    0568  3A 68 40              LD A,(0x4068)
+    056B  FE 09                 CP 9
+    056D  38 07                 JR c,0x0576
+    056F  D6 09                 SUB 9
+    0571  21 60 40              LD HL,0x4060    ; CUR_X
+    0574  36 29                 LD (HL),0x29
+
+L0576:
+    0576  C6 05                 ADD A,5
+    0578  32 61 40              LD (0x4061),A    ; CUR_Y
+    057B  E1                    POP HL
+    057C  F1                    POP AF
+    057D  C9                    RET
+
+L057E:  ; <- called x1
+    057E  3A 1A 42              LD A,(0x421a)
+    0581  32 70 42              LD (0x4270),A
+    0584  3A 1B 42              LD A,(0x421b)
+    0587  32 71 42              LD (0x4271),A
+    058A  3A 1C 42              LD A,(0x421c)
+    058D  32 72 42              LD (0x4272),A
+    0590  06 00                 LD B,0
+    0592  0E 08                 LD C,8
+    0594  DB 01                 IN A,(0x0001)
+    0596  FE FF                 CP 0xff
+    0598  28 19                 JR z,0x05b3
+    059A  57                    LD D,A
+    059B  3E 64                 LD A,0x64
+    059D  CD FD 05              CALL 0x05fd
+    05A0  DB 01                 IN A,(0x0001)
+    05A2  BA                    CP D
+    05A3  20 0E                 JR nz,0x05b3
+    05A5  2F                    CPL
+    05A6  21 70 42              LD HL,0x4270
+    05A9  A6                    AND (HL)
+    05AA  28 07                 JR z,0x05b3
+    05AC  32 1A 42              LD (0x421a),A
+    05AF  5F                    LD E,A
+    05B0  CD 06 06              CALL 0x0606
+
+L05B3:
+    05B3  06 08                 LD B,8
+    05B5  0E 10                 LD C,0x10
+    05B7  DB 02                 IN A,(0x0002)
+    05B9  FE FF                 CP 0xff
+    05BB  28 19                 JR z,0x05d6
+    05BD  57                    LD D,A
+    05BE  3E 64                 LD A,0x64
+    05C0  CD FD 05              CALL 0x05fd
+    05C3  DB 02                 IN A,(0x0002)
+    05C5  BA                    CP D
+    05C6  20 0E                 JR nz,0x05d6
+    05C8  2F                    CPL
+    05C9  21 71 42              LD HL,0x4271
+    05CC  A6                    AND (HL)
+    05CD  28 07                 JR z,0x05d6
+    05CF  32 1B 42              LD (0x421b),A
+    05D2  5F                    LD E,A
+    05D3  CD 06 06              CALL 0x0606
+
+L05D6:
+    05D6  06 10                 LD B,0x10
+    05D8  0E 18                 LD C,0x18
+    05DA  DB 03                 IN A,(0x0003)
+    05DC  E6 03                 AND 3
+    05DE  FE 03                 CP 3
+    05E0  C8                    RET z
+    05E1  57                    LD D,A
+    05E2  3E 64                 LD A,0x64
+    05E4  CD FD 05              CALL 0x05fd
+    05E7  DB 03                 IN A,(0x0003)
+    05E9  E6 03                 AND 3
+    05EB  BA                    CP D
+    05EC  C0                    RET nz
+    05ED  2F                    CPL
+    05EE  21 72 42              LD HL,0x4272
+    05F1  A6                    AND (HL)
+    05F2  E6 03                 AND 3
+    05F4  C8                    RET z
+    05F5  32 1C 42              LD (0x421c),A
+    05F8  5F                    LD E,A
+    05F9  CD 06 06              CALL 0x0606
+    05FC  C9                    RET
+
+L05FD:  ; <- called x3
+    05FD  F5                    PUSH AF
+
+L05FE:
+    05FE  3D                    DEC A
+    05FF  20 FD                 JR nz,0x05fe
+    0601  F1                    POP AF
+    0602  3D                    DEC A
+    0603  20 F8                 JR nz,0x05fd
+    0605  C9                    RET
+
+L0606:  ; <- called x3
+    0606  CB 3B                 SRL E
+    0608  38 06                 JR c,0x0610
+
+L060A:
+    060A  04                    INC B
+    060B  78                    LD A,B
+    060C  B9                    CP C
+    060D  20 F7                 JR nz,0x0606
+    060F  C9                    RET
+
+L0610:
+    0610  D5                    PUSH DE
+    0611  C5                    PUSH BC
+    0612  78                    LD A,B
+    0613  32 68 40              LD (0x4068),A
+    0616  CD 61 05              CALL 0x0561
+    0619  3A 68 40              LD A,(0x4068)
+    061C  21 C8 04              LD HL,0x4c8
+    061F  85                    ADD A,L
+    0620  6F                    LD L,A
+    0621  30 01                 JR nc,0x0624
+    0623  24                    INC H
+
+L0624:
+    0624  7E                    LD A,(HL)
+    0625  CB 3F                 SRL A
+    0627  CB 3F                 SRL A
+    0629  CB 3F                 SRL A
+    062B  CB 3F                 SRL A
+    062D  F6 B0                 OR 0xb0
+    062F  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0632  7E                    LD A,(HL)
+    0633  E6 0F                 AND 15
+    0635  F6 B0                 OR 0xb0
+    0637  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    063A  3A 60 40              LD A,(0x4060)    ; CUR_X
+    063D  C6 06                 ADD A,6
+    063F  32 60 40              LD (0x4060),A    ; CUR_X
+    0642  CD 89 06              CALL 0x0689
+    0645  DD 2A 6B 40           LD IX,(0x406b)
+    0649  DD 7E 00              LD A,(IX)
+    064C  6F                    LD L,A
+    064D  FE 12                 CP 0x12
+    064F  38 1A                 JR c,0x066b
+    0651  3E 50                 LD A,0x50
+    0653  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0656  7D                    LD A,L
+    0657  FE 12                 CP 0x12
+    0659  28 1B                 JR z,0x0676
+    065B  E6 0F                 AND 15
+    065D  FE 02                 CP 2
+    065F  38 05                 JR c,0x0666
+    0661  7D                    LD A,L
+    0662  D6 12                 SUB 0x12
+    0664  18 10                 JR 0x0676
+
+L0666:
+    0666  7D                    LD A,L
+    0667  D6 18                 SUB 0x18
+    0669  18 0B                 JR 0x0676
+
+L066B:
+    066B  3E 41                 LD A,0x41
+    066D  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0670  7D                    LD A,L
+    0671  A7                    AND A
+    0672  20 02                 JR nz,0x0676
+    0674  3E 12                 LD A,0x12
+
+L0676:
+    0676  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    0679  3E 3A                 LD A,0x3a
+    067B  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    067E  DD 7E 01              LD A,(IX+1)
+    0681  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    0684  C1                    POP BC
+    0685  D1                    POP DE
+    0686  C3 0A 06              JP 0x060a
+
+L0689:  ; <- called x8
+    0689  F5                    PUSH AF
+    068A  C5                    PUSH BC
+    068B  D5                    PUSH DE
+    068C  E5                    PUSH HL
+    068D  3A 68 40              LD A,(0x4068)
+    0690  CB 27                 SLA A
+    0692  21 D0 06              LD HL,0x6d0
+    0695  85                    ADD A,L
+    0696  6F                    LD L,A
+    0697  30 01                 JR nc,0x069a
+    0699  24                    INC H
+
+L069A:
+    069A  4E                    LD C,(HL)
+    069B  23                    INC HL
+    069C  46                    LD B,(HL)
+    069D  3A 68 40              LD A,(0x4068)
+    06A0  21 80 46              LD HL,0x4680
+    06A3  85                    ADD A,L
+    06A4  6F                    LD L,A
+    06A5  7E                    LD A,(HL)
+    06A6  FE 26                 CP 0x26
+    06A8  38 02                 JR c,0x06ac
+    06AA  3E 26                 LD A,0x26
+
+L06AC:
+    06AC  5F                    LD E,A
+    06AD  26 00                 LD H,0
+    06AF  6F                    LD L,A
+    06B0  CB 25                 SLA L
+    06B2  CB 14                 RL H
+    06B4  CB 25                 SLA L
+    06B6  CB 14                 RL H
+    06B8  CB 25                 SLA L
+    06BA  CB 14                 RL H
+    06BC  7B                    LD A,E
+    06BD  85                    ADD A,L
+    06BE  6F                    LD L,A
+    06BF  30 01                 JR nc,0x06c2
+    06C1  24                    INC H
+
+L06C2:
+    06C2  09                    ADD HL,BC
+    06C3  7C                    LD A,H
+    06C4  32 6C 40              LD (0x406c),A
+    06C7  7D                    LD A,L
+    06C8  32 6B 40              LD (0x406b),A
+    06CB  E1                    POP HL
+    06CC  D1                    POP DE
+    06CD  C1                    POP BC
+    06CE  F1                    POP AF
+    06CF  C9                    RET
+    06D0  00                    NOP
+    06D1  47                    LD B,A
+    06D2  60                    LD H,B
+    06D3  48                    LD C,B
+    06D4  C0                    RET nz
+    06D5  49                    LD C,C
+    06D6  20 4B                 JR nz,0x0723
+    06D8  80                    ADD A,B
+    06D9  4C                    LD C,H
+    06DA  E0                    RET po
+    06DB  4D                    LD C,L
+    06DC  40                    LD B,B
+    06DD  4F                    LD C,A
+    06DE  A0                    AND B
+    06DF  50                    LD D,B
+    06E0  00                    NOP
+    06E1  52                    LD D,D
+    06E2  60                    LD H,B
+    06E3  53                    LD D,E
+    06E4  C0                    RET nz
+    06E5  54                    LD D,H
+    06E6  20 56                 JR nz,0x073e
+    06E8  80                    ADD A,B
+    06E9  57                    LD D,A
+    06EA  E0                    RET po
+    06EB  58                    LD E,B
+    06EC  40                    LD B,B
+    06ED  5A                    LD E,D
+    06EE  A0                    AND B
+    06EF  5B                    LD E,E
+    06F0  00                    NOP
+    06F1  5D                    LD E,L
+    06F2  60                    LD H,B
+    06F3  5E                    LD E,(HL)
+
+L06F4:  ; <- called x2
+    06F4  3E 0F                 LD A,15
+    06F6  32 61 40              LD (0x4061),A    ; CUR_Y
+    06F9  32 FB 44              LD (0x44fb),A
+    06FC  AF                    XOR A
+    06FD  32 7B 44              LD (0x447b),A
+    0700  CD 3A 01              CALL 0x013a
+    0703  3E 10                 LD A,0x10
+    0705  32 61 40              LD (0x4061),A    ; CUR_Y
+    0708  3E 01                 LD A,1
+    070A  32 60 40              LD (0x4060),A    ; CUR_X
+    070D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0710  C9 D1 20 D4 BB 20 ..  DB "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 \x7A\x7B\xBE\xBF\xAE\xAF\xCC\xC8 ",0
+    0750  21 61 40              LD HL,0x4061    ; CUR_Y
+    0753  34                    INC (HL)
+    0754  3E 01                 LD A,1
+    0756  32 60 40              LD (0x4060),A    ; CUR_X
+    0759  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    075C  D2 D3 20 BC BD 20 ..  DB "\xD2\xD3 \xBC\xBD \xFB  \xF2 [_]\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA \x7C\x7D\xE4\xE5\xCA\xCB\xCE\xCF ",0
+    079C  21 61 40              LD HL,0x4061    ; CUR_Y
+    079F  34                    INC (HL)
+    07A0  34                    INC (HL)
+    07A1  3E 01                 LD A,1
+    07A3  32 60 40              LD (0x4060),A    ; CUR_X
+    07A6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    07A9  C9 D1 20 D4 BB 20 ..  DB "\xC9\xD1 \xD4\xBB \xE6\xE7\xEA\xEB \xEE\xEF",0
+    07B7  21 61 40              LD HL,0x4061    ; CUR_Y
+    07BA  34                    INC (HL)
+    07BB  7E                    LD A,(HL)
+    07BC  32 FB 44              LD (0x44fb),A
+    07BF  3E 01                 LD A,1
+    07C1  32 60 40              LD (0x4060),A    ; CUR_X
+    07C4  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    07C7  D2 D3 20 BC BD 20 ..  DB "\xD2\xD3 \xBC\xBD \xE8\xE9\xEC\xED \xF0 ",0
+    07D5  3E 0E                 LD A,14
+    07D7  32 7B 44              LD (0x447b),A
+
+L07DA:
+    07DA  CD D1 08              CALL 0x08d1
+    07DD  FE 30                 CP 0x30
+    07DF  28 F9                 JR z,0x07da
+    07E1  FE 36                 CP 0x36
+    07E3  38 0C                 JR c,0x07f1
+    07E5  FE 47                 CP 0x47
+    07E7  CA 24 08              JP z,0x0824
+    07EA  FE 46                 CP 0x46
+    07EC  20 EC                 JR nz,0x07da
+    07EE  C3 DE 09              JP 0x09de
+
+L07F1:
+    07F1  3E 0F                 LD A,15
+    07F3  32 FB 44              LD (0x44fb),A
+    07F6  AF                    XOR A
+    07F7  32 7B 44              LD (0x447b),A
+    07FA  CD 3A 01              CALL 0x013a
+    07FD  3A 67 40              LD A,(0x4067)
+    0800  E6 0F                 AND 15
+    0802  3D                    DEC A
+    0803  CB 27                 SLA A
+    0805  21 1A 08              LD HL,0x81a
+    0808  85                    ADD A,L
+    0809  6F                    LD L,A
+    080A  30 01                 JR nc,0x080d
+    080C  24                    INC H
+
+L080D:
+    080D  7E                    LD A,(HL)
+    080E  32 6B 40              LD (0x406b),A
+    0811  23                    INC HL
+    0812  7E                    LD A,(HL)
+    0813  32 6C 40              LD (0x406c),A
+    0816  2A 6B 40              LD HL,(0x406b)
+    0819  E9                    JP (HL)
+    081A  D8                    RET c
+    081B  1E 26                 LD E,0x26
+    081D  16 EB                 LD D,0xeb
+    081F  0F                    RRCA
+    0820  0A                    LD A,(BC)
+    0821  0E 97                 LD C,0x97
+    0823  0B                    DEC BC
+
+L0824:
+    0824  CD 01 0B              CALL 0x0b01
+    0827  3E 11                 LD A,0x11
+    0829  32 61 40              LD (0x4061),A    ; CUR_Y
+    082C  32 FB 44              LD (0x44fb),A
+    082F  3E 0A                 LD A,10
+    0831  32 60 40              LD (0x4060),A    ; CUR_X
+    0834  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0837  55 20 44 20 2E 20 ..  DB "새 암 호 를  입 력 하 시 요  !",0
+    084D  3E 20                 LD A,0x20
+    084F  32 7B 44              LD (0x447b),A
+
+L0852:
+    0852  CD D1 08              CALL 0x08d1
+    0855  FE 42                 CP 0x42
+    0857  C8                    RET z
+    0858  FE 3A                 CP 0x3a
+    085A  30 F6                 JR nc,0x0852
+    085C  F6 80                 OR 0x80
+    085E  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0861  CB 27                 SLA A
+    0863  CB 27                 SLA A
+    0865  CB 27                 SLA A
+    0867  CB 27                 SLA A
+    0869  32 F5 40              LD (0x40f5),A
+    086C  21 7B 44              LD HL,0x447b
+    086F  34                    INC (HL)
+
+L0870:
+    0870  CD D1 08              CALL 0x08d1
+    0873  FE 42                 CP 0x42
+    0875  C8                    RET z
+    0876  FE 3A                 CP 0x3a
+    0878  30 F6                 JR nc,0x0870
+    087A  F6 80                 OR 0x80
+    087C  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    087F  E6 0F                 AND 15
+    0881  21 F5 40              LD HL,0x40f5
+    0884  B6                    OR (HL)
+    0885  77                    LD (HL),A
+    0886  21 7B 44              LD HL,0x447b
+    0889  34                    INC (HL)
+
+L088A:
+    088A  CD D1 08              CALL 0x08d1
+    088D  FE 42                 CP 0x42
+    088F  C8                    RET z
+    0890  FE 3A                 CP 0x3a
+    0892  30 F6                 JR nc,0x088a
+    0894  F6 80                 OR 0x80
+    0896  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0899  CB 27                 SLA A
+    089B  CB 27                 SLA A
+    089D  CB 27                 SLA A
+    089F  CB 27                 SLA A
+    08A1  32 F4 40              LD (0x40f4),A
+    08A4  21 7B 44              LD HL,0x447b
+    08A7  34                    INC (HL)
+
+L08A8:
+    08A8  CD D1 08              CALL 0x08d1
+    08AB  FE 42                 CP 0x42
+    08AD  C8                    RET z
+    08AE  FE 3A                 CP 0x3a
+    08B0  30 F6                 JR nc,0x08a8
+    08B2  F6 80                 OR 0x80
+    08B4  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    08B7  E6 0F                 AND 15
+    08B9  21 F4 40              LD HL,0x40f4
+    08BC  B6                    OR (HL)
+    08BD  77                    LD (HL),A
+    08BE  CD C1 0A              CALL 0x0ac1
+    08C1  FE 45                 CP 0x45
+    08C3  C0                    RET nz
+    08C4  3A F4 40              LD A,(0x40f4)
+    08C7  32 F0 40              LD (0x40f0),A
+    08CA  3A F5 40              LD A,(0x40f5)
+    08CD  32 F1 40              LD (0x40f1),A
+    08D0  C9                    RET
+
+L08D1:  ; <- called x36
+    08D1  CD 52 01              CALL 0x0152
+    08D4  CD 03 09              CALL 0x0903
+
+L08D7:
+    08D7  CD 23 09              CALL 0x0923
+    08DA  CD 00 28              CALL 0x2800
+    08DD  A7                    AND A
+    08DE  28 F7                 JR z,0x08d7
+    08E0  32 67 40              LD (0x4067),A
+
+L08E3:
+    08E3  CD 23 09              CALL 0x0923
+    08E6  CD 00 28              CALL 0x2800
+    08E9  A7                    AND A
+    08EA  20 F7                 JR nz,0x08e3
+    08EC  C5                    PUSH BC
+    08ED  06 80                 LD B,0x80
+
+L08EF:
+    08EF  3A 00 E0              LD A,(0xe000)
+    08F2  3E 04                 LD A,4
+
+L08F4:
+    08F4  F5                    PUSH AF
+
+L08F5:
+    08F5  3D                    DEC A
+    08F6  20 FD                 JR nz,0x08f5
+    08F8  F1                    POP AF
+    08F9  3D                    DEC A
+    08FA  20 F8                 JR nz,0x08f4
+    08FC  10 F1                 DJNZ 0x08ef
+    08FE  C1                    POP BC
+    08FF  3A 67 40              LD A,(0x4067)
+    0902  C9                    RET
+
+L0903:  ; <- called x1
+    0903  3E 0F                 LD A,15
+    0905  32 00 C0              LD (0xc000),A
+    0908  3A 7B 44              LD A,(0x447b)
+    090B  FE 50                 CP 0x50
+    090D  D0                    RET nc
+    090E  21 7B 43              LD HL,0x437b
+    0911  86                    ADD A,(HL)
+    0912  32 01 C0              LD (0xc001),A
+    0915  3E 0E                 LD A,14
+    0917  32 00 C0              LD (0xc000),A
+    091A  3A FB 43              LD A,(0x43fb)
+    091D  CE 00                 ADC A,0
+    091F  32 01 C0              LD (0xc001),A
+    0922  C9                    RET
+
+L0923:  ; <- called x2
+    0923  3E 0E                 LD A,14
+    0925  32 00 F0              LD (0xf000),A
+    0928  00                    NOP
+    0929  00                    NOP
+    092A  00                    NOP
+    092B  C5                    PUSH BC
+
+L092C:
+    092C  DB 00                 IN A,(0x0000)
+    092E  47                    LD B,A
+    092F  DB 00                 IN A,(0x0000)
+    0931  B8                    CP B
+    0932  20 F8                 JR nz,0x092c
+    0934  C1                    POP BC
+    0935  CB 47                 BIT 0,A
+    0937  20 03                 JR nz,0x093c
+    0939  3E 37                 LD A,0x37
+    093B  C9                    RET
+
+L093C:
+    093C  CB 4F                 BIT 1,A
+    093E  20 03                 JR nz,0x0943
+    0940  3E 34                 LD A,0x34
+    0942  C9                    RET
+
+L0943:
+    0943  CB 57                 BIT 2,A
+    0945  20 03                 JR nz,0x094a
+    0947  3E 31                 LD A,0x31
+    0949  C9                    RET
+
+L094A:
+    094A  CB 5F                 BIT 3,A
+    094C  20 03                 JR nz,0x0951
+    094E  3E 42                 LD A,0x42
+    0950  C9                    RET
+
+L0951:
+    0951  3E 0D                 LD A,13
+    0953  32 00 F0              LD (0xf000),A
+    0956  00                    NOP
+    0957  00                    NOP
+    0958  00                    NOP
+    0959  C5                    PUSH BC
+
+L095A:
+    095A  DB 00                 IN A,(0x0000)
+    095C  47                    LD B,A
+    095D  DB 00                 IN A,(0x0000)
+    095F  B8                    CP B
+    0960  20 F8                 JR nz,0x095a
+    0962  C1                    POP BC
+    0963  CB 47                 BIT 0,A
+    0965  20 03                 JR nz,0x096a
+    0967  3E 38                 LD A,0x38
+    0969  C9                    RET
+
+L096A:
+    096A  CB 4F                 BIT 1,A
+    096C  20 03                 JR nz,0x0971
+    096E  3E 35                 LD A,0x35
+    0970  C9                    RET
+
+L0971:
+    0971  CB 57                 BIT 2,A
+    0973  20 03                 JR nz,0x0978
+    0975  3E 32                 LD A,0x32
+    0977  C9                    RET
+
+L0978:
+    0978  CB 5F                 BIT 3,A
+    097A  20 03                 JR nz,0x097f
+    097C  3E 30                 LD A,0x30
+    097E  C9                    RET
+
+L097F:
+    097F  3E 0B                 LD A,11
+    0981  32 00 F0              LD (0xf000),A
+    0984  00                    NOP
+    0985  00                    NOP
+    0986  00                    NOP
+    0987  C5                    PUSH BC
+
+L0988:
+    0988  DB 00                 IN A,(0x0000)
+    098A  47                    LD B,A
+    098B  DB 00                 IN A,(0x0000)
+    098D  B8                    CP B
+    098E  20 F8                 JR nz,0x0988
+    0990  C1                    POP BC
+    0991  CB 47                 BIT 0,A
+    0993  20 03                 JR nz,0x0998
+    0995  3E 39                 LD A,0x39
+    0997  C9                    RET
+
+L0998:
+    0998  CB 4F                 BIT 1,A
+    099A  20 03                 JR nz,0x099f
+    099C  3E 36                 LD A,0x36
+    099E  C9                    RET
+
+L099F:
+    099F  CB 57                 BIT 2,A
+    09A1  20 03                 JR nz,0x09a6
+    09A3  3E 33                 LD A,0x33
+    09A5  C9                    RET
+
+L09A6:
+    09A6  CB 5F                 BIT 3,A
+    09A8  20 03                 JR nz,0x09ad
+    09AA  3E 45                 LD A,0x45
+    09AC  C9                    RET
+
+L09AD:
+    09AD  3E 07                 LD A,7
+    09AF  32 00 F0              LD (0xf000),A
+    09B2  00                    NOP
+    09B3  00                    NOP
+    09B4  00                    NOP
+    09B5  C5                    PUSH BC
+
+L09B6:
+    09B6  DB 00                 IN A,(0x0000)
+    09B8  47                    LD B,A
+    09B9  DB 00                 IN A,(0x0000)
+    09BB  B8                    CP B
+    09BC  20 F8                 JR nz,0x09b6
+    09BE  C1                    POP BC
+    09BF  CB 47                 BIT 0,A
+    09C1  20 03                 JR nz,0x09c6
+    09C3  3E 46                 LD A,0x46
+    09C5  C9                    RET
+
+L09C6:
+    09C6  CB 4F                 BIT 1,A
+    09C8  20 03                 JR nz,0x09cd
+    09CA  3E 47                 LD A,0x47
+    09CC  C9                    RET
+
+L09CD:
+    09CD  CB 57                 BIT 2,A
+    09CF  20 03                 JR nz,0x09d4
+    09D1  3E 00                 LD A,0
+    09D3  C9                    RET
+
+L09D4:
+    09D4  CB 5F                 BIT 3,A
+    09D6  20 03                 JR nz,0x09db
+    09D8  3E 00                 LD A,0
+    09DA  C9                    RET
+
+L09DB:
+    09DB  3E 00                 LD A,0
+    09DD  C9                    RET
+
+L09DE:
+    09DE  CD 01 0B              CALL 0x0b01
+    09E1  00                    NOP
+    09E2  CD C1 0A              CALL 0x0ac1
+    09E5  FE 45                 CP 0x45
+    09E7  C0                    RET nz
+    09E8  F3                    DI
+    09E9  31 F0 5F              LD SP,0x5ff0
+    09EC  AF                    XOR A
+    09ED  32 00 40              LD (0x4000),A
+    09F0  CD 2C 01              CALL 0x012c
+    09F3  3E 07                 LD A,7
+    09F5  32 61 40              LD (0x4061),A    ; CUR_Y
+    09F8  3E 20                 LD A,0x20
+    09FA  32 60 40              LD (0x4060),A    ; CUR_X
+    09FD  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0A00  39 33 30 31 31 35 ..  DB "930115",0
+    0A07  3E 0C                 LD A,12
+    0A09  32 61 40              LD (0x4061),A    ; CUR_Y
+    0A0C  3E 1A                 LD A,0x1a
+    0A0E  32 60 40              LD (0x4060),A    ; CUR_X
+    0A11  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0A14  2A 20 2B 20 C7 20 ..  DB "레 인 의  스 위 치 를  내 리 시 오",0
+    0A2C  3E 14                 LD A,0x14
+    0A2E  32 61 40              LD (0x4061),A    ; CUR_Y
+    0A31  3E 1A                 LD A,0x1a
+    0A33  32 60 40              LD (0x4060),A    ; CUR_X
+    0A36  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0A39  30 30 30 30 30 30 ..  DB "00000000000000000000",0
+
+L0A4E:
+    0A4E  DB 01                 IN A,(0x0001)
+    0A50  EE FF                 XOR 0xff
+    0A52  20 FA                 JR nz,0x0a4e
+    0A54  DB 02                 IN A,(0x0002)
+    0A56  EE FF                 XOR 0xff
+    0A58  20 F4                 JR nz,0x0a4e
+    0A5A  DB 03                 IN A,(0x0003)
+    0A5C  EE FF                 XOR 0xff
+    0A5E  20 EE                 JR nz,0x0a4e
+    0A60  CD B0 01              CALL 0x01b0
+    0A63  CD 92 04              CALL 0x0492
+    0A66  21 00 45              LD HL,0x4500
+    0A69  11 01 45              LD DE,0x4501
+    0A6C  36 00                 LD (HL),0
+    0A6E  01 47 00              LD BC,0x47
+    0A71  ED B0                 LDIR
+    0A73  21 1A 42              LD HL,0x421a
+    0A76  11 1B 42              LD DE,0x421b
+    0A79  36 00                 LD (HL),0
+    0A7B  01 05 00              LD BC,5
+    0A7E  ED B0                 LDIR
+    0A80  21 06 42              LD HL,0x4206
+    0A83  11 07 42              LD DE,0x4207
+    0A86  36 00                 LD (HL),0
+    0A88  01 05 00              LD BC,5
+    0A8B  ED B0                 LDIR
+    0A8D  21 80 46              LD HL,0x4680
+    0A90  11 81 46              LD DE,0x4681
+    0A93  36 00                 LD (HL),0
+    0A95  01 17 00              LD BC,0x17
+    0A98  ED B0                 LDIR
+    0A9A  21 A0 45              LD HL,0x45a0
+    0A9D  11 A1 45              LD DE,0x45a1
+    0AA0  36 00                 LD (HL),0
+    0AA2  01 17 00              LD BC,0x17
+    0AA5  ED B0                 LDIR
+    0AA7  21 00 47              LD HL,0x4700
+    0AAA  11 01 47              LD DE,0x4701
+    0AAD  36 00                 LD (HL),0
+    0AAF  01 80 18              LD BC,0x1880
+    0AB2  ED B0                 LDIR
+    0AB4  CD 1D 05              CALL 0x051d
+    0AB7  3E FF                 LD A,0xff
+    0AB9  32 00 40              LD (0x4000),A
+
+L0ABC:
+    0ABC  CD F4 06              CALL 0x06f4
+    0ABF  18 FB                 JR 0x0abc
+
+L0AC1:  ; <- called x5
+    0AC1  3E 14                 LD A,0x14
+    0AC3  32 61 40              LD (0x4061),A    ; CUR_Y
+    0AC6  32 FB 44              LD (0x44fb),A
+    0AC9  3E 05                 LD A,5
+    0ACB  32 60 40              LD (0x4060),A    ; CUR_X
+    0ACE  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0AD1  56 20 57 20 FD 20 ..  DB "진 행 ( Y e s )  정 지 ( N o ) !",0
+    0AEE  3E 21                 LD A,0x21
+    0AF0  32 7B 44              LD (0x447b),A
+
+L0AF3:
+    0AF3  CD D1 08              CALL 0x08d1
+    0AF6  FE C9                 CP 0xc9
+    0AF8  C8                    RET z
+    0AF9  FE 45                 CP 0x45
+    0AFB  C8                    RET z
+    0AFC  FE 42                 CP 0x42
+    0AFE  C8                    RET z
+    0AFF  18 F2                 JR 0x0af3
+
+L0B01:  ; <- called x3
+    0B01  3E 0F                 LD A,15
+    0B03  32 FB 44              LD (0x44fb),A
+    0B06  3E 00                 LD A,0
+    0B08  32 7B 44              LD (0x447b),A
+    0B0B  CD 3A 01              CALL 0x013a
+    0B0E  3E 11                 LD A,0x11
+    0B10  32 61 40              LD (0x4061),A    ; CUR_Y
+    0B13  32 FB 44              LD (0x44fb),A
+    0B16  3E 0A                 LD A,10
+    0B18  32 60 40              LD (0x4060),A    ; CUR_X
+    0B1B  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0B1E  44 20 2E 20 2F 20 ..  DB "암 호 를  입 력 하 시 요 !",0
+    0B31  3E 28                 LD A,0x28
+    0B33  32 7B 44              LD (0x447b),A
+    0B36  CD D1 08              CALL 0x08d1
+    0B39  FE 3A                 CP 0x3a
+    0B3B  30 4B                 JR nc,0x0b88
+    0B3D  CB 27                 SLA A
+    0B3F  CB 27                 SLA A
+    0B41  CB 27                 SLA A
+    0B43  CB 27                 SLA A
+    0B45  32 F5 40              LD (0x40f5),A
+    0B48  CD D1 08              CALL 0x08d1
+    0B4B  FE 3A                 CP 0x3a
+    0B4D  30 39                 JR nc,0x0b88
+    0B4F  E6 0F                 AND 15
+    0B51  47                    LD B,A
+    0B52  3A F5 40              LD A,(0x40f5)
+    0B55  B0                    OR B
+    0B56  32 F5 40              LD (0x40f5),A
+    0B59  CD D1 08              CALL 0x08d1
+    0B5C  FE 3A                 CP 0x3a
+    0B5E  30 28                 JR nc,0x0b88
+    0B60  CB 27                 SLA A
+    0B62  CB 27                 SLA A
+    0B64  CB 27                 SLA A
+    0B66  CB 27                 SLA A
+    0B68  32 F4 40              LD (0x40f4),A
+    0B6B  CD D1 08              CALL 0x08d1
+    0B6E  FE 3A                 CP 0x3a
+    0B70  30 16                 JR nc,0x0b88
+    0B72  E6 0F                 AND 15
+    0B74  47                    LD B,A
+    0B75  3A F4 40              LD A,(0x40f4)
+    0B78  B0                    OR B
+    0B79  21 F0 40              LD HL,0x40f0
+    0B7C  BE                    CP (HL)
+    0B7D  20 09                 JR nz,0x0b88
+    0B7F  3A F5 40              LD A,(0x40f5)
+    0B82  21 F1 40              LD HL,0x40f1
+    0B85  BE                    CP (HL)
+    0B86  28 01                 JR z,0x0b89
+
+L0B88:
+    0B88  F1                    POP AF
+
+L0B89:
+    0B89  3E 0F                 LD A,15
+    0B8B  32 FB 44              LD (0x44fb),A
+    0B8E  3E 00                 LD A,0
+    0B90  32 7B 44              LD (0x447b),A
+    0B93  CD 3A 01              CALL 0x013a
+    0B96  C9                    RET
+    0B97  CD 01 0B              CALL 0x0b01
+    0B9A  3E 0F                 LD A,15
+    0B9C  32 61 40              LD (0x4061),A    ; CUR_Y
+    0B9F  3E 01                 LD A,1
+    0BA1  32 60 40              LD (0x4060),A    ; CUR_X
+    0BA4  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0BA7  22 20 26 20 06 20 ..  DB "시 간 조 정 :   오 전 ( 0 ) 오 후 ( 1 ) !",0
+
+L0BC9:
+    0BC9  3E 0F                 LD A,15
+    0BCB  32 FB 44              LD (0x44fb),A
+    0BCE  32 61 40              LD (0x4061),A    ; CUR_Y
+    0BD1  3E 22                 LD A,0x22
+    0BD3  32 60 40              LD (0x4060),A    ; CUR_X
+    0BD6  32 7B 44              LD (0x447b),A
+
+L0BD9:
+    0BD9  CD D1 08              CALL 0x08d1
+    0BDC  FE 30                 CP 0x30
+    0BDE  28 13                 JR z,0x0bf3
+    0BE0  FE 31                 CP 0x31
+    0BE2  28 05                 JR z,0x0be9
+    0BE4  FE 42                 CP 0x42
+    0BE6  20 F1                 JR nz,0x0bd9
+    0BE8  C9                    RET
+
+L0BE9:
+    0BE9  32 12 42              LD (0x4212),A
+    0BEC  3E 50                 LD A,0x50
+    0BEE  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0BF1  18 08                 JR 0x0bfb
+
+L0BF3:
+    0BF3  32 12 42              LD (0x4212),A
+    0BF6  3E 41                 LD A,0x41
+    0BF8  CD FF 03              CALL 0x03ff    ; PUTCHAR
+
+L0BFB:
+    0BFB  3E 4D                 LD A,0x4d
+    0BFD  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0C00  3E 10                 LD A,0x10
+    0C02  32 61 40              LD (0x4061),A    ; CUR_Y
+    0C05  3E 01                 LD A,1
+    0C07  32 60 40              LD (0x4060),A    ; CUR_X
+    0C0A  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0C0D  20 20 20 20 20 20 ..  DB "            시 간  ( 0 1 - 1 2 ) !",0
+    0C2E  3E 10                 LD A,0x10
+    0C30  32 61 40              LD (0x4061),A    ; CUR_Y
+    0C33  32 FB 44              LD (0x44fb),A
+    0C36  3E 21                 LD A,0x21
+    0C38  32 60 40              LD (0x4060),A    ; CUR_X
+    0C3B  32 7B 44              LD (0x447b),A
+
+L0C3E:
+    0C3E  CD D1 08              CALL 0x08d1
+    0C41  FE 30                 CP 0x30
+    0C43  28 09                 JR z,0x0c4e
+    0C45  FE 31                 CP 0x31
+    0C47  28 05                 JR z,0x0c4e
+    0C49  FE 42                 CP 0x42
+    0C4B  20 F1                 JR nz,0x0c3e
+    0C4D  C9                    RET
+
+L0C4E:
+    0C4E  32 11 42              LD (0x4211),A
+    0C51  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0C54  21 7B 44              LD HL,0x447b
+    0C57  34                    INC (HL)
+
+L0C58:
+    0C58  CD D1 08              CALL 0x08d1
+    0C5B  FE 42                 CP 0x42
+    0C5D  C8                    RET z
+    0C5E  FE 3A                 CP 0x3a
+    0C60  30 F6                 JR nc,0x0c58
+    0C62  32 10 42              LD (0x4210),A
+    0C65  3A 11 42              LD A,(0x4211)
+    0C68  FE 30                 CP 0x30
+    0C6A  28 09                 JR z,0x0c75
+    0C6C  3A 10 42              LD A,(0x4210)
+    0C6F  FE 33                 CP 0x33
+    0C71  30 E5                 JR nc,0x0c58
+    0C73  18 07                 JR 0x0c7c
+
+L0C75:
+    0C75  3A 10 42              LD A,(0x4210)
+    0C78  FE 30                 CP 0x30
+    0C7A  28 DC                 JR z,0x0c58
+
+L0C7C:
+    0C7C  3A 10 42              LD A,(0x4210)
+    0C7F  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0C82  3E 11                 LD A,0x11
+    0C84  32 61 40              LD (0x4061),A    ; CUR_Y
+    0C87  3E 01                 LD A,1
+    0C89  32 60 40              LD (0x4060),A    ; CUR_X
+    0C8C  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0C8F  20 20 20 20 20 20 ..  DB "            분    ( 0 0 - 5 9 ) !",0
+    0CB0  3E 11                 LD A,0x11
+    0CB2  32 61 40              LD (0x4061),A    ; CUR_Y
+    0CB5  32 FB 44              LD (0x44fb),A
+    0CB8  3E 21                 LD A,0x21
+    0CBA  32 60 40              LD (0x4060),A    ; CUR_X
+    0CBD  32 7B 44              LD (0x447b),A
+
+L0CC0:
+    0CC0  CD D1 08              CALL 0x08d1
+    0CC3  FE 42                 CP 0x42
+    0CC5  C8                    RET z
+    0CC6  FE 36                 CP 0x36
+    0CC8  30 F6                 JR nc,0x0cc0
+    0CCA  32 0F 42              LD (0x420f),A
+    0CCD  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0CD0  21 7B 44              LD HL,0x447b
+    0CD3  34                    INC (HL)
+
+L0CD4:
+    0CD4  CD D1 08              CALL 0x08d1
+    0CD7  FE 42                 CP 0x42
+    0CD9  C8                    RET z
+    0CDA  FE 41                 CP 0x41
+    0CDC  30 F6                 JR nc,0x0cd4
+    0CDE  32 0E 42              LD (0x420e),A
+    0CE1  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0CE4  3E 12                 LD A,0x12
+    0CE6  32 61 40              LD (0x4061),A    ; CUR_Y
+    0CE9  3E 01                 LD A,1
+    0CEB  32 60 40              LD (0x4060),A    ; CUR_X
+    0CEE  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0CF1  20 20 20 20 20 20 ..  DB "            초    ( 0 0 - 5 9 ) !",0
+    0D12  3E 12                 LD A,0x12
+    0D14  32 61 40              LD (0x4061),A    ; CUR_Y
+    0D17  32 FB 44              LD (0x44fb),A
+    0D1A  3E 21                 LD A,0x21
+    0D1C  32 60 40              LD (0x4060),A    ; CUR_X
+    0D1F  32 7B 44              LD (0x447b),A
+
+L0D22:
+    0D22  CD D1 08              CALL 0x08d1
+    0D25  FE 42                 CP 0x42
+    0D27  C8                    RET z
+    0D28  FE 36                 CP 0x36
+    0D2A  30 F6                 JR nc,0x0d22
+    0D2C  32 0D 42              LD (0x420d),A
+    0D2F  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0D32  21 7B 44              LD HL,0x447b
+    0D35  34                    INC (HL)
+
+L0D36:
+    0D36  CD D1 08              CALL 0x08d1
+    0D39  FE 42                 CP 0x42
+    0D3B  C8                    RET z
+    0D3C  FE 41                 CP 0x41
+    0D3E  30 F6                 JR nc,0x0d36
+    0D40  32 0C 42              LD (0x420c),A
+    0D43  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0D46  3A 11 42              LD A,(0x4211)
+    0D49  CB 27                 SLA A
+    0D4B  CB 27                 SLA A
+    0D4D  CB 27                 SLA A
+    0D4F  CB 27                 SLA A
+    0D51  6F                    LD L,A
+    0D52  3A 10 42              LD A,(0x4210)
+    0D55  E6 0F                 AND 15
+    0D57  B5                    OR L
+    0D58  32 13 42              LD (0x4213),A
+    0D5B  3A 12 42              LD A,(0x4212)
+    0D5E  FE 30                 CP 0x30
+    0D60  20 11                 JR nz,0x0d73
+    0D62  3A 13 42              LD A,(0x4213)
+    0D65  FE 12                 CP 0x12
+    0D67  20 2E                 JR nz,0x0d97
+    0D69  3E 30                 LD A,0x30
+    0D6B  32 10 42              LD (0x4210),A
+    0D6E  32 11 42              LD (0x4211),A
+    0D71  18 24                 JR 0x0d97
+
+L0D73:
+    0D73  3A 13 42              LD A,(0x4213)
+    0D76  FE 12                 CP 0x12
+    0D78  28 1D                 JR z,0x0d97
+    0D7A  C6 12                 ADD A,0x12
+    0D7C  27                    DAA
+    0D7D  32 13 42              LD (0x4213),A
+    0D80  E6 0F                 AND 15
+    0D82  F6 30                 OR 0x30
+    0D84  32 10 42              LD (0x4210),A
+    0D87  3A 13 42              LD A,(0x4213)
+    0D8A  CB 3F                 SRL A
+    0D8C  CB 3F                 SRL A
+    0D8E  CB 3F                 SRL A
+    0D90  CB 3F                 SRL A
+    0D92  F6 30                 OR 0x30
+    0D94  32 11 42              LD (0x4211),A
+
+L0D97:
+    0D97  3E 14                 LD A,0x14
+    0D99  32 61 40              LD (0x4061),A    ; CUR_Y
+    0D9C  32 FB 44              LD (0x44fb),A
+    0D9F  3E 01                 LD A,1
+    0DA1  32 60 40              LD (0x4060),A    ; CUR_X
+    0DA4  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0DA7  20 20 20 20 20 20 ..  DB "            진 행 ( Y e s )   정 지 ( N o ) !",0
+    0DD1  3E 2A                 LD A,0x2a
+    0DD3  32 7B 44              LD (0x447b),A
+
+L0DD6:
+    0DD6  CD D1 08              CALL 0x08d1
+    0DD9  FE 45                 CP 0x45
+    0DDB  28 0A                 JR z,0x0de7
+    0DDD  FE 42                 CP 0x42
+    0DDF  C8                    RET z
+    0DE0  FE 41                 CP 0x41
+    0DE2  20 F2                 JR nz,0x0dd6
+    0DE4  C3 C9 0B              JP 0x0bc9
+
+L0DE7:
+    0DE7  3E 01                 LD A,1
+    0DE9  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    0DEC  32 0A D0              LD (0xd00a),A
+    0DEF  AF                    XOR A
+    0DF0  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    0DF3  32 0E D0              LD (0xd00e),A
+    0DF6  32 0F D0              LD (0xd00f),A
+    0DF9  21 0C 42              LD HL,0x420c
+    0DFC  11 00 D0              LD DE,0xd000    ; RTC_REG0
+    0DFF  01 06 00              LD BC,6
+    0E02  ED B0                 LDIR
+    0E04  3E 08                 LD A,8
+    0E06  32 0D D0              LD (0xd00d),A    ; RTC_MODE
+    0E09  C9                    RET
+
+L0E0A:
+    0E0A  3E 10                 LD A,0x10
+    0E0C  32 61 40              LD (0x4061),A    ; CUR_Y
+    0E0F  32 FB 44              LD (0x44fb),A
+    0E12  3E 01                 LD A,1
+    0E14  32 60 40              LD (0x4060),A    ; CUR_X
+    0E17  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0E1A  3D 20 0A 20 06 20 ..  DB "요 금 조 정      보 통?  ( 0 )  특? 대  ( 1 ) !",0
+    0E40  3E 26                 LD A,0x26
+    0E42  32 60 40              LD (0x4060),A    ; CUR_X
+    0E45  32 7B 44              LD (0x447b),A
+
+L0E48:
+    0E48  CD D1 08              CALL 0x08d1
+    0E4B  FE 42                 CP 0x42
+    0E4D  C8                    RET z
+    0E4E  FE 30                 CP 0x30
+    0E50  28 41                 JR z,0x0e93
+    0E52  FE 31                 CP 0x31
+    0E54  20 F2                 JR nz,0x0e48
+    0E56  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0E59  47 20 4E 20 00        DB "특? 대 ",0
+    0E5E  3E 11                 LD A,0x11
+    0E60  32 61 40              LD (0x4061),A    ; CUR_Y
+    0E63  32 FB 44              LD (0x44fb),A
+    0E66  3E 05                 LD A,5
+    0E68  32 60 40              LD (0x4060),A    ; CUR_X
+    0E6B  CD C1 0E              CALL 0x0ec1
+    0E6E  FE 42                 CP 0x42
+    0E70  C8                    RET z
+    0E71  CD 71 0F              CALL 0x0f71
+    0E74  FE 42                 CP 0x42
+    0E76  C8                    RET z
+    0E77  CD C1 0A              CALL 0x0ac1
+    0E7A  FE 45                 CP 0x45
+    0E7C  28 06                 JR z,0x0e84
+    0E7E  FE 41                 CP 0x41
+    0E80  CA 0A 0E              JP z,0x0e0a
+    0E83  C9                    RET
+
+L0E84:
+    0E84  21 A0 46              LD HL,0x46a0
+    0E87  3A 68 40              LD A,(0x4068)
+    0E8A  85                    ADD A,L
+    0E8B  6F                    LD L,A
+    0E8C  3A B9 46              LD A,(0x46b9)
+    0E8F  77                    LD (HL),A
+    0E90  C3 1D 05              JP 0x051d
+
+L0E93:
+    0E93  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0E96  45 20 46 20 00        DB "보 통? ",0
+    0E9B  CD 71 0F              CALL 0x0f71
+    0E9E  FE 42                 CP 0x42
+    0EA0  28 0D                 JR z,0x0eaf
+    0EA2  CD C1 0A              CALL 0x0ac1
+    0EA5  FE 45                 CP 0x45
+    0EA7  28 06                 JR z,0x0eaf
+    0EA9  FE 41                 CP 0x41
+    0EAB  CA 0A 0E              JP z,0x0e0a
+    0EAE  C9                    RET
+
+L0EAF:
+    0EAF  3A B9 46              LD A,(0x46b9)
+    0EB2  21 A0 46              LD HL,0x46a0
+    0EB5  77                    LD (HL),A
+    0EB6  11 A1 46              LD DE,0x46a1
+    0EB9  01 17 00              LD BC,0x17
+    0EBC  ED B0                 LDIR
+    0EBE  C3 1D 05              JP 0x051d
+
+L0EC1:  ; <- called x3
+    0EC1  3E 01                 LD A,1
+    0EC3  32 60 40              LD (0x4060),A    ; CUR_X
+    0EC6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0EC9  20 20 20 20 20 20 ..  DB "             레 인 의  번 호 를  입 력  하 시 요 ( 01 - 18 ) !",0
+    0EFD  3E 34                 LD A,0x34
+    0EFF  32 60 40              LD (0x4060),A    ; CUR_X
+    0F02  32 7B 44              LD (0x447b),A
+
+L0F05:
+    0F05  CD D1 08              CALL 0x08d1
+    0F08  FE 42                 CP 0x42
+    0F0A  C8                    RET z
+    0F0B  FE 32                 CP 0x32
+    0F0D  30 F6                 JR nc,0x0f05
+    0F0F  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0F12  CB 27                 SLA A
+    0F14  CB 27                 SLA A
+    0F16  CB 27                 SLA A
+    0F18  CB 27                 SLA A
+    0F1A  32 68 40              LD (0x4068),A
+    0F1D  21 7B 44              LD HL,0x447b
+    0F20  34                    INC (HL)
+
+L0F21:
+    0F21  CD D1 08              CALL 0x08d1
+    0F24  FE 42                 CP 0x42
+    0F26  C8                    RET z
+    0F27  FE 30                 CP 0x30
+    0F29  20 09                 JR nz,0x0f34
+    0F2B  21 68 40              LD HL,0x4068
+    0F2E  34                    INC (HL)
+    0F2F  35                    DEC (HL)
+    0F30  28 EF                 JR z,0x0f21
+    0F32  18 17                 JR 0x0f4b
+
+L0F34:
+    0F34  FE 39                 CP 0x39
+    0F36  30 06                 JR nc,0x0f3e
+    0F38  FE 3A                 CP 0x3a
+    0F3A  30 E5                 JR nc,0x0f21
+    0F3C  18 0D                 JR 0x0f4b
+
+L0F3E:
+    0F3E  FE 3A                 CP 0x3a
+    0F40  30 DF                 JR nc,0x0f21
+    0F42  6F                    LD L,A
+    0F43  3A 68 40              LD A,(0x4068)
+    0F46  FE 10                 CP 0x10
+    0F48  28 D7                 JR z,0x0f21
+    0F4A  7D                    LD A,L
+
+L0F4B:
+    0F4B  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0F4E  E6 0F                 AND 15
+    0F50  6F                    LD L,A
+    0F51  3A 68 40              LD A,(0x4068)
+    0F54  A7                    AND A
+    0F55  28 10                 JR z,0x0f67
+    0F57  FE 10                 CP 0x10
+    0F59  28 07                 JR z,0x0f62
+    0F5B  3E 14                 LD A,0x14
+    0F5D  32 68 40              LD (0x4068),A
+    0F60  18 05                 JR 0x0f67
+
+L0F62:
+    0F62  3E 0A                 LD A,10
+    0F64  32 68 40              LD (0x4068),A
+
+L0F67:
+    0F67  3A 68 40              LD A,(0x4068)
+    0F6A  85                    ADD A,L
+    0F6B  3D                    DEC A
+    0F6C  32 68 40              LD (0x4068),A
+    0F6F  3C                    INC A
+    0F70  C9                    RET
+
+L0F71:  ; <- called x2
+    0F71  3E 12                 LD A,0x12
+    0F73  32 61 40              LD (0x4061),A    ; CUR_Y
+    0F76  32 FB 44              LD (0x44fb),A
+    0F79  3E 01                 LD A,1
+    0F7B  32 60 40              LD (0x4060),A    ; CUR_X
+    0F7E  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    0F81  20 20 20 20 20 20 ..  DB "             요 금 입 력  ( 0000 - 9900 ) ! 0000",0
+    0FAE  3E 29                 LD A,0x29
+    0FB0  32 60 40              LD (0x4060),A    ; CUR_X
+    0FB3  32 7B 44              LD (0x447b),A
+
+L0FB6:
+    0FB6  CD D1 08              CALL 0x08d1
+    0FB9  FE 42                 CP 0x42
+    0FBB  C8                    RET z
+    0FBC  FE 3A                 CP 0x3a
+    0FBE  30 F6                 JR nc,0x0fb6
+    0FC0  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0FC3  CB 27                 SLA A
+    0FC5  CB 27                 SLA A
+    0FC7  CB 27                 SLA A
+    0FC9  CB 27                 SLA A
+    0FCB  32 B9 46              LD (0x46b9),A
+    0FCE  21 7B 44              LD HL,0x447b
+    0FD1  34                    INC (HL)
+
+L0FD2:
+    0FD2  CD D1 08              CALL 0x08d1
+    0FD5  FE 42                 CP 0x42
+    0FD7  C8                    RET z
+    0FD8  FE 3A                 CP 0x3a
+    0FDA  30 F6                 JR nc,0x0fd2
+    0FDC  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    0FDF  E6 0F                 AND 15
+    0FE1  6F                    LD L,A
+    0FE2  3A B9 46              LD A,(0x46b9)
+    0FE5  B5                    OR L
+    0FE6  32 B9 46              LD (0x46b9),A
+    0FE9  AF                    XOR A
+    0FEA  C9                    RET
+
+L0FEB:
+    0FEB  3E 0F                 LD A,15
+    0FED  32 61 40              LD (0x4061),A    ; CUR_Y
+    0FF0  32 FB 44              LD (0x44fb),A
+    0FF3  3E 05                 LD A,5
+    0FF5  32 60 40              LD (0x4060),A    ; CUR_X
+    0FF8  CD C1 0E              CALL 0x0ec1
+    0FFB  FE 42                 CP 0x42
+    0FFD  C8                    RET z
+    0FFE  3E 10                 LD A,0x10
+    1000  32 61 40              LD (0x4061),A    ; CUR_Y
+    1003  3E 01                 LD A,1
+    1005  32 60 40              LD (0x4060),A    ; CUR_X
+    1008  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    100B  0E 20 20 8F 20 20 ..  DB "메  \x8F            1 - 일? 반? ( C? )          2 - 학? 생? ( B? )",0
+    1040  3E 11                 LD A,0x11
+    1042  32 61 40              LD (0x4061),A    ; CUR_Y
+    1045  3E 01                 LD A,1
+    1047  32 60 40              LD (0x4060),A    ; CUR_X
+    104A  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    104D  20 20 20 20 20 20 ..  DB "                3 - 시 대 ( A? )          ",0
+    1075  21 61 40              LD HL,0x4061    ; CUR_Y
+    1078  34                    INC (HL)
+    1079  7E                    LD A,(HL)
+    107A  32 FB 44              LD (0x44fb),A
+    107D  3E 01                 LD A,1
+    107F  32 60 40              LD (0x4060),A    ; CUR_X
+    1082  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1085  20 20 20 20 20 20 ..  DB "                메 뉴 선 택  ( 1 - 3) !",0
+    10A9  3E 24                 LD A,0x24
+    10AB  32 7B 44              LD (0x447b),A
+
+L10AE:
+    10AE  CD D1 08              CALL 0x08d1
+    10B1  FE 36                 CP 0x36
+    10B3  38 05                 JR c,0x10ba
+    10B5  FE 42                 CP 0x42
+    10B7  20 F5                 JR nz,0x10ae
+    10B9  C9                    RET
+
+L10BA:
+    10BA  32 00 41              LD (0x4100),A
+    10BD  FE 31                 CP 0x31
+    10BF  C2 55 11              JP nz,0x1155
+    10C2  3E 00                 LD A,0
+    10C4  32 60 40              LD (0x4060),A    ; CUR_X
+    10C7  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    10CA  20 20 20 24 20 3F ..  DB "   종 합 일? 반? 요 금 ",0
+    10DA  CD 89 06              CALL 0x0689
+    10DD  DD 2A 6B 40           LD IX,(0x406b)
+    10E1  DD 7E 06              LD A,(IX+6)
+    10E4  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    10E7  AF                    XOR A
+    10E8  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    10EB  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    10EE  20 20 20 20 4B 20 ..  DB "    일? 반? 요 금 입 력 ( 0000 - 9900 ) ! 0000",0
+    1115  3A 60 40              LD A,(0x4060)    ; CUR_X
+    1118  D6 04                 SUB 4
+    111A  32 60 40              LD (0x4060),A    ; CUR_X
+    111D  3E 35                 LD A,0x35
+    111F  32 7B 44              LD (0x447b),A
+
+L1122:
+    1122  CD D1 08              CALL 0x08d1
+    1125  FE 42                 CP 0x42
+    1127  C8                    RET z
+    1128  FE 3A                 CP 0x3a
+    112A  30 F6                 JR nc,0x1122
+    112C  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    112F  CB 27                 SLA A
+    1131  CB 27                 SLA A
+    1133  CB 27                 SLA A
+    1135  CB 27                 SLA A
+    1137  32 80 40              LD (0x4080),A
+    113A  21 7B 44              LD HL,0x447b
+    113D  34                    INC (HL)
+
+L113E:
+    113E  CD D1 08              CALL 0x08d1
+    1141  FE 42                 CP 0x42
+    1143  C8                    RET z
+    1144  FE 3A                 CP 0x3a
+    1146  30 F6                 JR nc,0x113e
+    1148  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    114B  E6 0F                 AND 15
+    114D  21 80 40              LD HL,0x4080
+    1150  B6                    OR (HL)
+    1151  77                    LD (HL),A
+    1152  C3 48 13              JP 0x1348
+
+L1155:
+    1155  FE 32                 CP 0x32
+    1157  C2 EE 11              JP nz,0x11ee
+    115A  3E 00                 LD A,0
+    115C  32 60 40              LD (0x4060),A    ; CUR_X
+    115F  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1162  20 20 20 24 20 3F ..  DB "   종 합 학? 생? 요 금 ",0
+    1172  CD 89 06              CALL 0x0689
+    1175  DD 2A 6B 40           LD IX,(0x406b)
+    1179  DD 7E 07              LD A,(IX+7)
+    117C  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    117F  3E 00                 LD A,0
+    1181  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    1184  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1187  20 20 20 20 C6 20 ..  DB "    입 력 학? 생? 요 금 ( 0000 - 9900 ) ! 0000",0
+    11AE  3A 60 40              LD A,(0x4060)    ; CUR_X
+    11B1  D6 04                 SUB 4
+    11B3  32 60 40              LD (0x4060),A    ; CUR_X
+    11B6  3E 35                 LD A,0x35
+    11B8  32 7B 44              LD (0x447b),A
+
+L11BB:
+    11BB  CD D1 08              CALL 0x08d1
+    11BE  FE 42                 CP 0x42
+    11C0  C8                    RET z
+    11C1  FE 3A                 CP 0x3a
+    11C3  30 F6                 JR nc,0x11bb
+    11C5  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    11C8  CB 27                 SLA A
+    11CA  CB 27                 SLA A
+    11CC  CB 27                 SLA A
+    11CE  CB 27                 SLA A
+    11D0  32 80 40              LD (0x4080),A
+    11D3  21 7B 44              LD HL,0x447b
+    11D6  34                    INC (HL)
+
+L11D7:
+    11D7  CD D1 08              CALL 0x08d1
+    11DA  FE 42                 CP 0x42
+    11DC  C8                    RET z
+    11DD  FE 3A                 CP 0x3a
+    11DF  30 F6                 JR nc,0x11d7
+    11E1  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    11E4  E6 0F                 AND 15
+    11E6  21 80 40              LD HL,0x4080
+    11E9  B6                    OR (HL)
+    11EA  77                    LD (HL),A
+    11EB  C3 48 13              JP 0x1348
+
+L11EE:
+    11EE  FE 33                 CP 0x33
+    11F0  C2 87 12              JP nz,0x1287
+    11F3  3E 00                 LD A,0
+    11F5  32 60 40              LD (0x4060),A    ; CUR_X
+    11F8  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    11FB  20 20 20 24 20 3F ..  DB "   종 합 시 대 요 금 ",0
+    120B  CD 89 06              CALL 0x0689
+    120E  DD 2A 6B 40           LD IX,(0x406b)
+    1212  DD 7E 08              LD A,(IX+8)
+    1215  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    1218  3E 00                 LD A,0
+    121A  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    121D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1220  20 20 20 20 4A 20 ..  DB "    시 대 요 금 입 력 ( 0000 - 9900 ) ! 0000",0
+    1247  3E 35                 LD A,0x35
+    1249  32 7B 44              LD (0x447b),A
+    124C  3A 60 40              LD A,(0x4060)    ; CUR_X
+    124F  D6 04                 SUB 4
+    1251  32 60 40              LD (0x4060),A    ; CUR_X
+
+L1254:
+    1254  CD D1 08              CALL 0x08d1
+    1257  FE 42                 CP 0x42
+    1259  C8                    RET z
+    125A  FE 3A                 CP 0x3a
+    125C  30 F6                 JR nc,0x1254
+    125E  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    1261  CB 27                 SLA A
+    1263  CB 27                 SLA A
+    1265  CB 27                 SLA A
+    1267  CB 27                 SLA A
+    1269  32 80 40              LD (0x4080),A
+    126C  21 7B 44              LD HL,0x447b
+    126F  34                    INC (HL)
+
+L1270:
+    1270  CD D1 08              CALL 0x08d1
+    1273  FE 42                 CP 0x42
+    1275  C8                    RET z
+    1276  FE 3A                 CP 0x3a
+    1278  30 F6                 JR nc,0x1270
+    127A  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    127D  E6 0F                 AND 15
+    127F  21 80 40              LD HL,0x4080
+    1282  B6                    OR (HL)
+    1283  77                    LD (HL),A
+    1284  C3 48 13              JP 0x1348
+
+L1287:
+    1287  C9                    RET
+    1288  3E 3F                 LD A,0x3f
+    128A  32 7B 44              LD (0x447b),A
+
+L128D:
+    128D  CD D1 08              CALL 0x08d1
+    1290  FE 42                 CP 0x42
+    1292  C8                    RET z
+    1293  FE 30                 CP 0x30
+    1295  28 22                 JR z,0x12b9
+    1297  FE 31                 CP 0x31
+    1299  20 F2                 JR nz,0x128d
+    129B  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    129E  21 7B 44              LD HL,0x447b
+    12A1  34                    INC (HL)
+
+L12A2:
+    12A2  CD D1 08              CALL 0x08d1
+    12A5  FE 42                 CP 0x42
+    12A7  C8                    RET z
+    12A8  FE 39                 CP 0x39
+    12AA  30 F6                 JR nc,0x12a2
+    12AC  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    12AF  E6 0F                 AND 15
+    12B1  C6 0A                 ADD A,10
+    12B3  32 80 40              LD (0x4080),A
+    12B6  C3 48 13              JP 0x1348
+
+L12B9:
+    12B9  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    12BC  21 7B 44              LD HL,0x447b
+    12BF  34                    INC (HL)
+
+L12C0:
+    12C0  CD D1 08              CALL 0x08d1
+    12C3  FE 42                 CP 0x42
+    12C5  C8                    RET z
+    12C6  FE 3A                 CP 0x3a
+    12C8  30 F6                 JR nc,0x12c0
+    12CA  FE 30                 CP 0x30
+    12CC  28 F2                 JR z,0x12c0
+    12CE  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    12D1  E6 0F                 AND 15
+    12D3  32 80 40              LD (0x4080),A
+    12D6  C3 48 13              JP 0x1348
+    12D9  FE 35                 CP 0x35
+    12DB  C2 AE 10              JP nz,0x10ae
+    12DE  3E 00                 LD A,0
+    12E0  32 60 40              LD (0x4060),A    ; CUR_X
+    12E3  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    12E6  20 20 20 20 20 20 ..  DB "      행\x68\x69\x63\x68 \x64\x6F \x79\x6F\x75 \x77\x61\x6E\x74 A\x2C게\x2C임 계A요7\x2C게요8\x2C임요9산합 :",0
+    1315  3E 2E                 LD A,0x2e
+    1317  32 7B 44              LD (0x447b),A
+
+L131A:
+    131A  CD D1 08              CALL 0x08d1
+    131D  FE 42                 CP 0x42
+    131F  C8                    RET z
+    1320  FE 37                 CP 0x37
+    1322  28 12                 JR z,0x1336
+    1324  FE 38                 CP 0x38
+    1326  28 18                 JR z,0x1340
+    1328  FE 39                 CP 0x39
+    132A  20 EE                 JR nz,0x131a
+    132C  32 80 40              LD (0x4080),A
+    132F  3E 43                 LD A,0x43
+    1331  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    1334  18 12                 JR 0x1348
+
+L1336:
+    1336  32 80 40              LD (0x4080),A
+    1339  3E 41                 LD A,0x41
+    133B  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    133E  18 08                 JR 0x1348
+
+L1340:
+    1340  32 80 40              LD (0x4080),A
+    1343  3E 42                 LD A,0x42
+    1345  CD FF 03              CALL 0x03ff    ; PUTCHAR
+
+L1348:
+    1348  CD C1 0A              CALL 0x0ac1
+    134B  FE 42                 CP 0x42
+    134D  C8                    RET z
+    134E  FE 45                 CP 0x45
+    1350  C2 EB 0F              JP nz,0x0feb
+    1353  CD 89 06              CALL 0x0689
+    1356  DD 2A 6B 40           LD IX,(0x406b)
+    135A  3A 00 41              LD A,(0x4100)
+    135D  FE 31                 CP 0x31
+    135F  28 1F                 JR z,0x1380
+    1361  FE 32                 CP 0x32
+    1363  28 38                 JR z,0x139d
+    1365  FE 33                 CP 0x33
+    1367  28 51                 JR z,0x13ba
+    1369  FE 34                 CP 0x34
+    136B  CA E5 13              JP z,0x13e5
+    136E  3A 80 40              LD A,(0x4080)
+    1371  E6 0F                 AND 15
+    1373  6F                    LD L,A
+    1374  DD 7E 05              LD A,(IX+5)
+    1377  E6 F0                 AND 0xf0
+    1379  B5                    OR L
+    137A  DD 77 05              LD (IX+5),A
+    137D  C3 D4 13              JP 0x13d4
+
+L1380:
+    1380  DD 7E 06              LD A,(IX+6)
+    1383  FE 00                 CP 0
+    1385  28 0D                 JR z,0x1394
+    1387  3A 80 40              LD A,(0x4080)
+    138A  DD 86 06              ADD A,(IX+6)
+    138D  27                    DAA
+    138E  DD 77 06              LD (IX+6),A
+    1391  C3 D4 13              JP 0x13d4
+
+L1394:
+    1394  3A 80 40              LD A,(0x4080)
+    1397  DD 77 06              LD (IX+6),A
+    139A  C3 D4 13              JP 0x13d4
+
+L139D:
+    139D  DD 7E 07              LD A,(IX+7)
+    13A0  FE 00                 CP 0
+    13A2  28 0D                 JR z,0x13b1
+    13A4  3A 80 40              LD A,(0x4080)
+    13A7  DD 86 07              ADD A,(IX+7)
+    13AA  27                    DAA
+    13AB  DD 77 07              LD (IX+7),A
+    13AE  C3 D4 13              JP 0x13d4
+
+L13B1:
+    13B1  3A 80 40              LD A,(0x4080)
+    13B4  DD 77 07              LD (IX+7),A
+    13B7  C3 D4 13              JP 0x13d4
+
+L13BA:
+    13BA  DD 7E 08              LD A,(IX+8)
+    13BD  FE 00                 CP 0
+    13BF  28 0D                 JR z,0x13ce
+    13C1  3A 80 40              LD A,(0x4080)
+    13C4  DD 86 08              ADD A,(IX+8)
+    13C7  27                    DAA
+    13C8  DD 77 08              LD (IX+8),A
+    13CB  C3 D4 13              JP 0x13d4
+
+L13CE:
+    13CE  3A 80 40              LD A,(0x4080)
+    13D1  DD 77 08              LD (IX+8),A
+
+L13D4:
+    13D4  CD 61 05              CALL 0x0561
+    13D7  3A 60 40              LD A,(0x4060)    ; CUR_X
+    13DA  C6 25                 ADD A,0x25
+    13DC  32 60 40              LD (0x4060),A    ; CUR_X
+    13DF  3E 4D                 LD A,0x4d
+    13E1  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    13E4  C9                    RET
+
+L13E5:
+    13E5  3A 80 40              LD A,(0x4080)
+    13E8  3D                    DEC A
+    13E9  21 68 40              LD HL,0x4068
+    13EC  BE                    CP (HL)
+    13ED  CA 57 14              JP z,0x1457
+    13F0  CD CF 15              CALL 0x15cf
+    13F3  3A 80 40              LD A,(0x4080)
+    13F6  FE 09                 CP 9
+    13F8  30 0E                 JR nc,0x1408
+    13FA  47                    LD B,A
+    13FB  3A 1A 42              LD A,(0x421a)
+
+L13FE:
+    13FE  CB 3F                 SRL A
+    1400  05                    DEC B
+    1401  20 FB                 JR nz,0x13fe
+    1403  DA 36 14              JP c,0x1436
+    1406  18 27                 JR 0x142f
+
+L1408:
+    1408  FE 11                 CP 0x11
+    140A  30 10                 JR nc,0x141c
+    140C  D6 08                 SUB 8
+    140E  47                    LD B,A
+    140F  3A 1B 42              LD A,(0x421b)
+
+L1412:
+    1412  CB 3F                 SRL A
+    1414  05                    DEC B
+    1415  20 FB                 JR nz,0x1412
+    1417  DA 36 14              JP c,0x1436
+    141A  18 13                 JR 0x142f
+
+L141C:
+    141C  20 0A                 JR nz,0x1428
+    141E  3A 1C 42              LD A,(0x421c)
+    1421  CB 47                 BIT 0,A
+    1423  C2 36 14              JP nz,0x1436
+    1426  18 07                 JR 0x142f
+
+L1428:
+    1428  3A 1C 42              LD A,(0x421c)
+    142B  CB 4F                 BIT 1,A
+    142D  20 07                 JR nz,0x1436
+
+L142F:
+    142F  3E 00                 LD A,0
+    1431  32 89 40              LD (0x4089),A
+    1434  18 05                 JR 0x143b
+
+L1436:
+    1436  3E FF                 LD A,0xff
+    1438  32 89 40              LD (0x4089),A
+
+L143B:
+    143B  CD 94 14              CALL 0x1494
+    143E  78                    LD A,B
+    143F  FE 00                 CP 0
+    1441  28 14                 JR z,0x1457
+    1443  21 80 46              LD HL,0x4680
+    1446  3A 80 40              LD A,(0x4080)
+    1449  3D                    DEC A
+    144A  85                    ADD A,L
+    144B  6F                    LD L,A
+    144C  7E                    LD A,(HL)
+    144D  4F                    LD C,A
+    144E  80                    ADD A,B
+    144F  FE 25                 CP 0x25
+    1451  30 04                 JR nc,0x1457
+    1453  CD D6 14              CALL 0x14d6
+    1456  C9                    RET
+
+L1457:
+    1457  3E 14                 LD A,0x14
+    1459  32 61 40              LD (0x4061),A    ; CUR_Y
+    145C  32 FB 44              LD (0x44fb),A
+    145F  3E 05                 LD A,5
+    1461  32 60 40              LD (0x4060),A    ; CUR_X
+    1464  3E 28                 LD A,0x28
+    1466  32 7B 44              LD (0x447b),A
+    1469  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    146C  21 21 20 45 52 52 ..  DB "   보ssYs       P\x6C\x65\x61\x73\x65 \x70\x72\x65\x73\x73 \x61\x6E\x79 \x6B\x65\x79",0
+    1490  CD D1 08              CALL 0x08d1
+    1493  C9                    RET
+
+L1494:  ; <- called x1
+    1494  21 80 46              LD HL,0x4680
+    1497  3A 68 40              LD A,(0x4068)
+    149A  85                    ADD A,L
+    149B  6F                    LD L,A
+    149C  7E                    LD A,(HL)
+    149D  57                    LD D,A
+    149E  06 00                 LD B,0
+    14A0  AF                    XOR A
+    14A1  32 6D 40              LD (0x406d),A
+    14A4  CD 86 18              CALL 0x1886
+    14A7  DD 2A 6B 40           LD IX,(0x406b)
+    14AB  DD 22 87 40           LD (0x4087),IX
+    14AF  3A 6D 40              LD A,(0x406d)
+    14B2  BA                    CP D
+    14B3  C8                    RET z
+
+L14B4:
+    14B4  BA                    CP D
+    14B5  28 1E                 JR z,0x14d5
+    14B7  04                    INC B
+    14B8  CD 86 18              CALL 0x1886
+    14BB  DD 2A 6B 40           LD IX,(0x406b)
+    14BF  DD 7E 05              LD A,(IX+5)
+    14C2  E6 F0                 AND 0xf0
+    14C4  28 06                 JR z,0x14cc
+    14C6  DD 22 87 40           LD (0x4087),IX
+    14CA  06 01                 LD B,1
+
+L14CC:
+    14CC  3A 6D 40              LD A,(0x406d)
+    14CF  3C                    INC A
+    14D0  32 6D 40              LD (0x406d),A
+    14D3  18 DF                 JR 0x14b4
+
+L14D5:
+    14D5  C9                    RET
+
+L14D6:  ; <- called x1
+    14D6  79                    LD A,C
+    14D7  32 6D 40              LD (0x406d),A
+    14DA  21 80 46              LD HL,0x4680
+    14DD  3A 68 40              LD A,(0x4068)
+    14E0  32 8A 40              LD (0x408a),A
+    14E3  85                    ADD A,L
+    14E4  6F                    LD L,A
+    14E5  7E                    LD A,(HL)
+    14E6  90                    SUB B
+    14E7  77                    LD (HL),A
+    14E8  21 80 46              LD HL,0x4680
+    14EB  3A 80 40              LD A,(0x4080)
+    14EE  3D                    DEC A
+    14EF  85                    ADD A,L
+    14F0  6F                    LD L,A
+    14F1  78                    LD A,B
+    14F2  86                    ADD A,(HL)
+    14F3  F5                    PUSH AF
+    14F4  E5                    PUSH HL
+    14F5  C5                    PUSH BC
+    14F6  3A 80 40              LD A,(0x4080)
+    14F9  3D                    DEC A
+    14FA  32 68 40              LD (0x4068),A
+    14FD  CD 86 18              CALL 0x1886
+    1500  2A 6B 40              LD HL,(0x406b)
+    1503  11 90 40              LD DE,0x4090
+    1506  01 09 00              LD BC,9
+    1509  ED B0                 LDIR
+    150B  C1                    POP BC
+    150C  ED 5B 6B 40           LD DE,(0x406b)
+    1510  2A 87 40              LD HL,(0x4087)
+    1513  78                    LD A,B
+    1514  CB 27                 SLA A
+    1516  CB 27                 SLA A
+    1518  CB 27                 SLA A
+    151A  80                    ADD A,B
+    151B  4F                    LD C,A
+    151C  06 00                 LD B,0
+    151E  32 86 40              LD (0x4086),A
+    1521  ED B0                 LDIR
+    1523  3A 89 40              LD A,(0x4089)
+    1526  FE 00                 CP 0
+    1528  28 08                 JR z,0x1532
+    152A  21 90 40              LD HL,0x4090
+    152D  01 09 00              LD BC,9
+    1530  ED B0                 LDIR
+
+L1532:
+    1532  2A 87 40              LD HL,(0x4087)
+    1535  36 00                 LD (HL),0
+    1537  ED 5B 87 40           LD DE,(0x4087)
+    153B  13                    INC DE
+    153C  06 00                 LD B,0
+    153E  3A 86 40              LD A,(0x4086)
+    1541  3D                    DEC A
+    1542  4F                    LD C,A
+    1543  ED B0                 LDIR
+    1545  DD 2A 87 40           LD IX,(0x4087)
+    1549  3E F0                 LD A,0xf0
+    154B  DD 77 05              LD (IX+5),A
+    154E  DD 2A 6B 40           LD IX,(0x406b)
+    1552  DD 7E 05              LD A,(IX+5)
+    1555  F6 F0                 OR 0xf0
+    1557  DD 77 05              LD (IX+5),A
+    155A  E1                    POP HL
+    155B  F1                    POP AF
+    155C  77                    LD (HL),A
+    155D  3A 8A 40              LD A,(0x408a)
+    1560  32 68 40              LD (0x4068),A
+    1563  CD 61 05              CALL 0x0561
+    1566  3A 60 40              LD A,(0x4060)    ; CUR_X
+    1569  C6 1C                 ADD A,0x1c
+    156B  32 60 40              LD (0x4060),A    ; CUR_X
+    156E  3A 68 40              LD A,(0x4068)
+    1571  21 80 46              LD HL,0x4680
+    1574  85                    ADD A,L
+    1575  6F                    LD L,A
+    1576  7E                    LD A,(HL)
+    1577  21 C7 04              LD HL,0x4c7
+    157A  85                    ADD A,L
+    157B  6F                    LD L,A
+    157C  30 01                 JR nc,0x157f
+    157E  24                    INC H
+
+L157F:
+    157F  7E                    LD A,(HL)
+    1580  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    1583  3A 80 40              LD A,(0x4080)
+    1586  3D                    DEC A
+    1587  32 68 40              LD (0x4068),A
+    158A  CD 61 05              CALL 0x0561
+    158D  3A 60 40              LD A,(0x4060)    ; CUR_X
+    1590  C6 1E                 ADD A,0x1e
+    1592  32 60 40              LD (0x4060),A    ; CUR_X
+    1595  3A 68 40              LD A,(0x4068)
+    1598  21 80 46              LD HL,0x4680
+    159B  85                    ADD A,L
+    159C  6F                    LD L,A
+    159D  7E                    LD A,(HL)
+    159E  21 C7 04              LD HL,0x4c7
+    15A1  85                    ADD A,L
+    15A2  6F                    LD L,A
+    15A3  30 01                 JR nc,0x15a6
+    15A5  24                    INC H
+
+L15A6:
+    15A6  7E                    LD A,(HL)
+    15A7  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    15AA  3A A0 40              LD A,(0x40a0)
+    15AD  FE 00                 CP 0
+    15AF  C8                    RET z
+    15B0  3A 8A 40              LD A,(0x408a)
+    15B3  32 68 40              LD (0x4068),A
+    15B6  CD 89 06              CALL 0x0689
+    15B9  21 A1 40              LD HL,0x40a1
+    15BC  ED 5B 6B 40           LD DE,(0x406b)
+    15C0  01 09 00              LD BC,9
+    15C3  ED B0                 LDIR
+    15C5  DD 2A 6B 40           LD IX,(0x406b)
+    15C9  3E F0                 LD A,0xf0
+    15CB  DD 77 05              LD (IX+5),A
+    15CE  C9                    RET
+
+L15CF:  ; <- called x1
+    15CF  3A 68 40              LD A,(0x4068)
+    15D2  3C                    INC A
+    15D3  FE 09                 CP 9
+    15D5  30 0E                 JR nc,0x15e5
+    15D7  47                    LD B,A
+    15D8  3A 1A 42              LD A,(0x421a)
+
+L15DB:
+    15DB  CB 3F                 SRL A
+    15DD  05                    DEC B
+    15DE  20 FB                 JR nz,0x15db
+    15E0  DA 12 16              JP c,0x1612
+    15E3  18 27                 JR 0x160c
+
+L15E5:
+    15E5  FE 11                 CP 0x11
+    15E7  30 10                 JR nc,0x15f9
+    15E9  D6 08                 SUB 8
+    15EB  47                    LD B,A
+    15EC  3A 1B 42              LD A,(0x421b)
+
+L15EF:
+    15EF  CB 3F                 SRL A
+    15F1  05                    DEC B
+    15F2  20 FB                 JR nz,0x15ef
+    15F4  DA 12 16              JP c,0x1612
+    15F7  18 13                 JR 0x160c
+
+L15F9:
+    15F9  20 0A                 JR nz,0x1605
+    15FB  3A 1C 42              LD A,(0x421c)
+    15FE  CB 47                 BIT 0,A
+    1600  C2 12 16              JP nz,0x1612
+    1603  18 07                 JR 0x160c
+
+L1605:
+    1605  3A 1C 42              LD A,(0x421c)
+    1608  CB 4F                 BIT 1,A
+    160A  20 06                 JR nz,0x1612
+
+L160C:
+    160C  3E 00                 LD A,0
+    160E  32 A0 40              LD (0x40a0),A
+    1611  C9                    RET
+
+L1612:
+    1612  3E FF                 LD A,0xff
+    1614  32 A0 40              LD (0x40a0),A
+    1617  CD 89 06              CALL 0x0689
+    161A  2A 6B 40              LD HL,(0x406b)
+    161D  11 A1 40              LD DE,0x40a1
+    1620  01 09 00              LD BC,9
+    1623  ED B0                 LDIR
+    1625  C9                    RET
+    1626  3E 0F                 LD A,15
+    1628  32 61 40              LD (0x4061),A    ; CUR_Y
+    162B  3E 05                 LD A,5
+    162D  32 60 40              LD (0x4060),A    ; CUR_X
+    1630  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1633  2A 20 2B 20 C7 20 ..  DB "레 인 의    게 임       각? 대 합 계               레 인 의   게 임       각? 대 합 계",0
+
+L1676:
+    1676  3E FF                 LD A,0xff
+    1678  32 6E 40              LD (0x406e),A
+    167B  AF                    XOR A
+    167C  32 68 40              LD (0x4068),A
+    167F  32 17 41              LD (0x4117),A
+    1682  32 18 41              LD (0x4118),A
+    1685  32 19 41              LD (0x4119),A
+    1688  32 1A 41              LD (0x411a),A
+
+L168B:
+    168B  FE 12                 CP 0x12
+    168D  28 66                 JR z,0x16f5
+    168F  CD 54 17              CALL 0x1754
+    1692  3A 6E 40              LD A,(0x406e)
+    1695  FE FF                 CP 0xff
+    1697  20 15                 JR nz,0x16ae
+    1699  CD 80 17              CALL 0x1780
+    169C  FE 45                 CP 0x45
+    169E  C0                    RET nz
+    169F  3E 10                 LD A,0x10
+    16A1  32 FB 44              LD (0x44fb),A
+    16A4  AF                    XOR A
+    16A5  32 7B 44              LD (0x447b),A
+    16A8  CD 3A 01              CALL 0x013a
+    16AB  CD 54 17              CALL 0x1754
+
+L16AE:
+    16AE  3A 60 40              LD A,(0x4060)    ; CUR_X
+    16B1  C6 06                 ADD A,6
+    16B3  32 60 40              LD (0x4060),A    ; CUR_X
+    16B6  21 C8 04              LD HL,0x4c8
+    16B9  3A 68 40              LD A,(0x4068)
+    16BC  85                    ADD A,L
+    16BD  6F                    LD L,A
+    16BE  30 01                 JR nc,0x16c1
+    16C0  24                    INC H
+
+L16C1:
+    16C1  7E                    LD A,(HL)
+    16C2  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    16C5  3A 60 40              LD A,(0x4060)    ; CUR_X
+    16C8  C6 05                 ADD A,5
+    16CA  32 60 40              LD (0x4060),A    ; CUR_X
+    16CD  21 80 46              LD HL,0x4680
+    16D0  3A 68 40              LD A,(0x4068)
+    16D3  85                    ADD A,L
+    16D4  6F                    LD L,A
+    16D5  7E                    LD A,(HL)
+    16D6  21 C7 04              LD HL,0x4c7
+    16D9  85                    ADD A,L
+    16DA  6F                    LD L,A
+    16DB  30 01                 JR nc,0x16de
+    16DD  24                    INC H
+
+L16DE:
+    16DE  7E                    LD A,(HL)
+    16DF  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    16E2  3A 60 40              LD A,(0x4060)    ; CUR_X
+    16E5  C6 03                 ADD A,3
+    16E7  32 60 40              LD (0x4060),A    ; CUR_X
+    16EA  CD C4 17              CALL 0x17c4
+    16ED  21 68 40              LD HL,0x4068
+    16F0  34                    INC (HL)
+    16F1  7E                    LD A,(HL)
+    16F2  C3 8B 16              JP 0x168b
+
+L16F5:
+    16F5  3A 1A 41              LD A,(0x411a)
+    16F8  32 20 41              LD (0x4120),A
+    16FB  3A 19 41              LD A,(0x4119)
+    16FE  32 21 41              LD (0x4121),A
+    1701  3A 18 41              LD A,(0x4118)
+    1704  32 22 41              LD (0x4122),A
+    1707  3A 17 41              LD A,(0x4117)
+    170A  32 23 41              LD (0x4123),A
+    170D  3E FF                 LD A,0xff
+    170F  32 3D 41              LD (0x413d),A
+    1712  3E 04                 LD A,4
+    1714  CD 66 1A              CALL 0x1a66
+    1717  3E 14                 LD A,0x14
+    1719  32 61 40              LD (0x4061),A    ; CUR_Y
+    171C  3E 28                 LD A,0x28
+    171E  32 60 40              LD (0x4060),A    ; CUR_X
+    1721  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1724  40 20 3F 20 28 20 ..  DB "총 합 계 ",0
+    172B  21 24 41              LD HL,0x4124
+    172E  06 0D                 LD B,13
+
+L1730:
+    1730  7E                    LD A,(HL)
+    1731  D6 80                 SUB 0x80
+    1733  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    1736  23                    INC HL
+    1737  10 F7                 DJNZ 0x1730
+    1739  3E 30                 LD A,0x30
+    173B  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    173E  23                    INC HL
+    173F  CD 80 17              CALL 0x1780
+    1742  FE 45                 CP 0x45
+    1744  C0                    RET nz
+    1745  3E 10                 LD A,0x10
+    1747  32 FB 44              LD (0x44fb),A
+    174A  AF                    XOR A
+    174B  32 7B 44              LD (0x447b),A
+    174E  CD 3A 01              CALL 0x013a
+    1751  C3 76 16              JP 0x1676
+
+L1754:  ; <- called x2
+    1754  F5                    PUSH AF
+    1755  E5                    PUSH HL
+    1756  3A 6E 40              LD A,(0x406e)
+    1759  3C                    INC A
+    175A  FE 08                 CP 8
+    175C  20 07                 JR nz,0x1765
+    175E  3E FF                 LD A,0xff
+    1760  32 6E 40              LD (0x406e),A
+    1763  18 18                 JR 0x177d
+
+L1765:
+    1765  32 6E 40              LD (0x406e),A
+    1768  21 60 40              LD HL,0x4060    ; CUR_X
+    176B  36 01                 LD (HL),1
+    176D  FE 04                 CP 4
+    176F  38 07                 JR c,0x1778
+    1771  D6 04                 SUB 4
+    1773  21 60 40              LD HL,0x4060    ; CUR_X
+    1776  36 29                 LD (HL),0x29
+
+L1778:
+    1778  C6 10                 ADD A,0x10
+    177A  32 61 40              LD (0x4061),A    ; CUR_Y
+
+L177D:
+    177D  E1                    POP HL
+    177E  F1                    POP AF
+    177F  C9                    RET
+
+L1780:  ; <- called x4
+    1780  3E 14                 LD A,0x14
+    1782  32 61 40              LD (0x4061),A    ; CUR_Y
+    1785  32 FB 44              LD (0x44fb),A
+    1788  3E 03                 LD A,3
+    178A  32 60 40              LD (0x4060),A    ; CUR_X
+    178D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1790  56 20 57 20 FD 20 ..  DB "진 행 ( Y e s )   정 지 ( N o ) !",0
+    17AE  3E 20                 LD A,0x20
+    17B0  32 7B 44              LD (0x447b),A
+
+L17B3:
+    17B3  CD D1 08              CALL 0x08d1
+    17B6  FE 36                 CP 0x36
+    17B8  C8                    RET z
+    17B9  FE 42                 CP 0x42
+    17BB  C8                    RET z
+    17BC  FE 41                 CP 0x41
+    17BE  C8                    RET z
+    17BF  FE 45                 CP 0x45
+    17C1  C8                    RET z
+    17C2  18 EF                 JR 0x17b3
+
+L17C4:  ; <- called x1
+    17C4  AF                    XOR A
+    17C5  32 6D 40              LD (0x406d),A
+    17C8  21 00 45              LD HL,0x4500
+    17CB  3A 68 40              LD A,(0x4068)
+    17CE  4F                    LD C,A
+    17CF  CB 27                 SLA A
+    17D1  81                    ADD A,C
+    17D2  85                    ADD A,L
+    17D3  6F                    LD L,A
+    17D4  7E                    LD A,(HL)
+    17D5  32 13 41              LD (0x4113),A
+    17D8  23                    INC HL
+    17D9  7E                    LD A,(HL)
+    17DA  32 14 41              LD (0x4114),A
+    17DD  23                    INC HL
+    17DE  7E                    LD A,(HL)
+    17DF  32 15 41              LD (0x4115),A
+    17E2  3A 6D 40              LD A,(0x406d)
+
+L17E5:
+    17E5  57                    LD D,A
+    17E6  21 80 46              LD HL,0x4680
+    17E9  3A 68 40              LD A,(0x4068)
+    17EC  85                    ADD A,L
+    17ED  6F                    LD L,A
+    17EE  7A                    LD A,D
+    17EF  BE                    CP (HL)
+    17F0  28 22                 JR z,0x1814
+    17F2  CD 33 18              CALL 0x1833
+    17F5  3A 38 41              LD A,(0x4138)
+    17F8  21 13 41              LD HL,0x4113
+    17FB  86                    ADD A,(HL)
+    17FC  77                    LD (HL),A
+    17FD  3A 39 41              LD A,(0x4139)
+    1800  23                    INC HL
+    1801  8E                    ADC A,(HL)
+    1802  77                    LD (HL),A
+    1803  3A 15 41              LD A,(0x4115)
+    1806  CE 00                 ADC A,0
+    1808  32 15 41              LD (0x4115),A
+    180B  3A 6D 40              LD A,(0x406d)
+    180E  3C                    INC A
+    180F  32 6D 40              LD (0x406d),A
+    1812  18 D1                 JR 0x17e5
+
+L1814:
+    1814  3A 13 41              LD A,(0x4113)
+    1817  21 17 41              LD HL,0x4117
+    181A  86                    ADD A,(HL)
+    181B  77                    LD (HL),A
+    181C  3A 14 41              LD A,(0x4114)
+    181F  23                    INC HL
+    1820  8E                    ADC A,(HL)
+    1821  77                    LD (HL),A
+    1822  3A 15 41              LD A,(0x4115)
+    1825  23                    INC HL
+    1826  8E                    ADC A,(HL)
+    1827  77                    LD (HL),A
+    1828  3A 1A 41              LD A,(0x411a)
+    182B  CE 00                 ADC A,0
+    182D  32 1A 41              LD (0x411a),A
+    1830  C3 A8 20              JP 0x20a8
+
+L1833:  ; <- called x3
+    1833  CD 86 18              CALL 0x1886
+    1836  DD 2A 6B 40           LD IX,(0x406b)
+    183A  DD 7E 00              LD A,(IX)
+    183D  32 01 41              LD (0x4101),A
+    1840  32 08 41              LD (0x4108),A
+    1843  DD 7E 01              LD A,(IX+1)
+    1846  32 02 41              LD (0x4102),A
+    1849  32 09 41              LD (0x4109),A
+    184C  DD 7E 02              LD A,(IX+2)
+    184F  32 03 41              LD (0x4103),A
+    1852  32 0A 41              LD (0x410a),A
+    1855  DD 7E 03              LD A,(IX+3)
+    1858  32 04 41              LD (0x4104),A
+    185B  32 0B 41              LD (0x410b),A
+    185E  DD 7E 04              LD A,(IX+4)
+    1861  32 81 40              LD (0x4081),A
+    1864  DD 7E 05              LD A,(IX+5)
+    1867  32 82 40              LD (0x4082),A
+    186A  DD 7E 06              LD A,(IX+6)
+    186D  32 83 40              LD (0x4083),A
+    1870  DD 7E 07              LD A,(IX+7)
+    1873  32 84 40              LD (0x4084),A
+    1876  DD 7E 08              LD A,(IX+8)
+    1879  32 85 40              LD (0x4085),A
+    187C  CD CA 18              CALL 0x18ca
+    187F  CD A4 19              CALL 0x19a4
+    1882  CD 00 28              CALL 0x2800
+    1885  C9                    RET
+
+L1886:  ; <- called x4
+    1886  F5                    PUSH AF
+    1887  C5                    PUSH BC
+    1888  D5                    PUSH DE
+    1889  E5                    PUSH HL
+    188A  3A 68 40              LD A,(0x4068)
+    188D  CB 27                 SLA A
+    188F  21 D0 06              LD HL,0x6d0
+    1892  85                    ADD A,L
+    1893  6F                    LD L,A
+    1894  30 01                 JR nc,0x1897
+    1896  24                    INC H
+
+L1897:
+    1897  4E                    LD C,(HL)
+    1898  23                    INC HL
+    1899  46                    LD B,(HL)
+    189A  3A 68 40              LD A,(0x4068)
+    189D  3A 6D 40              LD A,(0x406d)
+    18A0  FE 26                 CP 0x26
+    18A2  38 02                 JR c,0x18a6
+    18A4  3E 26                 LD A,0x26
+
+L18A6:
+    18A6  5F                    LD E,A
+    18A7  26 00                 LD H,0
+    18A9  6F                    LD L,A
+    18AA  CB 25                 SLA L
+    18AC  CB 14                 RL H
+    18AE  CB 25                 SLA L
+    18B0  CB 14                 RL H
+    18B2  CB 25                 SLA L
+    18B4  CB 14                 RL H
+    18B6  7B                    LD A,E
+    18B7  85                    ADD A,L
+    18B8  6F                    LD L,A
+    18B9  30 01                 JR nc,0x18bc
+    18BB  24                    INC H
+
+L18BC:
+    18BC  09                    ADD HL,BC
+    18BD  7C                    LD A,H
+    18BE  32 6C 40              LD (0x406c),A
+    18C1  7D                    LD A,L
+    18C2  32 6B 40              LD (0x406b),A
+    18C5  E1                    POP HL
+    18C6  D1                    POP DE
+    18C7  C1                    POP BC
+    18C8  F1                    POP AF
+    18C9  C9                    RET
+
+L18CA:  ; <- called x1
+    18CA  3A 03 41              LD A,(0x4103)
+    18CD  21 01 41              LD HL,0x4101
+    18D0  BE                    CP (HL)
+    18D1  30 06                 JR nc,0x18d9
+    18D3  C6 24                 ADD A,0x24
+    18D5  27                    DAA
+    18D6  32 03 41              LD (0x4103),A
+
+L18D9:
+    18D9  3A 04 41              LD A,(0x4104)
+    18DC  21 02 41              LD HL,0x4102
+    18DF  BE                    CP (HL)
+    18E0  30 1A                 JR nc,0x18fc
+    18E2  C6 60                 ADD A,0x60
+    18E4  32 04 41              LD (0x4104),A
+    18E7  3A 03 41              LD A,(0x4103)
+    18EA  E6 0F                 AND 15
+    18EC  20 0A                 JR nz,0x18f8
+    18EE  3A 03 41              LD A,(0x4103)
+    18F1  D6 07                 SUB 7
+    18F3  32 03 41              LD (0x4103),A
+    18F6  18 04                 JR 0x18fc
+
+L18F8:
+    18F8  21 03 41              LD HL,0x4103
+    18FB  35                    DEC (HL)
+
+L18FC:
+    18FC  3A 02 41              LD A,(0x4102)
+    18FF  E6 0F                 AND 15
+    1901  47                    LD B,A
+    1902  3A 04 41              LD A,(0x4104)
+    1905  E6 0F                 AND 15
+    1907  B8                    CP B
+    1908  30 0E                 JR nc,0x1918
+    190A  3A 04 41              LD A,(0x4104)
+    190D  21 02 41              LD HL,0x4102
+    1910  96                    SUB (HL)
+    1911  D6 06                 SUB 6
+    1913  32 06 41              LD (0x4106),A
+    1916  18 0A                 JR 0x1922
+
+L1918:
+    1918  21 02 41              LD HL,0x4102
+    191B  3A 04 41              LD A,(0x4104)
+    191E  96                    SUB (HL)
+    191F  32 06 41              LD (0x4106),A
+
+L1922:
+    1922  3A 01 41              LD A,(0x4101)
+    1925  E6 0F                 AND 15
+    1927  47                    LD B,A
+    1928  3A 03 41              LD A,(0x4103)
+    192B  E6 0F                 AND 15
+    192D  B8                    CP B
+    192E  30 0E                 JR nc,0x193e
+    1930  3A 03 41              LD A,(0x4103)
+    1933  21 01 41              LD HL,0x4101
+    1936  96                    SUB (HL)
+    1937  D6 06                 SUB 6
+    1939  32 05 41              LD (0x4105),A
+    193C  18 0A                 JR 0x1948
+
+L193E:
+    193E  21 01 41              LD HL,0x4101
+    1941  3A 03 41              LD A,(0x4103)
+    1944  96                    SUB (HL)
+    1945  32 05 41              LD (0x4105),A
+
+L1948:
+    1948  3E FF                 LD A,0xff
+    194A  32 07 41              LD (0x4107),A
+    194D  3A 05 41              LD A,(0x4105)
+    1950  A7                    AND A
+    1951  20 17                 JR nz,0x196a
+    1953  3A 06 41              LD A,(0x4106)
+    1956  FE 10                 CP 0x10
+    1958  30 10                 JR nc,0x196a
+    195A  FE 03                 CP 3
+    195C  30 06                 JR nc,0x1964
+    195E  3E 00                 LD A,0
+    1960  32 07 41              LD (0x4107),A
+    1963  C9                    RET
+
+L1964:
+    1964  3E 10                 LD A,0x10
+    1966  32 06 41              LD (0x4106),A
+    1969  C9                    RET
+
+L196A:
+    196A  3A 06 41              LD A,(0x4106)
+    196D  E6 0F                 AND 15
+    196F  FE 01                 CP 1
+    1971  30 09                 JR nc,0x197c
+    1973  3A 06 41              LD A,(0x4106)
+    1976  E6 F0                 AND 0xf0
+    1978  32 06 41              LD (0x4106),A
+    197B  C9                    RET
+
+L197C:
+    197C  FE 09                 CP 9
+    197E  30 07                 JR nc,0x1987
+    1980  3A 06 41              LD A,(0x4106)
+    1983  32 06 41              LD (0x4106),A
+    1986  C9                    RET
+
+L1987:
+    1987  3A 06 41              LD A,(0x4106)
+    198A  E6 F0                 AND 0xf0
+    198C  C6 10                 ADD A,0x10
+    198E  FE 60                 CP 0x60
+    1990  30 04                 JR nc,0x1996
+    1992  32 06 41              LD (0x4106),A
+    1995  C9                    RET
+
+L1996:
+    1996  AF                    XOR A
+    1997  32 06 41              LD (0x4106),A
+    199A  3A 05 41              LD A,(0x4105)
+    199D  C6 01                 ADD A,1
+    199F  27                    DAA
+    19A0  32 05 41              LD (0x4105),A
+    19A3  C9                    RET
+
+L19A4:  ; <- called x1
+    19A4  3E 41                 LD A,0x41
+    19A6  32 70 40              LD (0x4070),A
+    19A9  3E 0C                 LD A,12
+    19AB  32 6F 40              LD (0x406f),A
+    19AE  3A 05 41              LD A,(0x4105)
+    19B1  CB 3F                 SRL A
+    19B3  CB 3F                 SRL A
+    19B5  CB 3F                 SRL A
+    19B7  CB 3F                 SRL A
+    19B9  F6 B0                 OR 0xb0
+    19BB  32 0C 41              LD (0x410c),A
+    19BE  3A 05 41              LD A,(0x4105)
+    19C1  E6 0F                 AND 15
+    19C3  F6 B0                 OR 0xb0
+    19C5  32 0D 41              LD (0x410d),A
+    19C8  AF                    XOR A
+    19C9  32 0E 41              LD (0x410e),A
+    19CC  3E 06                 LD A,6
+    19CE  CD 66 1A              CALL 0x1a66
+    19D1  3A 20 41              LD A,(0x4120)
+    19D4  32 33 41              LD (0x4133),A
+    19D7  3E 3C                 LD A,0x3c
+    19D9  32 36 41              LD (0x4136),A
+    19DC  AF                    XOR A
+    19DD  32 34 41              LD (0x4134),A
+    19E0  32 35 41              LD (0x4135),A
+    19E3  32 37 41              LD (0x4137),A
+    19E6  3E 05                 LD A,5
+    19E8  CD 66 1A              CALL 0x1a66
+    19EB  3A 06 41              LD A,(0x4106)
+    19EE  CB 3F                 SRL A
+    19F0  CB 3F                 SRL A
+    19F2  CB 3F                 SRL A
+    19F4  CB 3F                 SRL A
+    19F6  F6 B0                 OR 0xb0
+    19F8  32 0C 41              LD (0x410c),A
+    19FB  3A 06 41              LD A,(0x4106)
+    19FE  E6 0F                 AND 15
+    1A00  F6 B0                 OR 0xb0
+    1A02  32 0D 41              LD (0x410d),A
+    1A05  AF                    XOR A
+    1A06  32 0E 41              LD (0x410e),A
+    1A09  3E 06                 LD A,6
+    1A0B  CD 66 1A              CALL 0x1a66
+    1A0E  3A 20 41              LD A,(0x4120)
+    1A11  21 38 41              LD HL,0x4138
+    1A14  86                    ADD A,(HL)
+    1A15  32 33 41              LD (0x4133),A
+    1A18  3A 39 41              LD A,(0x4139)
+    1A1B  CE 00                 ADC A,0
+    1A1D  32 34 41              LD (0x4134),A
+    1A20  3A 81 40              LD A,(0x4081)
+    1A23  6F                    LD L,A
+    1A24  CB 3F                 SRL A
+    1A26  CB 3F                 SRL A
+    1A28  CB 3F                 SRL A
+    1A2A  CB 3F                 SRL A
+    1A2C  F6 B0                 OR 0xb0
+    1A2E  32 0C 41              LD (0x410c),A
+    1A31  7D                    LD A,L
+    1A32  E6 0F                 AND 15
+    1A34  F6 B0                 OR 0xb0
+    1A36  32 0D 41              LD (0x410d),A
+    1A39  AF                    XOR A
+    1A3A  32 0E 41              LD (0x410e),A
+    1A3D  3E 06                 LD A,6
+    1A3F  CD 66 1A              CALL 0x1a66
+    1A42  3A 20 41              LD A,(0x4120)
+    1A45  32 36 41              LD (0x4136),A
+    1A48  3E 05                 LD A,5
+    1A4A  CD 66 1A              CALL 0x1a66
+    1A4D  3A 39 41              LD A,(0x4139)
+    1A50  32 20 41              LD (0x4120),A
+    1A53  3A 38 41              LD A,(0x4138)
+    1A56  32 21 41              LD (0x4121),A
+    1A59  AF                    XOR A
+    1A5A  32 3D 41              LD (0x413d),A
+    1A5D  3E 02                 LD A,2
+    1A5F  CD 66 1A              CALL 0x1a66
+    1A62  CD 03 1E              CALL 0x1e03
+    1A65  C9                    RET
+
+L1A66:  ; <- called x11
+    1A66  FE 00                 CP 0
+    1A68  CA 99 1A              JP z,0x1a99
+    1A6B  FE 05                 CP 5
+    1A6D  CA E0 1A              JP z,0x1ae0
+    1A70  FE 01                 CP 1
+    1A72  CA 30 1B              JP z,0x1b30
+    1A75  FE 02                 CP 2
+    1A77  CA 35 1B              JP z,0x1b35
+    1A7A  FE 03                 CP 3
+    1A7C  CA 3A 1B              JP z,0x1b3a
+    1A7F  FE 04                 CP 4
+    1A81  CA 3F 1B              JP z,0x1b3f
+    1A84  FE 06                 CP 6
+    1A86  CA 41 1C              JP z,0x1c41
+    1A89  FE 07                 CP 7
+    1A8B  CA 9C 1D              JP z,0x1d9c
+    1A8E  FE 08                 CP 8
+    1A90  CA F3 1D              JP z,0x1df3
+    1A93  FE 09                 CP 9
+    1A95  CA 02 1E              JP z,0x1e02
+    1A98  C9                    RET
+
+L1A99:
+    1A99  3A 44 41              LD A,(0x4144)
+    1A9C  21 46 41              LD HL,0x4146
+    1A9F  BE                    CP (HL)
+    1AA0  38 06                 JR c,0x1aa8
+    1AA2  3E FF                 LD A,0xff
+    1AA4  32 71 40              LD (0x4071),A
+    1AA7  C9                    RET
+
+L1AA8:
+    1AA8  3E 08                 LD A,8
+    1AAA  32 71 40              LD (0x4071),A
+    1AAD  DD 21 44 41           LD IX,0x4144
+    1AB1  DD CB 01 3E           SRL (IX+1)
+    1AB5  DD CB 00 16           RL (IX)
+
+L1AB9:
+    1AB9  DD 7E 00              LD A,(IX)
+    1ABC  38 08                 JR c,0x1ac6
+    1ABE  DD BE 02              CP (IX+2)
+    1AC1  30 03                 JR nc,0x1ac6
+    1AC3  3F                    CCF
+    1AC4  18 07                 JR 0x1acd
+
+L1AC6:
+    1AC6  DD 96 02              SUB (IX+2)
+    1AC9  DD 77 00              LD (IX),A
+    1ACC  37                    SCF
+
+L1ACD:
+    1ACD  DD CB 01 16           RL (IX+1)
+    1AD1  DD CB 00 16           RL (IX)
+    1AD5  21 71 40              LD HL,0x4071
+    1AD8  35                    DEC (HL)
+    1AD9  20 DE                 JR nz,0x1ab9
+    1ADB  DD CB 00 1E           RR (IX)
+    1ADF  C9                    RET
+
+L1AE0:
+    1AE0  21 38 41              LD HL,0x4138
+    1AE3  36 00                 LD (HL),0
+    1AE5  11 39 41              LD DE,0x4139
+    1AE8  01 04 00              LD BC,4
+    1AEB  ED B0                 LDIR
+    1AED  AF                    XOR A
+    1AEE  32 31 41              LD (0x4131),A
+    1AF1  32 32 41              LD (0x4132),A
+    1AF4  06 10                 LD B,0x10
+    1AF6  DD 21 30 41           LD IX,0x4130
+
+L1AFA:
+    1AFA  DD CB 05 3E           SRL (IX+5)
+    1AFE  DD CB 04 1E           RR (IX+4)
+    1B02  DD CB 03 1E           RR (IX+3)
+    1B06  DD CB 02 1E           RR (IX+2)
+    1B0A  DD CB 01 1E           RR (IX+1)
+    1B0E  DD CB 06 26           SLA (IX+6)
+    1B12  DD CB 07 16           RL (IX+7)
+    1B16  30 15                 JR nc,0x1b2d
+    1B18  21 38 41              LD HL,0x4138
+    1B1B  FD 21 31 41           LD IY,0x4131
+    1B1F  0E 05                 LD C,5
+    1B21  3F                    CCF
+
+L1B22:
+    1B22  7E                    LD A,(HL)
+    1B23  FD 8E 00              ADC A,(IY)
+    1B26  77                    LD (HL),A
+    1B27  23                    INC HL
+    1B28  FD 23                 INC IY
+    1B2A  0D                    DEC C
+    1B2B  20 F5                 JR nz,0x1b22
+
+L1B2D:
+    1B2D  10 CB                 DJNZ 0x1afa
+    1B2F  C9                    RET
+
+L1B30:
+    1B30  CD 54 1B              CALL 0x1b54
+    1B33  18 0D                 JR 0x1b42
+
+L1B35:
+    1B35  CD 58 1B              CALL 0x1b58
+    1B38  18 08                 JR 0x1b42
+
+L1B3A:
+    1B3A  CD 5C 1B              CALL 0x1b5c
+    1B3D  18 03                 JR 0x1b42
+
+L1B3F:
+    1B3F  CD 60 1B              CALL 0x1b60
+
+L1B42:
+    1B42  CD C2 1B              CALL 0x1bc2
+    1B45  CD FA 1B              CALL 0x1bfa
+    1B48  CD E8 1B              CALL 0x1be8
+    1B4B  3A 3D 41              LD A,(0x413d)
+    1B4E  CB 7F                 BIT 7,A
+    1B50  C8                    RET z
+    1B51  C3 0A 1C              JP 0x1c0a
+
+L1B54:  ; <- called x1
+    1B54  06 08                 LD B,8
+    1B56  18 0A                 JR 0x1b62
+
+L1B58:  ; <- called x1
+    1B58  06 10                 LD B,0x10
+    1B5A  18 06                 JR 0x1b62
+
+L1B5C:  ; <- called x1
+    1B5C  06 18                 LD B,0x18
+    1B5E  18 02                 JR 0x1b62
+
+L1B60:  ; <- called x1
+    1B60  06 20                 LD B,0x20
+
+L1B62:
+    1B62  AF                    XOR A
+    1B63  32 1B 41              LD (0x411b),A
+    1B66  32 1C 41              LD (0x411c),A
+    1B69  32 1D 41              LD (0x411d),A
+    1B6C  32 1E 41              LD (0x411e),A
+    1B6F  32 1F 41              LD (0x411f),A
+    1B72  DD 21 1B 41           LD IX,0x411b
+
+L1B76:
+    1B76  21 1F 41              LD HL,0x411f
+    1B79  0E 05                 LD C,5
+
+L1B7B:
+    1B7B  7E                    LD A,(HL)
+    1B7C  E6 0F                 AND 15
+    1B7E  FE 05                 CP 5
+    1B80  38 0D                 JR c,0x1b8f
+    1B82  7E                    LD A,(HL)
+    1B83  FE 50                 CP 0x50
+    1B85  38 04                 JR c,0x1b8b
+    1B87  C6 33                 ADD A,0x33
+    1B89  18 0B                 JR 0x1b96
+
+L1B8B:
+    1B8B  C6 03                 ADD A,3
+    1B8D  18 07                 JR 0x1b96
+
+L1B8F:
+    1B8F  7E                    LD A,(HL)
+    1B90  FE 50                 CP 0x50
+    1B92  38 02                 JR c,0x1b96
+    1B94  C6 30                 ADD A,0x30
+
+L1B96:
+    1B96  77                    LD (HL),A
+    1B97  2B                    DEC HL
+    1B98  0D                    DEC C
+    1B99  20 E0                 JR nz,0x1b7b
+    1B9B  DD CB 08 26           SLA (IX+8)
+    1B9F  DD CB 07 16           RL (IX+7)
+    1BA3  DD CB 06 16           RL (IX+6)
+    1BA7  DD CB 05 16           RL (IX+5)
+    1BAB  DD CB 04 16           RL (IX+4)
+    1BAF  DD CB 03 16           RL (IX+3)
+    1BB3  DD CB 02 16           RL (IX+2)
+    1BB7  DD CB 01 16           RL (IX+1)
+    1BBB  DD CB 00 16           RL (IX)
+    1BBF  10 B5                 DJNZ 0x1b76
+    1BC1  C9                    RET
+
+L1BC2:  ; <- called x1
+    1BC2  DD 21 1B 41           LD IX,0x411b
+    1BC6  21 24 41              LD HL,0x4124
+    1BC9  06 05                 LD B,5
+
+L1BCB:
+    1BCB  DD 7E 00              LD A,(IX)
+    1BCE  CB 3F                 SRL A
+    1BD0  CB 3F                 SRL A
+    1BD2  CB 3F                 SRL A
+    1BD4  CB 3F                 SRL A
+    1BD6  F6 B0                 OR 0xb0
+    1BD8  77                    LD (HL),A
+    1BD9  DD 7E 00              LD A,(IX)
+    1BDC  E6 0F                 AND 15
+    1BDE  F6 B0                 OR 0xb0
+    1BE0  23                    INC HL
+    1BE1  77                    LD (HL),A
+    1BE2  23                    INC HL
+    1BE3  DD 23                 INC IX
+    1BE5  10 E4                 DJNZ 0x1bcb
+    1BE7  C9                    RET
+
+L1BE8:  ; <- called x1
+    1BE8  21 24 41              LD HL,0x4124
+    1BEB  06 0A                 LD B,10
+
+L1BED:
+    1BED  7E                    LD A,(HL)
+    1BEE  FE A0                 CP 0xa0
+    1BF0  C0                    RET nz
+    1BF1  23                    INC HL
+    1BF2  10 F9                 DJNZ 0x1bed
+    1BF4  3E B0                 LD A,0xb0
+    1BF6  32 2D 41              LD (0x412d),A
+    1BF9  C9                    RET
+
+L1BFA:  ; <- called x1
+    1BFA  21 24 41              LD HL,0x4124
+    1BFD  06 0A                 LD B,10
+
+L1BFF:
+    1BFF  7E                    LD A,(HL)
+    1C00  FE B0                 CP 0xb0
+    1C02  C0                    RET nz
+    1C03  3E A0                 LD A,0xa0
+    1C05  77                    LD (HL),A
+    1C06  23                    INC HL
+    1C07  10 F6                 DJNZ 0x1bff
+    1C09  C9                    RET
+
+L1C0A:
+    1C0A  DD 21 2D 41           LD IX,0x412d
+    1C0E  21 30 41              LD HL,0x4130
+    1C11  0E 0D                 LD C,13
+    1C13  06 0A                 LD B,10
+    1C15  16 02                 LD D,2
+
+L1C17:
+    1C17  DD 7E 00              LD A,(IX)
+    1C1A  FE A0                 CP 0xa0
+    1C1C  20 11                 JR nz,0x1c2f
+    1C1E  23                    INC HL
+    1C1F  0C                    INC C
+    1C20  7E                    LD A,(HL)
+    1C21  FE AC                 CP 0xac
+    1C23  28 02                 JR z,0x1c27
+    1C25  2B                    DEC HL
+    1C26  0D                    DEC C
+
+L1C27:
+    1C27  3E A0                 LD A,0xa0
+
+L1C29:
+    1C29  77                    LD (HL),A
+    1C2A  2B                    DEC HL
+    1C2B  0D                    DEC C
+    1C2C  20 FB                 JR nz,0x1c29
+    1C2E  C9                    RET
+
+L1C2F:
+    1C2F  77                    LD (HL),A
+    1C30  15                    DEC D
+    1C31  20 07                 JR nz,0x1c3a
+    1C33  2B                    DEC HL
+    1C34  0D                    DEC C
+    1C35  3E AC                 LD A,0xac
+    1C37  77                    LD (HL),A
+    1C38  16 03                 LD D,3
+
+L1C3A:
+    1C3A  2B                    DEC HL
+    1C3B  0D                    DEC C
+    1C3C  DD 2B                 DEC IX
+    1C3E  10 D7                 DJNZ 0x1c17
+    1C40  C9                    RET
+
+L1C41:
+    1C41  CD 79 1C              CALL 0x1c79
+    1C44  30 07                 JR nc,0x1c4d
+    1C46  AF                    XOR A
+    1C47  32 20 41              LD (0x4120),A
+    1C4A  3E 01                 LD A,1
+    1C4C  C9                    RET
+
+L1C4D:
+    1C4D  32 71 40              LD (0x4071),A
+    1C50  CD D3 1C              CALL 0x1cd3
+    1C53  CD 11 1D              CALL 0x1d11
+
+L1C56:
+    1C56  3A 20 41              LD A,(0x4120)
+    1C59  A7                    AND A
+    1C5A  20 19                 JR nz,0x1c75
+    1C5C  3A 21 41              LD A,(0x4121)
+    1C5F  32 20 41              LD (0x4120),A
+    1C62  3A 22 41              LD A,(0x4122)
+    1C65  32 21 41              LD (0x4121),A
+    1C68  3A 23 41              LD A,(0x4123)
+    1C6B  32 22 41              LD (0x4122),A
+    1C6E  21 44 41              LD HL,0x4144
+    1C71  35                    DEC (HL)
+    1C72  20 E2                 JR nz,0x1c56
+    1C74  34                    INC (HL)
+
+L1C75:
+    1C75  3A 44 41              LD A,(0x4144)
+    1C78  C9                    RET
+
+L1C79:  ; <- called x1
+    1C79  DD 2A 6F 40           LD IX,(0x406f)
+    1C7D  06 00                 LD B,0
+
+L1C7F:
+    1C7F  DD 7E 00              LD A,(IX)
+    1C82  FE BA                 CP 0xba
+    1C84  30 0C                 JR nc,0x1c92
+    1C86  FE B0                 CP 0xb0
+    1C88  38 08                 JR c,0x1c92
+    1C8A  DD 23                 INC IX
+    1C8C  04                    INC B
+    1C8D  78                    LD A,B
+    1C8E  FE 0A                 CP 10
+    1C90  20 ED                 JR nz,0x1c7f
+
+L1C92:
+    1C92  78                    LD A,B
+    1C93  FE 00                 CP 0
+    1C95  20 02                 JR nz,0x1c99
+    1C97  37                    SCF
+    1C98  C9                    RET
+
+L1C99:
+    1C99  78                    LD A,B
+    1C9A  4F                    LD C,A
+    1C9B  CB 3F                 SRL A
+    1C9D  38 17                 JR c,0x1cb6
+    1C9F  DD 2B                 DEC IX
+    1CA1  05                    DEC B
+    1CA2  21 24 41              LD HL,0x4124
+    1CA5  78                    LD A,B
+    1CA6  85                    ADD A,L
+    1CA7  6F                    LD L,A
+    1CA8  04                    INC B
+
+L1CA9:
+    1CA9  DD 7E 00              LD A,(IX)
+    1CAC  77                    LD (HL),A
+    1CAD  DD 2B                 DEC IX
+    1CAF  2B                    DEC HL
+    1CB0  10 F7                 DJNZ 0x1ca9
+    1CB2  79                    LD A,C
+    1CB3  37                    SCF
+    1CB4  3F                    CCF
+    1CB5  C9                    RET
+
+L1CB6:
+    1CB6  DD 2B                 DEC IX
+    1CB8  05                    DEC B
+    1CB9  21 25 41              LD HL,0x4125
+    1CBC  78                    LD A,B
+    1CBD  85                    ADD A,L
+    1CBE  6F                    LD L,A
+    1CBF  04                    INC B
+
+L1CC0:
+    1CC0  DD 7E 00              LD A,(IX)
+    1CC3  77                    LD (HL),A
+    1CC4  DD 2B                 DEC IX
+    1CC6  2B                    DEC HL
+    1CC7  10 F7                 DJNZ 0x1cc0
+    1CC9  3E B0                 LD A,0xb0
+    1CCB  32 24 41              LD (0x4124),A
+    1CCE  79                    LD A,C
+    1CCF  3C                    INC A
+    1CD0  37                    SCF
+    1CD1  3F                    CCF
+    1CD2  C9                    RET
+
+L1CD3:  ; <- called x1
+    1CD3  3A 71 40              LD A,(0x4071)
+    1CD6  3D                    DEC A
+    1CD7  47                    LD B,A
+    1CD8  21 23 41              LD HL,0x4123
+    1CDB  85                    ADD A,L
+    1CDC  6F                    LD L,A
+    1CDD  DD 21 1F 41           LD IX,0x411f
+    1CE1  0E 04                 LD C,4
+
+L1CE3:
+    1CE3  7E                    LD A,(HL)
+    1CE4  CB 27                 SLA A
+    1CE6  CB 27                 SLA A
+    1CE8  CB 27                 SLA A
+    1CEA  CB 27                 SLA A
+    1CEC  32 44 41              LD (0x4144),A
+    1CEF  57                    LD D,A
+    1CF0  23                    INC HL
+    1CF1  7E                    LD A,(HL)
+    1CF2  2B                    DEC HL
+    1CF3  E6 0F                 AND 15
+    1CF5  B2                    OR D
+    1CF6  DD 77 00              LD (IX),A
+    1CF9  DD 2B                 DEC IX
+    1CFB  0D                    DEC C
+    1CFC  2B                    DEC HL
+    1CFD  2B                    DEC HL
+    1CFE  05                    DEC B
+    1CFF  05                    DEC B
+    1D00  F2 E3 1C              JP p,0x1ce3
+    1D03  79                    LD A,C
+    1D04  FE 00                 CP 0
+    1D06  F8                    RET m
+    1D07  AF                    XOR A
+
+L1D08:
+    1D08  DD 77 00              LD (IX),A
+    1D0B  DD 2B                 DEC IX
+    1D0D  0D                    DEC C
+    1D0E  F8                    RET m
+    1D0F  18 F7                 JR 0x1d08
+
+L1D11:  ; <- called x1
+    1D11  3A 71 40              LD A,(0x4071)
+    1D14  3D                    DEC A
+    1D15  CB 27                 SLA A
+    1D17  21 88 1D              LD HL,0x1d88
+    1D1A  85                    ADD A,L
+    1D1B  6F                    LD L,A
+    1D1C  30 01                 JR nc,0x1d1f
+    1D1E  24                    INC H
+
+L1D1F:
+    1D1F  7E                    LD A,(HL)
+    1D20  32 44 41              LD (0x4144),A
+    1D23  23                    INC HL
+    1D24  7E                    LD A,(HL)
+    1D25  32 71 40              LD (0x4071),A
+    1D28  AF                    XOR A
+    1D29  32 20 41              LD (0x4120),A
+    1D2C  32 21 41              LD (0x4121),A
+    1D2F  32 22 41              LD (0x4122),A
+    1D32  32 23 41              LD (0x4123),A
+    1D35  DD 21 1B 41           LD IX,0x411b
+
+L1D39:
+    1D39  DD CB 00 3E           SRL (IX)
+    1D3D  DD CB 01 1E           RR (IX+1)
+    1D41  DD CB 02 1E           RR (IX+2)
+    1D45  DD CB 03 1E           RR (IX+3)
+    1D49  DD CB 04 1E           RR (IX+4)
+    1D4D  DD CB 05 1E           RR (IX+5)
+    1D51  DD CB 06 1E           RR (IX+6)
+    1D55  DD CB 07 1E           RR (IX+7)
+    1D59  DD CB 08 1E           RR (IX+8)
+    1D5D  21 1F 41              LD HL,0x411f
+    1D60  06 05                 LD B,5
+
+L1D62:
+    1D62  7E                    LD A,(HL)
+    1D63  E6 0F                 AND 15
+    1D65  FE 08                 CP 8
+    1D67  38 0D                 JR c,0x1d76
+    1D69  7E                    LD A,(HL)
+    1D6A  FE 80                 CP 0x80
+    1D6C  38 04                 JR c,0x1d72
+    1D6E  D6 33                 SUB 0x33
+    1D70  18 0B                 JR 0x1d7d
+
+L1D72:
+    1D72  D6 03                 SUB 3
+    1D74  18 07                 JR 0x1d7d
+
+L1D76:
+    1D76  7E                    LD A,(HL)
+    1D77  FE 80                 CP 0x80
+    1D79  38 02                 JR c,0x1d7d
+    1D7B  D6 30                 SUB 0x30
+
+L1D7D:
+    1D7D  77                    LD (HL),A
+    1D7E  2B                    DEC HL
+    1D7F  10 E1                 DJNZ 0x1d62
+    1D81  21 71 40              LD HL,0x4071
+    1D84  35                    DEC (HL)
+    1D85  20 B2                 JR nz,0x1d39
+    1D87  C9                    RET
+    1D88  01 08 01              LD BC,0x108
+    1D8B  08                    EX AF,AF'
+    1D8C  02                    LD (BC),A
+    1D8D  10 02                 DJNZ 0x1d91
+    1D8F  10 03                 DJNZ 0x1d94
+
+L1D91:
+    1D91  18 03                 JR 0x1d96
+    1D93  18 03                 JR 0x1d98
+    1D95  18 04                 JR 0x1d9b
+    1D97  20 04                 JR nz,0x1d9d
+    1D99  20 04                 JR nz,0x1d9f
+
+L1D9B:
+    1D9B  20 3A                 JR nz,0x1dd7
+
+L1D9D:
+    1D9D  3E 41                 LD A,0x41
+
+L1D9F:
+    1D9F  21 42 41              LD HL,0x4142
+    1DA2  BE                    CP (HL)
+    1DA3  38 06                 JR c,0x1dab
+    1DA5  3E FF                 LD A,0xff
+    1DA7  32 71 40              LD (0x4071),A
+    1DAA  C9                    RET
+
+L1DAB:
+    1DAB  3E 18                 LD A,0x18
+    1DAD  32 71 40              LD (0x4071),A
+    1DB0  DD 21 3E 41           LD IX,0x413e
+    1DB4  DD CB 03 3E           SRL (IX+3)
+    1DB8  DD CB 02 16           RL (IX+2)
+    1DBC  DD CB 01 16           RL (IX+1)
+    1DC0  DD CB 00 16           RL (IX)
+
+L1DC4:
+    1DC4  3A 3E 41              LD A,(0x413e)
+    1DC7  38 08                 JR c,0x1dd1
+    1DC9  DD BE 04              CP (IX+4)
+    1DCC  30 03                 JR nc,0x1dd1
+    1DCE  3F                    CCF
+    1DCF  18 07                 JR 0x1dd8
+
+L1DD1:
+    1DD1  DD 96 04              SUB (IX+4)
+    1DD4  32 3E 41              LD (0x413e),A
+
+L1DD7:
+    1DD7  37                    SCF
+
+L1DD8:
+    1DD8  DD CB 03 16           RL (IX+3)
+    1DDC  DD CB 02 16           RL (IX+2)
+    1DE0  DD CB 01 16           RL (IX+1)
+    1DE4  DD CB 00 16           RL (IX)
+    1DE8  21 71 40              LD HL,0x4071
+    1DEB  35                    DEC (HL)
+    1DEC  20 D6                 JR nz,0x1dc4
+    1DEE  DD CB 00 1E           RR (IX)
+    1DF2  C9                    RET
+
+L1DF3:
+    1DF3  E5                    PUSH HL
+    1DF4  F5                    PUSH AF
+    1DF5  47                    LD B,A
+
+L1DF6:
+    1DF6  2A 6F 40              LD HL,(0x406f)
+    1DF9  7E                    LD A,(HL)
+    1DFA  2F                    CPL
+    1DFB  77                    LD (HL),A
+    1DFC  23                    INC HL
+    1DFD  10 F7                 DJNZ 0x1df6
+    1DFF  F1                    POP AF
+    1E00  E1                    POP HL
+    1E01  C9                    RET
+
+L1E02:
+    1E02  C9                    RET
+
+L1E03:  ; <- called x1
+    1E03  06 05                 LD B,5
+    1E05  DD 21 47 41           LD IX,0x4147
+    1E09  21 29 41              LD HL,0x4129
+
+L1E0C:
+    1E0C  7E                    LD A,(HL)
+    1E0D  E6 0F                 AND 15
+    1E0F  F6 B0                 OR 0xb0
+    1E11  DD 77 00              LD (IX),A
+    1E14  23                    INC HL
+    1E15  DD 23                 INC IX
+    1E17  10 F3                 DJNZ 0x1e0c
+    1E19  3A 2D 41              LD A,(0x412d)
+    1E1C  E6 0F                 AND 15
+    1E1E  FE 05                 CP 5
+    1E20  30 0B                 JR nc,0x1e2d
+    1E22  3E B0                 LD A,0xb0
+    1E24  32 2D 41              LD (0x412d),A
+    1E27  32 4B 41              LD (0x414b),A
+    1E2A  C3 A9 1E              JP 0x1ea9
+
+L1E2D:
+    1E2D  3E B0                 LD A,0xb0
+    1E2F  32 2D 41              LD (0x412d),A
+    1E32  32 4B 41              LD (0x414b),A
+    1E35  3A 2C 41              LD A,(0x412c)
+    1E38  E6 0F                 AND 15
+    1E3A  FE 09                 CP 9
+    1E3C  28 0C                 JR z,0x1e4a
+    1E3E  3C                    INC A
+    1E3F  F6 B0                 OR 0xb0
+    1E41  32 2C 41              LD (0x412c),A
+    1E44  32 4A 41              LD (0x414a),A
+    1E47  C3 A9 1E              JP 0x1ea9
+
+L1E4A:
+    1E4A  3E B0                 LD A,0xb0
+    1E4C  32 2C 41              LD (0x412c),A
+    1E4F  32 4A 41              LD (0x414a),A
+    1E52  3A 2B 41              LD A,(0x412b)
+    1E55  E6 0F                 AND 15
+    1E57  FE 09                 CP 9
+    1E59  28 0C                 JR z,0x1e67
+    1E5B  3C                    INC A
+    1E5C  F6 B0                 OR 0xb0
+    1E5E  32 2B 41              LD (0x412b),A
+    1E61  32 49 41              LD (0x4149),A
+    1E64  C3 A9 1E              JP 0x1ea9
+
+L1E67:
+    1E67  3E B0                 LD A,0xb0
+    1E69  32 2B 41              LD (0x412b),A
+    1E6C  32 49 41              LD (0x4149),A
+    1E6F  3A 2A 41              LD A,(0x412a)
+    1E72  E6 0F                 AND 15
+    1E74  FE 09                 CP 9
+    1E76  28 0C                 JR z,0x1e84
+    1E78  3C                    INC A
+    1E79  F6 B0                 OR 0xb0
+    1E7B  32 2A 41              LD (0x412a),A
+    1E7E  32 48 41              LD (0x4148),A
+    1E81  C3 A9 1E              JP 0x1ea9
+
+L1E84:
+    1E84  3E B0                 LD A,0xb0
+    1E86  32 2A 41              LD (0x412a),A
+    1E89  32 48 41              LD (0x4148),A
+    1E8C  3A 29 41              LD A,(0x4129)
+    1E8F  E6 0F                 AND 15
+    1E91  FE 09                 CP 9
+    1E93  28 0C                 JR z,0x1ea1
+    1E95  3C                    INC A
+    1E96  F6 B0                 OR 0xb0
+    1E98  32 29 41              LD (0x4129),A
+    1E9B  32 47 41              LD (0x4147),A
+    1E9E  C3 A9 1E              JP 0x1ea9
+
+L1EA1:
+    1EA1  3E B0                 LD A,0xb0
+    1EA3  32 29 41              LD (0x4129),A
+    1EA6  32 47 41              LD (0x4147),A
+
+L1EA9:
+    1EA9  AF                    XOR A
+    1EAA  32 4C 41              LD (0x414c),A
+    1EAD  3E 47                 LD A,0x47
+    1EAF  32 6F 40              LD (0x406f),A
+    1EB2  3E 41                 LD A,0x41
+    1EB4  32 70 40              LD (0x4070),A
+    1EB7  3E 06                 LD A,6
+    1EB9  CD 66 1A              CALL 0x1a66
+    1EBC  FE 02                 CP 2
+    1EBE  28 0B                 JR z,0x1ecb
+    1EC0  AF                    XOR A
+    1EC1  32 39 41              LD (0x4139),A
+    1EC4  3A 20 41              LD A,(0x4120)
+    1EC7  32 38 41              LD (0x4138),A
+    1ECA  C9                    RET
+
+L1ECB:
+    1ECB  3A 21 41              LD A,(0x4121)
+    1ECE  32 38 41              LD (0x4138),A
+    1ED1  3A 20 41              LD A,(0x4120)
+    1ED4  32 39 41              LD (0x4139),A
+    1ED7  C9                    RET
+
+L1ED8:
+    1ED8  3E 0F                 LD A,15
+    1EDA  32 61 40              LD (0x4061),A    ; CUR_Y
+    1EDD  32 FB 44              LD (0x44fb),A
+    1EE0  3E 05                 LD A,5
+    1EE2  32 60 40              LD (0x4060),A    ; CUR_X
+    1EE5  CD C1 0E              CALL 0x0ec1
+    1EE8  FE 42                 CP 0x42
+    1EEA  C8                    RET z
+    1EEB  3E 0F                 LD A,15
+    1EED  32 61 40              LD (0x4061),A    ; CUR_Y
+    1EF0  3E 4D                 LD A,0x4d
+    1EF2  32 60 40              LD (0x4060),A    ; CUR_X
+    1EF5  21 C8 04              LD HL,0x4c8
+    1EF8  3A 68 40              LD A,(0x4068)
+    1EFB  85                    ADD A,L
+    1EFC  6F                    LD L,A
+    1EFD  30 01                 JR nc,0x1f00
+    1EFF  24                    INC H
+
+L1F00:
+    1F00  7E                    LD A,(HL)
+    1F01  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    1F04  3E 0F                 LD A,15
+    1F06  32 61 40              LD (0x4061),A    ; CUR_Y
+    1F09  32 FB 44              LD (0x44fb),A
+    1F0C  3E 00                 LD A,0
+    1F0E  32 60 40              LD (0x4060),A    ; CUR_X
+    1F11  32 7B 44              LD (0x447b),A
+    1F14  CD 3A 01              CALL 0x013a
+    1F17  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
+    1F1A  20 20 20 20 27 20 ..  DB "    수   시 작    종 료    시 간    요 금      \x0B        일? 반?   학? 생?        시 대    번 호 !    ",0
+    1F6B  3E 0F                 LD A,15
+    1F6D  32 61 40              LD (0x4061),A    ; CUR_Y
+    1F70  3E 4D                 LD A,0x4d
+    1F72  32 60 40              LD (0x4060),A    ; CUR_X
+    1F75  21 C8 04              LD HL,0x4c8
+    1F78  3A 68 40              LD A,(0x4068)
+    1F7B  85                    ADD A,L
+    1F7C  6F                    LD L,A
+    1F7D  30 01                 JR nc,0x1f80
+    1F7F  24                    INC H
+
+L1F80:
+    1F80  7E                    LD A,(HL)
+    1F81  CD 03 05              CALL 0x0503    ; PRINT_HEX2
+    1F84  3E FF                 LD A,0xff
+    1F86  32 6E 40              LD (0x406e),A
+    1F89  AF                    XOR A
+    1F8A  32 99 46              LD (0x4699),A
+    1F8D  32 6D 40              LD (0x406d),A
+    1F90  3A 68 40              LD A,(0x4068)
+    1F93  6F                    LD L,A
+    1F94  CB 27                 SLA A
+    1F96  85                    ADD A,L
+    1F97  21 00 45              LD HL,0x4500
+    1F9A  85                    ADD A,L
+    1F9B  6F                    LD L,A
+    1F9C  7E                    LD A,(HL)
+    1F9D  32 13 41              LD (0x4113),A
+    1FA0  23                    INC HL
+    1FA1  7E                    LD A,(HL)
+    1FA2  32 14 41              LD (0x4114),A
+    1FA5  23                    INC HL
+    1FA6  7E                    LD A,(HL)
+    1FA7  32 15 41              LD (0x4115),A
+
+L1FAA:
+    1FAA  47                    LD B,A
+    1FAB  3A 68 40              LD A,(0x4068)
+    1FAE  21 80 46              LD HL,0x4680
+    1FB1  85                    ADD A,L
+    1FB2  6F                    LD L,A
+    1FB3  78                    LD A,B
+    1FB4  BE                    CP (HL)
+    1FB5  20 40                 JR nz,0x1ff7
+    1FB7  7E                    LD A,(HL)
+    1FB8  A7                    AND A
+    1FB9  28 03                 JR z,0x1fbe
+    1FBB  CD D9 20              CALL 0x20d9
+
+L1FBE:
+    1FBE  CD 80 17              CALL 0x1780
+    1FC1  FE 36                 CP 0x36
+    1FC3  20 20                 JR nz,0x1fe5
+    1FC5  CD 89 06              CALL 0x0689
+    1FC8  DD 2A 6B 40           LD IX,(0x406b)
+    1FCC  DD 7E 05              LD A,(IX+5)
+    1FCF  F6 F0                 OR 0xf0
+    1FD1  DD 77 05              LD (IX+5),A
+    1FD4  CD 61 05              CALL 0x0561
+    1FD7  3A 60 40              LD A,(0x4060)    ; CUR_X
+    1FDA  C6 25                 ADD A,0x25
+    1FDC  32 60 40              LD (0x4060),A    ; CUR_X
+    1FDF  3E 93                 LD A,0x93
+    1FE1  CD FF 03              CALL 0x03ff    ; PUTCHAR
+    1FE4  C9                    RET
+
+L1FE5:
+    1FE5  FE 45                 CP 0x45
+    1FE7  C0                    RET nz
+    1FE8  3E 0F                 LD A,15
+    1FEA  32 FB 44              LD (0x44fb),A
+    1FED  AF                    XOR A
+    1FEE  32 7B 44              LD (0x447b),A
+    1FF1  CD 3A 01              CALL 0x013a
+    1FF4  C3 D8 1E              JP 0x1ed8
+
+L1FF7:
+    1FF7  CD 72 20              CALL 0x2072
+    1FFA  21 60 40              LD HL,0x4060    ; CUR_X
+    1FFD  35                    DEC (HL)
+    1FFE  3A 6E 40              LD A,(0x406e)
     2001  FE FF                 CP 0xff
     2003  20 20                 JR nz,0x2025
 
@@ -64,7 +3750,7 @@ L2049:
     206E  7E                    LD A,(HL)
     206F  C3 AA 1F              JP 0x1faa
 
-L2072:  ; <- called x1
+L2072:  ; <- called x2
     2072  F5                    PUSH AF
     2073  E5                    PUSH HL
     2074  3A 6E 40              LD A,(0x406e)
@@ -91,7 +3777,9 @@ L2090:
     2098  3E 1E                 LD A,0x1e
     209A  32 60 40              LD (0x4060),A    ; CUR_X
     209D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    20A0  40 20 3F 30 28 20 ..  DB "@ ?0( >",0
+    20A0  40 20 3F 30 28 20 ..  DB "총 합0계 !",0
+
+L20A8:
     20A8  3A 15 41              LD A,(0x4115)
     20AB  32 20 41              LD (0x4120),A
     20AE  3A 14 41              LD A,(0x4114)
@@ -115,6 +3803,8 @@ L20C9:
     20D4  CD FF 03              CALL 0x03ff    ; PUTCHAR
     20D7  23                    INC HL
     20D8  C9                    RET
+
+L20D9:  ; <- called x1
     20D9  3A 99 46              LD A,(0x4699)
     20DC  32 6D 40              LD (0x406d),A
     20DF  3E 14                 LD A,0x14
@@ -122,7 +3812,7 @@ L20C9:
     20E4  3E 32                 LD A,0x32
     20E6  32 60 40              LD (0x4060),A    ; CUR_X
     20E9  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    20EC  95 20 4E 20 3F 20 ..  DB "\x95 N ? (  >  ",0
+    20EC  95 20 4E 20 3F 20 ..  DB "각? 대 합 계  !  ",0
     20F9  AF                    XOR A
     20FA  32 13 41              LD (0x4113),A
     20FD  32 14 41              LD (0x4114),A
@@ -331,6 +4021,8 @@ L2272:
 
     ; 2287-27FF  empty (FF x 1401)
 
+
+L2800:  ; <- called x4
     2800  F5                    PUSH AF
     2801  C5                    PUSH BC
     2802  D5                    PUSH DE
@@ -2511,37 +6203,78 @@ L3612:
 
 
 ; ===== calls/jumps to addresses outside this ROM =====
-;  013A                x1   from 2022
-;  03ED PRINT_INLINE   x3   from 209D, 20E9, 2202
-;  03FF PUTCHAR        x15  from 20CC, 20D4, 2175, 217D, 218A, 21A0, 21B5, 21BA, 21E6, 21EE ...
-;  0503 PRINT_HEX2     x13  from 2031, 2185, 2190, 219B, 21A6, 21C0, 223E, 2242, 2250, 2254 ...
-;  1780                x1   from 2005
-;  1833                x2   from 2039, 2113
-;  1A66                x3   from 20C1, 216A, 21DB
-;  1FAA                x1   from 206F
 
 ; ===== inline strings =====
-;  20A0  "@ ?0( >"
-;  20EC  "\x95 N ? (  >  "
+;  01BD  "                     \xE2\xD1 \x66\x67 \xA6\xA7 \x78\x79 \x62\x63   \x6E\x6F \x72\x73 \x76\x77 \x7A\x7B \x7E\x7F \x82\x83 "
+;  0202  "   AM 00:00·00       \xE3\xD3 \x68\x69 \xC4\xC5 \xC4\xC5 \x64\x65   \x70\x71 \x74\x75 \x70\x71 \x7C\x7D \x80\x81 \x84\x85        (02)  924-3545"
+;  025C  "┌──┬────┬──────┬──────┬────┬──┬──────┬─┐┌──┬────┬──────┬──────┬────┬──┬──────┬─┐"
+;  02B9  "│No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M││No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M│"
+;  0316  "├──┼────┼──────┼──────┼────┼──┼──────┼─┤├──┼────┼──────┼──────┼────┼──┼──────┼─┤"
+;  036C  "│  │    │      │      │    │  │      │ │"
+;  039B  "·──┴────┴──────┴──────┴────┴──┴──────┴─┘·──┴────┴──────┴──────┴────┴──┴──────┴─┘"
+;  0710  "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 \x7A\x7B\xBE\xBF\xAE\xAF\xCC\xC8 "
+;  075C  "\xD2\xD3 \xBC\xBD \xFB  \xF2 [_]\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA \x7C\x7D\xE4\xE5\xCA\xCB\xCE\xCF "
+;  07A9  "\xC9\xD1 \xD4\xBB \xE6\xE7\xEA\xEB \xEE\xEF"
+;  07C7  "\xD2\xD3 \xBC\xBD \xE8\xE9\xEC\xED \xF0 "
+;  0837  "새 암 호 를  입 력 하 시 요  !"
+;  0A00  "930115"
+;  0A14  "레 인 의  스 위 치 를  내 리 시 오"
+;  0A39  "00000000000000000000"
+;  0AD1  "진 행 ( Y e s )  정 지 ( N o ) !"
+;  0B1E  "암 호 를  입 력 하 시 요 !"
+;  0BA7  "시 간 조 정 :   오 전 ( 0 ) 오 후 ( 1 ) !"
+;  0C0D  "            시 간  ( 0 1 - 1 2 ) !"
+;  0C8F  "            분    ( 0 0 - 5 9 ) !"
+;  0CF1  "            초    ( 0 0 - 5 9 ) !"
+;  0DA7  "            진 행 ( Y e s )   정 지 ( N o ) !"
+;  0E1A  "요 금 조 정      보 통?  ( 0 )  특? 대  ( 1 ) !"
+;  0E59  "특? 대 "
+;  0E96  "보 통? "
+;  0EC9  "             레 인 의  번 호 를  입 력  하 시 요 ( 01 - 18 ) !"
+;  0F81  "             요 금 입 력  ( 0000 - 9900 ) ! 0000"
+;  100B  "메  \x8F            1 - 일? 반? ( C? )          2 - 학? 생? ( B? )"
+;  104D  "                3 - 시 대 ( A? )          "
+;  1085  "                메 뉴 선 택  ( 1 - 3) !"
+;  10CA  "   종 합 일? 반? 요 금 "
+;  10EE  "    일? 반? 요 금 입 력 ( 0000 - 9900 ) ! 0000"
+;  1162  "   종 합 학? 생? 요 금 "
+;  1187  "    입 력 학? 생? 요 금 ( 0000 - 9900 ) ! 0000"
+;  11FB  "   종 합 시 대 요 금 "
+;  1220  "    시 대 요 금 입 력 ( 0000 - 9900 ) ! 0000"
+;  12E6  "      행\x68\x69\x63\x68 \x64\x6F \x79\x6F\x75 \x77\x61\x6E\x74 A\x2C게\x2C임 계A요7\x2C게요8\x2C임요9산합 :"
+;  146C  "   보ssYs       P\x6C\x65\x61\x73\x65 \x70\x72\x65\x73\x73 \x61\x6E\x79 \x6B\x65\x79"
+;  1633  "레 인 의    게 임       각? 대 합 계               레 인 의   게 임       각? 대 합 계"
+;  1724  "총 합 계 "
+;  1790  "진 행 ( Y e s )   정 지 ( N o ) !"
+;  1F1A  "    수   시 작    종 료    시 간    요 금      \x0B        일? 반?   학? 생?        시 대    번 호 !    "
+;  20A0  "총 합0계 !"
+;  20EC  "각? 대 합 계  !  "
 ;  2205  "\x0B   "
 
 ; ===== memory references by 256-byte page =====
-;  0100-01FF: 2
-;  0300-03FF: 1
-;  0400-04FF: 1
-;  2400-24FF: 1
+;  0100-01FF: 4
+;  0300-03FF: 2
+;  0400-04FF: 10
+;  0600-06FF: 2
+;  0800-08FF: 1
+;  1800-18FF: 1
+;  1D00-1DFF: 1
+;  2400-24FF: 2
 ;  2800-28FF: 1
 ;  2D00-2DFF: 2
 ;  2E00-2EFF: 1
 ;  3300-33FF: 1
-;  3400-34FF: 1
-;  4000-40FF: 126
-;  4100-41FF: 48
-;  4200-42FF: 243
-;  4300-43FF: 3
-;  4400-44FF: 2
-;  4500-45FF: 7
-;  4600-46FF: 7
-;  C000-C0FF: 2
-;  D000-D0FF: 3
-;  E000-E0FF: 2
+;  3400-34FF: 2
+;  4000-40FF: 436
+;  4100-41FF: 248
+;  4200-42FF: 296
+;  4300-43FF: 9
+;  4400-44FF: 74
+;  4500-45FF: 18
+;  4600-46FF: 32
+;  4700-47FF: 2
+;  5F00-5FFF: 2
+;  C000-C0FF: 10
+;  D000-D0FF: 19
+;  E000-E0FF: 3
+;  F000-F0FF: 4
