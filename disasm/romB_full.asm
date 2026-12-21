@@ -206,40 +206,40 @@ L01B0:  ; <- called x2
     01B4  32 60 40              LD (0x4060),A    ; CUR_X
     01B7  32 61 40              LD (0x4061),A    ; CUR_Y
     01BA  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    01BD  20 20 20 20 20 20 ..  DB "                     \xE2\xD1 fg \xA6\xA7 xy bc   no rs vw z{ ~\x7F \x82\x83 ",0
+    01BD  20 20 20 20 20 20 ..  DB "                     \xE2\xD1 \x66\x67 \xA6\xA7 \x78\x79 \x62\x63   \x6E\x6F \x72\x73 \x76\x77 \x7A\x7B \x7E\x7F \x82\x83 ",0
     01F6  AF                    XOR A
     01F7  32 60 40              LD (0x4060),A    ; CUR_X
     01FA  3E 01                 LD A,1
     01FC  32 61 40              LD (0x4061),A    ; CUR_Y
     01FF  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0202  20 20 20 41 4D 20 ..  DB "   AM 00:00\x1300       \xE3\xD3 hi \xC4\xC5 \xC4\xC5 de   pq tu pq |} \x80\x81 \x84\x85        \xFD02\xFE  924\x073545",0
+    0202  20 20 20 41 4D 20 ..  DB "   AM 00:00·00       \xE3\xD3 \x68\x69 \xC4\xC5 \xC4\xC5 \x64\x65   \x70\x71 \x74\x75 \x70\x71 \x7C\x7D \x80\x81 \x84\x85        (02)  924-3545",0
     0250  AF                    XOR A
     0251  32 60 40              LD (0x4060),A    ; CUR_X
     0254  3E 02                 LD A,2
     0256  32 61 40              LD (0x4061),A    ; CUR_Y
     0259  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    025C  16 1A 1A 1E 1A 1A ..  DB "\x16\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1C\x16\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1C",0
+    025C  16 1A 1A 1E 1A 1A ..  DB "┌──┬────┬──────┬──────┬────┬──┬──────┬─┐┌──┬────┬──────┬──────┬────┬──┬──────┬─┐",0
     02AD  AF                    XOR A
     02AE  32 60 40              LD (0x4060),A    ; CUR_X
     02B1  3E 03                 LD A,3
     02B3  32 61 40              LD (0x4061),A    ; CUR_Y
     02B6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    02B9  15 53 54 15 20 FF ..  DB "\x15ST\x15 \xFF  \x15 "  # \x15 $  % \x15"  &\x15' \x15 (  ) \x15M\x15\x15ST\x15 \xFF  \x15 "  # \x15 $  % \x15"  &\x15' \x15 (  ) \x15M\x15",0
+    02B9  15 53 54 15 20 FF ..  DB "│No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M││No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M│",0
     030A  AF                    XOR A
     030B  32 60 40              LD (0x4060),A    ; CUR_X
     030E  3E 04                 LD A,4
     0310  32 61 40              LD (0x4061),A    ; CUR_Y
     0313  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0316  17 1A 1A 1F 1A 1A ..  DB "\x17\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1D\x17\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1D",0
+    0316  17 1A 1A 1F 1A 1A ..  DB "├──┼────┼──────┼──────┼────┼──┼──────┼─┤├──┼────┼──────┼──────┼────┼──┼──────┼─┤",0
     0367  0E 12                 LD C,0x12
 
 L0369:
     0369  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    036C  15 20 20 15 20 20 ..  DB "\x15  \x15    \x15      \x15      \x15    \x15  \x15      \x15 \x15",0
+    036C  15 20 20 15 20 20 ..  DB "│  │    │      │      │    │  │      │ │",0
     0395  0D                    DEC C
     0396  20 D1                 JR nz,0x0369
     0398  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    039B  13 1A 1A 1B 1A 1A ..  DB "\x13\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x19\x13\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x19",0
+    039B  13 1A 1A 1B 1A 1A ..  DB "·──┴────┴──────┴──────┴────┴──┴──────┴─┘·──┴────┴──────┴──────┴────┴──┴──────┴─┘",0
     03EC  C9                    RET
 
 L03ED:  ; <- called x45
@@ -773,13 +773,13 @@ L06F4:  ; <- called x2
     0708  3E 01                 LD A,1
     070A  32 60 40              LD (0x4060),A    ; CUR_X
     070D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0710  C9 D1 20 D4 BB 20 ..  DB "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 z{\xBE\xBF\xAE\xAF\xCC\xC8 ",0
+    0710  C9 D1 20 D4 BB 20 ..  DB "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 \x7A\x7B\xBE\xBF\xAE\xAF\xCC\xC8 ",0
     0750  21 61 40              LD HL,0x4061    ; CUR_Y
     0753  34                    INC (HL)
     0754  3E 01                 LD A,1
     0756  32 60 40              LD (0x4060),A    ; CUR_X
     0759  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    075C  D2 D3 20 BC BD 20 ..  DB "\xD2\xD3 \xBC\xBD \xFB  \xF2 \xC0\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA |}\xE4\xE5\xCA\xCB\xCE\xCF ",0
+    075C  D2 D3 20 BC BD 20 ..  DB "\xD2\xD3 \xBC\xBD \xFB  \xF2 [_]\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA \x7C\x7D\xE4\xE5\xCA\xCB\xCE\xCF ",0
     079C  21 61 40              LD HL,0x4061    ; CUR_Y
     079F  34                    INC (HL)
     07A0  34                    INC (HL)
@@ -850,7 +850,7 @@ L0824:
     082F  3E 0A                 LD A,10
     0831  32 60 40              LD (0x4060),A    ; CUR_X
     0834  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0837  55 20 44 20 2E 20 ..  DB "U D . /  \xC6 ; < " =  >",0
+    0837  55 20 44 20 2E 20 ..  DB "새 암 호 를  입 력 하 시 요  !",0
     084D  3E 20                 LD A,0x20
     084F  32 7B 44              LD (0x447b),A
 
@@ -1153,7 +1153,7 @@ L09DE:
     0A0C  3E 1A                 LD A,0x1a
     0A0E  32 60 40              LD (0x4060),A    ; CUR_X
     0A11  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0A14  2A 20 2B 20 C7 20 ..  DB "* + \xC7  \x8C \x8D \x8E /  \x8A \x8B " \x03",0
+    0A14  2A 20 2B 20 C7 20 ..  DB "레 인 의  스 위 치 를  내 리 시 오",0
     0A2C  3E 14                 LD A,0x14
     0A2E  32 61 40              LD (0x4061),A    ; CUR_Y
     0A31  3E 1A                 LD A,0x1a
@@ -1218,7 +1218,7 @@ L0AC1:  ; <- called x5
     0AC9  3E 05                 LD A,5
     0ACB  32 60 40              LD (0x4060),A    ; CUR_X
     0ACE  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0AD1  56 20 57 20 FD 20 ..  DB "V W \xFD O Q R \xFE  X Y \xFD S T \xFE >",0
+    0AD1  56 20 57 20 FD 20 ..  DB "진 행 ( Y e s )  정 지 ( N o ) !",0
     0AEE  3E 21                 LD A,0x21
     0AF0  32 7B 44              LD (0x447b),A
 
@@ -1244,7 +1244,7 @@ L0B01:  ; <- called x3
     0B16  3E 0A                 LD A,10
     0B18  32 60 40              LD (0x4060),A    ; CUR_X
     0B1B  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0B1E  44 20 2E 20 2F 20 ..  DB "D . /  \xC6 ; < " = >",0
+    0B1E  44 20 2E 20 2F 20 ..  DB "암 호 를  입 력 하 시 요 !",0
     0B31  3E 28                 LD A,0x28
     0B33  32 7B 44              LD (0x447b),A
     0B36  CD D1 08              CALL 0x08d1
@@ -1302,7 +1302,7 @@ L0B89:
     0B9F  3E 01                 LD A,1
     0BA1  32 60 40              LD (0x4060),A    ; CUR_X
     0BA4  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0BA7  22 20 26 20 06 20 ..  DB "" & \x06 X \x12   \x03 \x04 \xFD 0 \xFE \x03 \x05 \xFD 1 \xFE >",0
+    0BA7  22 20 26 20 06 20 ..  DB "시 간 조 정 :   오 전 ( 0 ) 오 후 ( 1 ) !",0
 
 L0BC9:
     0BC9  3E 0F                 LD A,15
@@ -1341,7 +1341,7 @@ L0BFB:
     0C05  3E 01                 LD A,1
     0C07  32 60 40              LD (0x4060),A    ; CUR_X
     0C0A  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0C0D  20 20 20 20 20 20 ..  DB "            " &  \xFD 0 1 \x07 1 2 \xFE >",0
+    0C0D  20 20 20 20 20 20 ..  DB "            시 간  ( 0 1 - 1 2 ) !",0
     0C2E  3E 10                 LD A,0x10
     0C30  32 61 40              LD (0x4061),A    ; CUR_Y
     0C33  32 FB 44              LD (0x44fb),A
@@ -1393,7 +1393,7 @@ L0C7C:
     0C87  3E 01                 LD A,1
     0C89  32 60 40              LD (0x4060),A    ; CUR_X
     0C8C  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0C8F  20 20 20 20 20 20 ..  DB "            \x08    \xFD 0 0 \x07 5 9 \xFE >",0
+    0C8F  20 20 20 20 20 20 ..  DB "            분    ( 0 0 - 5 9 ) !",0
     0CB0  3E 11                 LD A,0x11
     0CB2  32 61 40              LD (0x4061),A    ; CUR_Y
     0CB5  32 FB 44              LD (0x44fb),A
@@ -1425,7 +1425,7 @@ L0CD4:
     0CE9  3E 01                 LD A,1
     0CEB  32 60 40              LD (0x4060),A    ; CUR_X
     0CEE  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0CF1  20 20 20 20 20 20 ..  DB "            \x09    \xFD 0 0 \x07 5 9 \xFE >",0
+    0CF1  20 20 20 20 20 20 ..  DB "            초    ( 0 0 - 5 9 ) !",0
     0D12  3E 12                 LD A,0x12
     0D14  32 61 40              LD (0x4061),A    ; CUR_Y
     0D17  32 FB 44              LD (0x44fb),A
@@ -1498,7 +1498,7 @@ L0D97:
     0D9F  3E 01                 LD A,1
     0DA1  32 60 40              LD (0x4060),A    ; CUR_X
     0DA4  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0DA7  20 20 20 20 20 20 ..  DB "            V W \xFD O Q R \xFE   X Y \xFD S T \xFE >",0
+    0DA7  20 20 20 20 20 20 ..  DB "            진 행 ( Y e s )   정 지 ( N o ) !",0
     0DD1  3E 2A                 LD A,0x2a
     0DD3  32 7B 44              LD (0x447b),A
 
@@ -1535,7 +1535,7 @@ L0E0A:
     0E12  3E 01                 LD A,1
     0E14  32 60 40              LD (0x4060),A    ; CUR_X
     0E17  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E1A  3D 20 0A 20 06 20 ..  DB "= \x0A \x06 X      E F  \xFD 0 \xFE  G N  \xFD 1 \xFE >",0
+    0E1A  3D 20 0A 20 06 20 ..  DB "요 금 조 정      보? 통?  ( 0 )  특? 대?  ( 1 ) !",0
     0E40  3E 26                 LD A,0x26
     0E42  32 60 40              LD (0x4060),A    ; CUR_X
     0E45  32 7B 44              LD (0x447b),A
@@ -1549,7 +1549,7 @@ L0E48:
     0E52  FE 31                 CP 0x31
     0E54  20 F2                 JR nz,0x0e48
     0E56  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E59  47 20 4E 20 00        DB "G N ",0
+    0E59  47 20 4E 20 00        DB "특? 대? ",0
     0E5E  3E 11                 LD A,0x11
     0E60  32 61 40              LD (0x4061),A    ; CUR_Y
     0E63  32 FB 44              LD (0x44fb),A
@@ -1579,7 +1579,7 @@ L0E84:
 
 L0E93:
     0E93  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0E96  45 20 46 20 00        DB "E F ",0
+    0E96  45 20 46 20 00        DB "보? 통? ",0
     0E9B  CD 71 0F              CALL 0x0f71
     0E9E  FE 42                 CP 0x42
     0EA0  28 0D                 JR z,0x0eaf
@@ -1603,7 +1603,7 @@ L0EC1:  ; <- called x3
     0EC1  3E 01                 LD A,1
     0EC3  32 60 40              LD (0x4060),A    ; CUR_X
     0EC6  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0EC9  20 20 20 20 20 20 ..  DB "             * + \xC7  - . /  \xC6 ;  < " = \xFD 01 \x07 18 \xFE >",0
+    0EC9  20 20 20 20 20 20 ..  DB "             레 인 의  번 호 를  입 력  하 시 요 ( 01 - 18 ) !",0
     0EFD  3E 34                 LD A,0x34
     0EFF  32 60 40              LD (0x4060),A    ; CUR_X
     0F02  32 7B 44              LD (0x447b),A
@@ -1683,7 +1683,7 @@ L0F71:  ; <- called x2
     0F79  3E 01                 LD A,1
     0F7B  32 60 40              LD (0x4060),A    ; CUR_X
     0F7E  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    0F81  20 20 20 20 20 20 ..  DB "             = \x0A \xC6 ;  \xFD 0000 \x07 9900 \xFE > 0000",0
+    0F81  20 20 20 20 20 20 ..  DB "             요 금 입 력  ( 0000 - 9900 ) ! 0000",0
     0FAE  3E 29                 LD A,0x29
     0FB0  32 60 40              LD (0x4060),A    ; CUR_X
     0FB3  32 7B 44              LD (0x447b),A
@@ -1732,13 +1732,13 @@ L0FEB:
     1003  3E 01                 LD A,1
     1005  32 60 40              LD (0x4060),A    ; CUR_X
     1008  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    100B  0E 20 20 8F 20 20 ..  DB "\x0E  \x8F            1 \x07 K L \xFD \x90 \xFE          2 \x07 H I \xFD \x92 \xFE",0
+    100B  0E 20 20 8F 20 20 ..  DB "메  \x8F            1 - 일? 반? ( \x90 )          2 - 학? 생? ( \x92 )",0
     1040  3E 11                 LD A,0x11
     1042  32 61 40              LD (0x4061),A    ; CUR_Y
     1045  3E 01                 LD A,1
     1047  32 60 40              LD (0x4060),A    ; CUR_X
     104A  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    104D  20 20 20 20 20 20 ..  DB "                3 \x07 J N \xFD \x91 \xFE          ",0
+    104D  20 20 20 20 20 20 ..  DB "                3 - 시? 대? ( \x91 )          ",0
     1075  21 61 40              LD HL,0x4061    ; CUR_Y
     1078  34                    INC (HL)
     1079  7E                    LD A,(HL)
@@ -1746,7 +1746,7 @@ L0FEB:
     107D  3E 01                 LD A,1
     107F  32 60 40              LD (0x4060),A    ; CUR_X
     1082  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1085  20 20 20 20 20 20 ..  DB "                \x0E \x0F \x10 \x11  \xFD 1 \x07 3\xFE >",0
+    1085  20 20 20 20 20 20 ..  DB "                메 뉴 선 택  ( 1 - 3) !",0
     10A9  3E 24                 LD A,0x24
     10AB  32 7B 44              LD (0x447b),A
 
@@ -1765,7 +1765,7 @@ L10BA:
     10C2  3E 00                 LD A,0
     10C4  32 60 40              LD (0x4060),A    ; CUR_X
     10C7  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    10CA  20 20 20 24 20 3F ..  DB "   $ ? K L = \x0A ",0
+    10CA  20 20 20 24 20 3F ..  DB "   종 합 일? 반? 요 금 ",0
     10DA  CD 89 06              CALL 0x0689
     10DD  DD 2A 6B 40           LD IX,(0x406b)
     10E1  DD 7E 06              LD A,(IX+6)
@@ -1773,7 +1773,7 @@ L10BA:
     10E7  AF                    XOR A
     10E8  CD 03 05              CALL 0x0503    ; PRINT_HEX2
     10EB  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    10EE  20 20 20 20 4B 20 ..  DB "    K L = \x0A \xC6 ; \xFD 0000 \x07 9900 \xFE > 0000",0
+    10EE  20 20 20 20 4B 20 ..  DB "    일? 반? 요 금 입 력 ( 0000 - 9900 ) ! 0000",0
     1115  3A 60 40              LD A,(0x4060)    ; CUR_X
     1118  D6 04                 SUB 4
     111A  32 60 40              LD (0x4060),A    ; CUR_X
@@ -1814,7 +1814,7 @@ L1155:
     115A  3E 00                 LD A,0
     115C  32 60 40              LD (0x4060),A    ; CUR_X
     115F  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1162  20 20 20 24 20 3F ..  DB "   $ ? H I = \x0A ",0
+    1162  20 20 20 24 20 3F ..  DB "   종 합 학? 생? 요 금 ",0
     1172  CD 89 06              CALL 0x0689
     1175  DD 2A 6B 40           LD IX,(0x406b)
     1179  DD 7E 07              LD A,(IX+7)
@@ -1822,7 +1822,7 @@ L1155:
     117F  3E 00                 LD A,0
     1181  CD 03 05              CALL 0x0503    ; PRINT_HEX2
     1184  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1187  20 20 20 20 C6 20 ..  DB "    \xC6 ; H I = \x0A \xFD 0000 \x07 9900 \xFE > 0000",0
+    1187  20 20 20 20 C6 20 ..  DB "    입 력 학? 생? 요 금 ( 0000 - 9900 ) ! 0000",0
     11AE  3A 60 40              LD A,(0x4060)    ; CUR_X
     11B1  D6 04                 SUB 4
     11B3  32 60 40              LD (0x4060),A    ; CUR_X
@@ -1863,7 +1863,7 @@ L11EE:
     11F3  3E 00                 LD A,0
     11F5  32 60 40              LD (0x4060),A    ; CUR_X
     11F8  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    11FB  20 20 20 24 20 3F ..  DB "   $ ? J N = \x0A ",0
+    11FB  20 20 20 24 20 3F ..  DB "   종 합 시? 대? 요 금 ",0
     120B  CD 89 06              CALL 0x0689
     120E  DD 2A 6B 40           LD IX,(0x406b)
     1212  DD 7E 08              LD A,(IX+8)
@@ -1871,7 +1871,7 @@ L11EE:
     1218  3E 00                 LD A,0
     121A  CD 03 05              CALL 0x0503    ; PRINT_HEX2
     121D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1220  20 20 20 20 4A 20 ..  DB "    J N = \x0A \xC6 ; \xFD 0000 \x07 9900 \xFE > 0000",0
+    1220  20 20 20 20 4A 20 ..  DB "    시? 대? 요 금 입 력 ( 0000 - 9900 ) ! 0000",0
     1247  3E 35                 LD A,0x35
     1249  32 7B 44              LD (0x447b),A
     124C  3A 60 40              LD A,(0x4060)    ; CUR_X
@@ -1957,7 +1957,7 @@ L12C0:
     12DE  3E 00                 LD A,0
     12E0  32 60 40              LD (0x4060),A    ; CUR_X
     12E3  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    12E6  20 20 20 20 20 20 ..  DB "      Which do you want A,B,C (A=7,B=8,C=9)? :",0
+    12E6  20 20 20 20 20 20 ..  DB "      행\x68\x69\x63\x68 \x64\x6F \x79\x6F\x75 \x77\x61\x6E\x74 A\x2C게\x2C임 계A요7\x2C게요8\x2C임요9산합 :",0
     1315  3E 2E                 LD A,0x2e
     1317  32 7B 44              LD (0x447b),A
 
@@ -2148,7 +2148,7 @@ L1457:
     1464  3E 28                 LD A,0x28
     1466  32 7B 44              LD (0x447b),A
     1469  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    146C  21 21 20 45 52 52 ..  DB "!! ERROR !!    Please press any key",0
+    146C  21 21 20 45 52 52 ..  DB "   보?ssYs       P\x6C\x65\x61\x73\x65 \x70\x72\x65\x73\x73 \x61\x6E\x79 \x6B\x65\x79",0
     1490  CD D1 08              CALL 0x08d1
     1493  C9                    RET
 
@@ -2374,7 +2374,7 @@ L1612:
     162B  3E 05                 LD A,5
     162D  32 60 40              LD (0x4060),A    ; CUR_X
     1630  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1633  2A 20 2B 20 C7 20 ..  DB "* + \xC7    B C       \x95 N ? (               * + \xC7   B C       \x95 N ? (",0
+    1633  2A 20 2B 20 C7 20 ..  DB "레 인 의    게 임       각? 대? 합 계               레 인 의   게 임       각? 대? 합 계",0
 
 L1676:
     1676  3E FF                 LD A,0xff
@@ -2461,7 +2461,7 @@ L16F5:
     171C  3E 28                 LD A,0x28
     171E  32 60 40              LD (0x4060),A    ; CUR_X
     1721  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1724  40 20 3F 20 28 20 ..  DB "@ ? ( ",0
+    1724  40 20 3F 20 28 20 ..  DB "총 합 계 ",0
     172B  21 24 41              LD HL,0x4124
     172E  06 0D                 LD B,13
 
@@ -2521,7 +2521,7 @@ L1780:  ; <- called x4
     1788  3E 03                 LD A,3
     178A  32 60 40              LD (0x4060),A    ; CUR_X
     178D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1790  56 20 57 20 FD 20 ..  DB "V W \xFD O Q R \xFE   X Y \xFD S T \xFE >",0
+    1790  56 20 57 20 FD 20 ..  DB "진 행 ( Y e s )   정 지 ( N o ) !",0
     17AE  3E 20                 LD A,0x20
     17B0  32 7B 44              LD (0x447b),A
 
@@ -3606,7 +3606,7 @@ L1F00:
     1F11  32 7B 44              LD (0x447b),A
     1F14  CD 3A 01              CALL 0x013a
     1F17  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    1F1A  20 20 20 20 27 20 ..  DB "    '   " #    $ %    " &    = \x0A      \x0B        K L   H I        J N    - . >    ",0
+    1F1A  20 20 20 20 27 20 ..  DB "    수   시 작    종 료    시 간    요 금      \x0B        일? 반?   학? 생?        시? 대?    번 호 !    ",0
     1F6B  3E 0F                 LD A,15
     1F6D  32 61 40              LD (0x4061),A    ; CUR_Y
     1F70  3E 4D                 LD A,0x4d
@@ -3777,7 +3777,7 @@ L2090:
     2098  3E 1E                 LD A,0x1e
     209A  32 60 40              LD (0x4060),A    ; CUR_X
     209D  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    20A0  40 20 3F 30 28 20 ..  DB "@ ?0( >",0
+    20A0  40 20 3F 30 28 20 ..  DB "총 합0계 !",0
 
 L20A8:
     20A8  3A 15 41              LD A,(0x4115)
@@ -3812,7 +3812,7 @@ L20D9:  ; <- called x1
     20E4  3E 32                 LD A,0x32
     20E6  32 60 40              LD (0x4060),A    ; CUR_X
     20E9  CD ED 03              CALL 0x03ed    ; PRINT_INLINE
-    20EC  95 20 4E 20 3F 20 ..  DB "\x95 N ? (  >  ",0
+    20EC  95 20 4E 20 3F 20 ..  DB "각? 대? 합 계  !  ",0
     20F9  AF                    XOR A
     20FA  32 13 41              LD (0x4113),A
     20FD  32 14 41              LD (0x4114),A
@@ -6205,50 +6205,50 @@ L3612:
 ; ===== calls/jumps to addresses outside this ROM =====
 
 ; ===== inline strings =====
-;  01BD  "                     \xE2\xD1 fg \xA6\xA7 xy bc   no rs vw z{ ~\x7F \x82\x83 "
-;  0202  "   AM 00:00\x1300       \xE3\xD3 hi \xC4\xC5 \xC4\xC5 de   pq tu pq |} \x80\x81 \x84\x85        \xFD02\xFE  924\x073545"
-;  025C  "\x16\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1C\x16\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1E\x1A\x1A\x1E\x1A\x1A\x1A\x1A\x1A\x1A\x1E\x1A\x1C"
-;  02B9  "\x15ST\x15 \xFF  \x15 "  # \x15 $  % \x15"  &\x15' \x15 (  ) \x15M\x15\x15ST\x15 \xFF  \x15 "  # \x15 $  % \x15"  &\x15' \x15 (  ) \x15M\x15"
-;  0316  "\x17\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1D\x17\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1F\x1A\x1A\x1F\x1A\x1A\x1A\x1A\x1A\x1A\x1F\x1A\x1D"
-;  036C  "\x15  \x15    \x15      \x15      \x15    \x15  \x15      \x15 \x15"
-;  039B  "\x13\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x19\x13\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1B\x1A\x1A\x1B\x1A\x1A\x1A\x1A\x1A\x1A\x1B\x1A\x19"
-;  0710  "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 z{\xBE\xBF\xAE\xAF\xCC\xC8 "
-;  075C  "\xD2\xD3 \xBC\xBD \xFB  \xF2 \xC0\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA |}\xE4\xE5\xCA\xCB\xCE\xCF "
+;  01BD  "                     \xE2\xD1 \x66\x67 \xA6\xA7 \x78\x79 \x62\x63   \x6E\x6F \x72\x73 \x76\x77 \x7A\x7B \x7E\x7F \x82\x83 "
+;  0202  "   AM 00:00·00       \xE3\xD3 \x68\x69 \xC4\xC5 \xC4\xC5 \x64\x65   \x70\x71 \x74\x75 \x70\x71 \x7C\x7D \x80\x81 \x84\x85        (02)  924-3545"
+;  025C  "┌──┬────┬──────┬──────┬────┬──┬──────┬─┐┌──┬────┬──────┬──────┬────┬──┬──────┬─┐"
+;  02B9  "│No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M││No│ \xFF  │ 시  작 │ 종  료 │시  간│수 │ 계  산 │M│"
+;  0316  "├──┼────┼──────┼──────┼────┼──┼──────┼─┤├──┼────┼──────┼──────┼────┼──┼──────┼─┤"
+;  036C  "│  │    │      │      │    │  │      │ │"
+;  039B  "·──┴────┴──────┴──────┴────┴──┴──────┴─┘·──┴────┴──────┴──────┴────┴──┴──────┴─┘"
+;  0710  "\xC9\xD1 \xD4\xBB \xFB  \xF1 \xBE\xBF\x96\x97\x9A\x9B\x9E\x9F  \xF3 \xA2\xA3\x9A\x9B\x9E\x9F  \xF5 \xC9\xD1 \xC2\xC3  \xF7 \xA6\xA7\xAA\xAB\xAE\xAF\xCC\xC8  \xF9 \x7A\x7B\xBE\xBF\xAE\xAF\xCC\xC8 "
+;  075C  "\xD2\xD3 \xBC\xBD \xFB  \xF2 [_]\xD5\x98\x99\x9C\x9D\xFC\xA1  \xF4 \xA4\xA5\x9C\x9D\xFC\xA1  \xF6 \xD2\xD3 \xC4\xC5  \xF8 \xA8\xA9\xAC\xAD\xCA\xCB\xCE\xCF  \xFA \x7C\x7D\xE4\xE5\xCA\xCB\xCE\xCF "
 ;  07A9  "\xC9\xD1 \xD4\xBB \xE6\xE7\xEA\xEB \xEE\xEF"
 ;  07C7  "\xD2\xD3 \xBC\xBD \xE8\xE9\xEC\xED \xF0 "
-;  0837  "U D . /  \xC6 ; < " =  >"
+;  0837  "새 암 호 를  입 력 하 시 요  !"
 ;  0A00  "930115"
-;  0A14  "* + \xC7  \x8C \x8D \x8E /  \x8A \x8B " \x03"
+;  0A14  "레 인 의  스 위 치 를  내 리 시 오"
 ;  0A39  "00000000000000000000"
-;  0AD1  "V W \xFD O Q R \xFE  X Y \xFD S T \xFE >"
-;  0B1E  "D . /  \xC6 ; < " = >"
-;  0BA7  "" & \x06 X \x12   \x03 \x04 \xFD 0 \xFE \x03 \x05 \xFD 1 \xFE >"
-;  0C0D  "            " &  \xFD 0 1 \x07 1 2 \xFE >"
-;  0C8F  "            \x08    \xFD 0 0 \x07 5 9 \xFE >"
-;  0CF1  "            \x09    \xFD 0 0 \x07 5 9 \xFE >"
-;  0DA7  "            V W \xFD O Q R \xFE   X Y \xFD S T \xFE >"
-;  0E1A  "= \x0A \x06 X      E F  \xFD 0 \xFE  G N  \xFD 1 \xFE >"
-;  0E59  "G N "
-;  0E96  "E F "
-;  0EC9  "             * + \xC7  - . /  \xC6 ;  < " = \xFD 01 \x07 18 \xFE >"
-;  0F81  "             = \x0A \xC6 ;  \xFD 0000 \x07 9900 \xFE > 0000"
-;  100B  "\x0E  \x8F            1 \x07 K L \xFD \x90 \xFE          2 \x07 H I \xFD \x92 \xFE"
-;  104D  "                3 \x07 J N \xFD \x91 \xFE          "
-;  1085  "                \x0E \x0F \x10 \x11  \xFD 1 \x07 3\xFE >"
-;  10CA  "   $ ? K L = \x0A "
-;  10EE  "    K L = \x0A \xC6 ; \xFD 0000 \x07 9900 \xFE > 0000"
-;  1162  "   $ ? H I = \x0A "
-;  1187  "    \xC6 ; H I = \x0A \xFD 0000 \x07 9900 \xFE > 0000"
-;  11FB  "   $ ? J N = \x0A "
-;  1220  "    J N = \x0A \xC6 ; \xFD 0000 \x07 9900 \xFE > 0000"
-;  12E6  "      Which do you want A,B,C (A=7,B=8,C=9)? :"
-;  146C  "!! ERROR !!    Please press any key"
-;  1633  "* + \xC7    B C       \x95 N ? (               * + \xC7   B C       \x95 N ? ("
-;  1724  "@ ? ( "
-;  1790  "V W \xFD O Q R \xFE   X Y \xFD S T \xFE >"
-;  1F1A  "    '   " #    $ %    " &    = \x0A      \x0B        K L   H I        J N    - . >    "
-;  20A0  "@ ?0( >"
-;  20EC  "\x95 N ? (  >  "
+;  0AD1  "진 행 ( Y e s )  정 지 ( N o ) !"
+;  0B1E  "암 호 를  입 력 하 시 요 !"
+;  0BA7  "시 간 조 정 :   오 전 ( 0 ) 오 후 ( 1 ) !"
+;  0C0D  "            시 간  ( 0 1 - 1 2 ) !"
+;  0C8F  "            분    ( 0 0 - 5 9 ) !"
+;  0CF1  "            초    ( 0 0 - 5 9 ) !"
+;  0DA7  "            진 행 ( Y e s )   정 지 ( N o ) !"
+;  0E1A  "요 금 조 정      보? 통?  ( 0 )  특? 대?  ( 1 ) !"
+;  0E59  "특? 대? "
+;  0E96  "보? 통? "
+;  0EC9  "             레 인 의  번 호 를  입 력  하 시 요 ( 01 - 18 ) !"
+;  0F81  "             요 금 입 력  ( 0000 - 9900 ) ! 0000"
+;  100B  "메  \x8F            1 - 일? 반? ( \x90 )          2 - 학? 생? ( \x92 )"
+;  104D  "                3 - 시? 대? ( \x91 )          "
+;  1085  "                메 뉴 선 택  ( 1 - 3) !"
+;  10CA  "   종 합 일? 반? 요 금 "
+;  10EE  "    일? 반? 요 금 입 력 ( 0000 - 9900 ) ! 0000"
+;  1162  "   종 합 학? 생? 요 금 "
+;  1187  "    입 력 학? 생? 요 금 ( 0000 - 9900 ) ! 0000"
+;  11FB  "   종 합 시? 대? 요 금 "
+;  1220  "    시? 대? 요 금 입 력 ( 0000 - 9900 ) ! 0000"
+;  12E6  "      행\x68\x69\x63\x68 \x64\x6F \x79\x6F\x75 \x77\x61\x6E\x74 A\x2C게\x2C임 계A요7\x2C게요8\x2C임요9산합 :"
+;  146C  "   보?ssYs       P\x6C\x65\x61\x73\x65 \x70\x72\x65\x73\x73 \x61\x6E\x79 \x6B\x65\x79"
+;  1633  "레 인 의    게 임       각? 대? 합 계               레 인 의   게 임       각? 대? 합 계"
+;  1724  "총 합 계 "
+;  1790  "진 행 ( Y e s )   정 지 ( N o ) !"
+;  1F1A  "    수   시 작    종 료    시 간    요 금      \x0B        일? 반?   학? 생?        시? 대?    번 호 !    "
+;  20A0  "총 합0계 !"
+;  20EC  "각? 대? 합 계  !  "
 ;  2205  "\x0B   "
 
 ; ===== memory references by 256-byte page =====

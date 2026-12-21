@@ -1,0 +1,40 @@
+"""Render the ROM-A character generator (8x16 glyphs, 16 bytes each, MSB = left pixel).
+
+Usage: python tools/font.py rom/romA_2764.bin docs/font_table.png [count]
+"""
+import sys
+from PIL import Image, ImageDraw, ImageFont
+
+rom = open(sys.argv[1], "rb").read()
+out = sys.argv[2]
+count = int(sys.argv[3], 0) if len(sys.argv) > 3 else 512
+S = 4                  # pixel scale
+CW, CH = 8, 16         # glyph size
+COLS = 16
+CELL_W, CELL_H = CW * S + 14, CH * S + 14
+LEFT, TOP = 60, 30
+rows = (count + COLS - 1) // COLS
+
+img = Image.new("RGB", (LEFT + COLS * CELL_W + 10, TOP + rows * CELL_H + 10), (24, 24, 24))
+dr = ImageDraw.Draw(img)
+try:
+    fnt = ImageFont.truetype("consola.ttf", 16)
+except OSError:
+    fnt = ImageFont.load_default()
+
+for c in range(COLS):
+    dr.text((LEFT + c * CELL_W + CW * S // 2 - 6, 6), f"_{c:X}", fill=(255, 200, 0), font=fnt)
+for r in range(rows):
+    dr.text((6, TOP + r * CELL_H + CH * S // 2 - 8), f"{r * COLS:03X}", fill=(255, 200, 0), font=fnt)
+
+for code in range(count):
+    ox = LEFT + (code % COLS) * CELL_W
+    oy = TOP + (code // COLS) * CELL_H
+    dr.rectangle([ox - 2, oy - 2, ox + CW * S + 1, oy + CH * S + 1], fill=(0, 40, 0))
+    for y in range(CH):
+        b = rom[code * CH + y]
+        for x in range(CW):
+            if b & (0x80 >> x):
+                dr.rectangle([ox + x * S, oy + y * S, ox + x * S + S - 1, oy + y * S + S - 1], fill=(120, 255, 120))
+img.save(out)
+print("saved", out, img.size)

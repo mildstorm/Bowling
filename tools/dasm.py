@@ -10,6 +10,9 @@ Known conventions of this firmware (found during analysis):
 import sys
 import collections
 from z80dis import z80
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from charmap import decode  # ROM-A font character map
 
 OP = z80.OP
 OT = z80.OPER_TYPE
@@ -90,7 +93,7 @@ while a < END:
             a += 1
         a += 1   # terminator
         blk = ROM[s - BASE:a - BASE]
-        text = "".join(chr(c) if 32 <= c < 127 else f"\\x{c:02X}" for c in blk[:-1])
+        text = decode(blk[:-1])
         items.append((s, "str", a - s, f'DB "{text}",0'))
         strings.append((s, text))
 
