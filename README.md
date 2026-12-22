@@ -72,7 +72,6 @@
 - [x] ROM-A 글꼴 코드표, 화면 문구 해독 — 당구장 시스템으로 확인
 - [x] 메인 루프·키패드·메뉴 분석 ([disasm/NOTES.md](disasm/NOTES.md)) — 기본 암호 `1234`
 - [x] 당구대 시작/종료, 요금 계산 — 10분당 요금, 3분 미만 무료, 최소 10분 (`python tools/fee.py`)
-python tools/build_emu.py                              # emu/index.html 다시 만들기
 - [x] I/O 포트 정리 — 롬에 `OUT` 없음, 입력만 읽음 ([docs/io_map.md](docs/io_map.md))
 - [x] I/O 포트 디코더 측정: IC7 = 포트 선택, IC2 = CPU 데이터 버스 버퍼, IC19 = 키패드 열 입력 ([docs/io_map.md](docs/io_map.md))
 - [ ] (선택) 나머지 칩 단위 측정 — 프로그램 실행(에뮬레이션)에는 필요 없음
@@ -90,4 +89,5 @@ python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm
 python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100
 python tools/screen.py title docs/screen_title.png
 python tools/fee.py 600 13:05 14:22
+python tools/build_emu.py
 ```
