@@ -73,7 +73,8 @@ def main_screen(clock=("P", 4, 27, 18), rate=0x15, games=None):
 
 
 def title(path):
-    scr = render_lines(main_screen(), 80, SX)
+    # cursor: GETKEY (0903) puts it at the input position, row 20 col 14 for the menu
+    scr = render_lines(main_screen(), 80, SX, cursor=(20, 14))
     img = Image.new("RGB", (scr.width + 40, scr.height + 40), BG)
     img.paste(scr, (20, 20))
     img.save(path)

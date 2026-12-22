@@ -22,8 +22,9 @@ MID = (196, 186, 112)
 FG = (246, 246, 226)
 
 
-def text_mask(lines, cols=None):
-    """lines: list of byte strings (None = blank row). 1 px per dot, L mode."""
+def text_mask(lines, cols=None, cursor=None):
+    """lines: list of byte strings (None = blank row). 1 px per dot, L mode.
+    cursor = (row, col): MC6845 block cursor, scan lines 0-8 (R10 = E0, R11 = 08)."""
     cols = cols or max((len(t) for t in lines if t), default=1)
     img = Image.new("L", (cols * 8, len(lines) * ROWS), 0)
     px = img.load()
@@ -34,6 +35,11 @@ def text_mask(lines, cols=None):
                 for x in range(8):
                     if b & (0x80 >> x):
                         px[c * 8 + x, r * ROWS + y] = 255
+    if cursor:
+        r, c = cursor
+        for y in range(9):
+            for x in range(8):
+                px[c * 8 + x, r * ROWS + y] = 255
     return img
 
 
@@ -49,9 +55,11 @@ def crt(mask, sx=2):
     # dark gap between scan lines, and a thin dark edge on the right of each dot
     grid = Image.new("L", a.size, 255)
     d = ImageDraw.Draw(grid)
+    # (photo of the real monitor: vertical strokes look almost continuous,
+    #  so the gap between scan lines is only a faint darker line)
     for y in range(a.height):
-        if y % sy in (0, sy - 1):
-            d.line([(0, y), (a.width, y)], fill=70)
+        if y % sy == sy - 1:
+            d.line([(0, y), (a.width, y)], fill=165)
     if sx >= 3:
         for x in range(sx - 1, a.width, sx):
             d.line([(x, 0), (x, a.height)], fill=150)
@@ -71,5 +79,5 @@ def cell_size(sx=2):
     return sx, sx * ASPECT
 
 
-def render_lines(lines, cols=None, sx=2):
-    return crt(text_mask(lines, cols), sx)
+def render_lines(lines, cols=None, sx=2, cursor=None):
+    return crt(text_mask(lines, cols, cursor), sx)
