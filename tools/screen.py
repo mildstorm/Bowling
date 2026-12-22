@@ -1,40 +1,23 @@
-"""Render text the way the board's video circuit shows it, using the ROM-A font.
+"""Render text as the board's screen would show it on a green CRT, using the ROM-A font.
 
 Usage:
   python tools/screen.py title   docs/screen_title.png    # main screen + menu
   python tools/screen.py strings docs/screen_strings.png  # every string after CALL 03ED
 
-How the hardware draws a character (from the MC6845 setup table at 011C):
-  - R9 = 9 -> 10 scan lines per text row, so glyph rows 0-9 are shown
-    (rows 10-15 of each 16-byte glyph are never displayed).
-  - No gap between text rows: 2x2 "big" glyphs join up across two rows.
-  - The font is drawn with spaced dots (#.#.#), which the video circuit
-    stretches by one pixel to the right (dot stretching). Without that the
-    letters look dotted and thin.
+From the MC6845 setup table at 011C: R9 = 9 -> 10 scan lines per text row, so
+glyph rows 0-9 are shown (rows 10-15 never are), with no gap between text rows
+(2x2 "big" glyphs join up). Dots are drawn exactly as stored in the ROM; the
+CRT look (horizontal smear, scan lines, glow) is in tools/crt.py.
 """
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = open("rom/romA_2764.bin", "rb").read()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from crt import ROWS, BG, render_lines  # noqa: E402
+
 PROG = open("rom/romB_27128.bin", "rb").read()
-ROWS = 10            # scan lines per character row (CRTC R9 + 1)
-S = 3                # pixel scale
-FG, BG = (120, 255, 140), (5, 12, 5)
-
-
-def glyph_row(code, y):
-    b = FONT[code * 16 + y]
-    return b | (b >> 1)          # dot stretching
-
-
-def draw_text(dr, ox, oy, text):
-    for col, ch in enumerate(text):
-        for y in range(ROWS):
-            b = glyph_row(ch, y)
-            for x in range(8):
-                if b & (0x80 >> x):
-                    px, py = ox + (col * 8 + x) * S, oy + y * S
-                    dr.rectangle([px, py, px + S - 1, py + S - 1], fill=FG)
+S = 3                # screen pixels per font dot
 
 
 def string_at(addr):
@@ -54,27 +37,26 @@ def all_strings():
 
 
 def title(path):
-    lines = [0x01BD, 0x0202, None, 0x025C, 0x02B9, 0x0316, 0x036C, 0x039B, None,
+    addrs = [0x01BD, 0x0202, None, 0x025C, 0x02B9, 0x0316, 0x036C, 0x039B, None,
              0x0710, 0x075C, None, 0x07A9, 0x07C7]
-    img = Image.new("RGB", (80 * 8 * S + 40, len(lines) * ROWS * S + 40), BG)
-    dr = ImageDraw.Draw(img)
-    for r, a in enumerate(lines):
-        if a is not None:
-            draw_text(dr, 20, 20 + r * ROWS * S, string_at(a)[:80])
+    lines = [string_at(a)[:80] if a else None for a in addrs]
+    scr = render_lines(lines, 80, S)
+    img = Image.new("RGB", (scr.width + 40, scr.height + 40), BG)
+    img.paste(scr, (20, 20))
     img.save(path)
     print("saved", path, img.size)
 
 
 def strings(path):
     items = all_strings()
+    scr = render_lines([s[:80] for _, s in items], 80, S)
     lab = ImageFont.truetype("consola.ttf", 16)
     h = ROWS * S
-    img = Image.new("RGB", (60 + 80 * 8 * S + 10, len(items) * h + 20), BG)
+    img = Image.new("RGB", (60 + scr.width + 10, scr.height + 20), BG)
+    img.paste(scr, (60, 10))
     dr = ImageDraw.Draw(img)
-    for k, (a, s) in enumerate(items):
-        oy = 10 + k * h
-        dr.text((4, oy + h // 2 - 8), f"{a:04X}", fill=(255, 200, 0), font=lab)
-        draw_text(dr, 60, oy, s[:80])
+    for k, (a, _) in enumerate(items):
+        dr.text((4, 10 + k * h + h // 2 - 8), f"{a:04X}", fill=(255, 200, 0), font=lab)
     img.save(path)
     print("saved", path, img.size, len(items), "strings")
 

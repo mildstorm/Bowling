@@ -2,11 +2,16 @@
 
 Usage: python tools/font.py rom/romA_2764.bin docs/font_table.png [count] [raw]
 
-Default: shown as on screen - rows 0-9 only (CRTC R9 = 9) with dot stretching.
+Default: shown as on screen - rows 0-9 only (CRTC R9 = 9), dots as stored,
+drawn like a green CRT (tools/crt.py).
 "raw": all 16 rows exactly as stored in the ROM.
 """
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from crt import BG, crt, text_mask  # noqa: E402
 
 rom = open(sys.argv[1], "rb").read()
 out = sys.argv[2]
@@ -34,11 +39,14 @@ for r in range(rows):
 for code in range(count):
     ox = LEFT + (code % COLS) * CELL_W
     oy = TOP + (code // COLS) * CELL_H
+    if not RAW:
+        m = Image.new("L", (CW + 2, CH + 2), 0)       # 1-dot margin for the glow
+        m.paste(text_mask([bytes([code])]), (1, 1))
+        img.paste(crt(m, S), (ox - S, oy - S))
+        continue
     dr.rectangle([ox - 2, oy - 2, ox + CW * S + 1, oy + CH * S + 1], fill=(0, 40, 0))
     for y in range(CH):
         b = rom[code * 16 + y]
-        if not RAW:
-            b |= b >> 1        # dot stretching, as the video circuit does
         for x in range(CW):
             if b & (0x80 >> x):
                 dr.rectangle([ox + x * S, oy + y * S, ox + x * S + S - 1, oy + y * S + S - 1], fill=(120, 255, 120))

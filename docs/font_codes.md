@@ -2,11 +2,12 @@
 
 - ROM-A(`rom/romA_2764.bin`)는 **문자 하나에 16바이트**인 글꼴 롬 (8픽셀 폭, 바이트의 최상위 비트가 왼쪽 픽셀).
 - **화면에는 0~9행(10줄)만 나온다.** CRTC(MC6845) 설정표(011C)의 R9 = 9 → 글자 줄당 주사선 10개. 10~15행은 표시되지 않음. 글자 줄 사이 간격이 없어서 2×2 큰 글자가 위아래로 이어짐.
-- **글꼴은 점을 한 칸씩 띄워 그려져 있고(`#.#.#`), 영상 회로가 각 점을 오른쪽으로 1픽셀 늘려(dot stretching) 이어진 선으로 보이게 한다.** 그래서 롬 그대로 그리면 점선처럼 보인다.
+- 글꼴은 가로 점을 한 칸씩 띄워 그려져 있다(`#.#.#`). 실제 화면에서는 모니터 번짐으로 이어진 선으로 보였을 것으로 보이며, 영상 회로가 점을 늘리는지(dot stretching)는 아직 확인하지 않았다.
+  그림은 롬의 점을 그대로 쓰고, 가로 번짐·주사선·형광 번짐만 더해 **초록색 CRT처럼** 그린다 ([`tools/crt.py`](../tools/crt.py)).
   512칸 중 0x000~0x101만 글자이고 나머지는 줄무늬 채움 데이터.
-- 그림: [font_table.png](font_table.png) — 화면에 보이는 모양(10줄, 점 늘리기), 0x00~0xFF (`python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100`)
+- 그림: [font_table.png](font_table.png) — 화면에 보이는 모양(10줄, CRT 표시), 0x00~0xFF (`python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100`)
 - 롬에 저장된 그대로(16줄, 점 늘리기 없음): [font_table_raw.png](font_table_raw.png) (같은 명령 끝에 `raw`)
-- 프로그램(ROM-B)의 화면 문자열을 실제 화면처럼(10줄, 점 늘리기) 그린 그림: [screen_strings.png](screen_strings.png) (`python tools/screen.py strings docs/screen_strings.png`)
+- 프로그램(ROM-B)의 화면 문자열을 실제 화면처럼(10줄, CRT 표시) 그린 그림: [screen_strings.png](screen_strings.png) (`python tools/screen.py strings docs/screen_strings.png`)
 - 코드 → 글자 대응은 [`tools/charmap.py`](../tools/charmap.py)에 있고, `tools/dasm.py`가 디스어셈블할 때 문자열을 한글로 풀어 준다.
 
 ## 규칙
