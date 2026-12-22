@@ -149,8 +149,14 @@
     const el = document.createElement("button");
     el.className = "key g"; el.innerHTML = `<b>${t + 1}</b><i></i>`;
     el.title = `테이블 ${t + 1} 시작/종료`;
+    // The ROM polls the switches between screen updates; an off/on flip inside about a second
+    // is never seen (no stop recorded, no start), so presses closer than 2 s are ignored.
+    let last = -1e9;
     el.addEventListener("pointerdown", (e) => {
-      e.preventDefault(); ensureAudio(); board.switches[t] ^= 1; el.classList.toggle("lit", !!board.switches[t]);
+      e.preventDefault(); ensureAudio();
+      if (performance.now() - last < 2000) return;
+      last = performance.now();
+      board.switches[t] ^= 1; el.classList.toggle("lit", !!board.switches[t]);
     });
     room.appendChild(el);
   }
