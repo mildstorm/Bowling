@@ -1,6 +1,9 @@
 """Render the ROM-A character generator (8x16 glyphs, 16 bytes each, MSB = left pixel).
 
-Usage: python tools/font.py rom/romA_2764.bin docs/font_table.png [count]
+Usage: python tools/font.py rom/romA_2764.bin docs/font_table.png [count] [raw]
+
+Default: shown as on screen - rows 0-9 only (CRTC R9 = 9) with dot stretching.
+"raw": all 16 rows exactly as stored in the ROM.
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +12,8 @@ rom = open(sys.argv[1], "rb").read()
 out = sys.argv[2]
 count = int(sys.argv[3], 0) if len(sys.argv) > 3 else 512
 S = 4                  # pixel scale
-CW, CH = 8, 16         # glyph size
+RAW = len(sys.argv) > 4 and sys.argv[4] == "raw"
+CW, CH = 8, (16 if RAW else 10)   # glyph size drawn
 COLS = 16
 CELL_W, CELL_H = CW * S + 14, CH * S + 14
 LEFT, TOP = 60, 30
@@ -32,7 +36,9 @@ for code in range(count):
     oy = TOP + (code // COLS) * CELL_H
     dr.rectangle([ox - 2, oy - 2, ox + CW * S + 1, oy + CH * S + 1], fill=(0, 40, 0))
     for y in range(CH):
-        b = rom[code * CH + y]
+        b = rom[code * 16 + y]
+        if not RAW:
+            b |= b >> 1        # dot stretching, as the video circuit does
         for x in range(CW):
             if b & (0x80 >> x):
                 dr.rectangle([ox + x * S, oy + y * S, ox + x * S + S - 1, oy + y * S + S - 1], fill=(120, 255, 120))
