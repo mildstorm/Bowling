@@ -72,7 +72,9 @@
 - [x] 메인 루프·키패드·메뉴 분석 ([disasm/NOTES.md](disasm/NOTES.md)) — 기본 암호 `1234`
 - [x] 당구대 시작/종료, 요금 계산 — 10분당 요금, 3분 미만 무료, 최소 10분 (`python tools/fee.py`)
 - [x] I/O 포트 정리 — 롬에 `OUT` 없음, 입력만 읽음 ([docs/io_map.md](docs/io_map.md))
-- [ ] I/O 포트 ↔ 보드 핀 측정 (측정 계획: [docs/io_map.md](docs/io_map.md#3-측정-계획))
+- [x] I/O 포트 디코더 측정: IC7 = 포트 선택, IC2 = CPU 데이터 버스 버퍼, IC19 = 키패드 열 입력 ([docs/io_map.md](docs/io_map.md))
+- [ ] (선택) 나머지 칩 단위 측정 — 프로그램 실행(에뮬레이션)에는 필요 없음
+- [ ] 에뮬레이터로 롬 프로그램 실행
 
 ## 주의
 
