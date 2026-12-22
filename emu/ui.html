@@ -12,19 +12,26 @@
   .wrap { display: flex; gap: 22px; padding: 0 18px 18px; flex-wrap: wrap; align-items: flex-start; }
   .monitor { background: var(--beige); border-radius: 18px; padding: 34px 38px 46px; box-shadow: 0 6px 18px #0008, inset 0 -6px 0 var(--beige2); }
   .bezel { background: #1b1d1c; border-radius: 26px / 30px; padding: 22px 26px; box-shadow: inset 0 0 22px #000; }
-  #crt { display: block; width: min(76vw, 960px); aspect-ratio: 4 / 3; height: auto; border-radius: 18px / 22px;
+  #crt { display: block; width: min(60vw, 760px); aspect-ratio: 4 / 3; height: auto; border-radius: 18px / 22px;
          box-shadow: 0 0 40px #0008 inset; image-rendering: auto; }
   .led { width: 8px; height: 8px; border-radius: 50%; background: #9f6; box-shadow: 0 0 6px #9f6; margin: 14px 0 0 auto; }
-  .main { display: flex; flex-direction: column; align-items: stretch; }
+  .main { display: flex; flex-direction: column; align-items: center; }
+  /* monitor standing on the controller's rear shelf */
+  .monitor { position: relative; z-index: 2; }
+  .neck { width: 170px; height: 22px; background: linear-gradient(90deg, #cfc7ad, #ebe5d2 50%, #cfc7ad); position: relative; z-index: 1; }
+  .foot { width: 330px; height: 18px; border-radius: 50%; background: radial-gradient(#efe9d6, #cbc3a8); box-shadow: 0 6px 10px #0007; position: relative; z-index: 1; margin-bottom: -12px; }
   /* controller console (photo: beige case, blue plate, green ROOM SWITCH keys, yellow/red KEY BOARD) */
-  .console { margin-top: -6px; background: linear-gradient(#ece5cf, #ddd5bb); border-radius: 14px 14px 22px 22px; padding: 16px 26px 26px;
-             box-shadow: 0 8px 20px #0009, inset 0 2px 0 #fff8; box-sizing: border-box; }
+  .console { width: min(84vw, 1060px); min-width: 860px; perspective: 1800px; }
+  .shelf { background: linear-gradient(#f1ebd8, #ddd5bb); border-radius: 16px 16px 0 0; height: 58px; padding: 22px 0 0 30px; box-sizing: border-box;
+           box-shadow: inset 0 2px 0 #fff9, 0 -2px 8px #0005; }
+  .deck { transform: rotateX(18deg); transform-origin: top center; background: linear-gradient(#e6dfc8, #d6ceb2);
+          border-radius: 0 0 24px 24px; padding: 10px 26px 30px; box-shadow: 0 14px 24px #000a; }
   .badge { display: inline-block; background: linear-gradient(#3b7fe0, #2457b8); color: #dbe8ff; font: italic 13px Arial, sans-serif;
-           padding: 4px 12px; border: 2px solid #c9cfd8; border-radius: 2px; margin: 0 0 12px 30px; letter-spacing: .5px; }
+           padding: 4px 12px; border: 2px solid #c9cfd8; border-radius: 2px; letter-spacing: .5px; }
   .plate { background: #1fa3e8; border-radius: 10px; padding: 12px 18px 20px; box-shadow: inset 0 0 0 3px #48b8f0, inset 0 0 0 5px #1fa3e8, inset 0 0 0 6px #b9e6fb; }
   .ptitle { color: #123a8c; font: italic bold 15px Arial, sans-serif; border: 2px solid #7fd0f6; border-radius: 16px; padding: 3px 18px; display: inline-block; margin-left: 140px; }
   .ptitle span { font-weight: normal; margin-left: 18px; letter-spacing: .5px; }
-  .sections { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; }
+  .sections { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; margin-top: 10px; }
   .pill { color: #135; font: 11px Arial, sans-serif; letter-spacing: 1px; border: 2px solid #7fd0f6; border-radius: 12px; padding: 1px 14px; display: inline-block; margin: 0 0 8px 60px; }
   #room { display: grid; grid-template-columns: repeat(6, 52px); gap: 10px 10px; }
   #pad { display: grid; grid-template-columns: repeat(4, 62px); grid-auto-rows: 38px; gap: 10px; }
@@ -59,15 +66,16 @@
       <div class="bezel"><canvas id="crt"></canvas></div>
       <div class="led"></div>
     </div>
+    <div class="neck"></div><div class="foot"></div>
     <div class="console">
-      <div class="badge">▦ SEMI COMPUTER</div>
-      <div class="plate">
+      <div class="shelf"><div class="badge">▦ SEMI COMPUTER</div></div>
+      <div class="deck"><div class="plate">
         <div class="ptitle">SEMI<span>AUTOMATIC Computer System Controller</span></div>
         <div class="sections">
           <div><div class="pill">ROOM SWITCH</div><div id="room"></div></div>
           <div><div class="pill">KEY BOARD</div><div id="pad"></div></div>
         </div>
-      </div>
+      </div></div>
     </div>
   </div>
   <div class="side">
