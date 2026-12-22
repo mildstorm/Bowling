@@ -14,7 +14,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from crt import ROWS, BG, cell_size, render_lines  # noqa: E402
+from crt import ROWS, BG, LABEL, PAGE, cell_size, render_lines  # noqa: E402
 
 PROG = open("rom/romB_27128.bin", "rb").read()
 SX = 2               # screen pixels per font dot across (line height = 2.3x)
@@ -86,11 +86,11 @@ def strings(path):
     scr = render_lines([s[:80] for _, s in items], 80, SX)
     lab = ImageFont.truetype("consola.ttf", 16)
     h = ROWS * cell_size(SX)[1]
-    img = Image.new("RGB", (60 + scr.width + 10, scr.height + 20), BG)
+    img = Image.new("RGB", (60 + scr.width + 10, scr.height + 20), PAGE)
     img.paste(scr, (60, 10))
     dr = ImageDraw.Draw(img)
     for k, (a, _) in enumerate(items):
-        dr.text((4, 10 + k * h + h // 2 - 8), f"{a:04X}", fill=(255, 200, 0), font=lab)
+        dr.text((4, 10 + k * h + h // 2 - 8), f"{a:04X}", fill=LABEL, font=lab)
     img.save(path)
     print("saved", path, img.size, len(items), "strings")
 

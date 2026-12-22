@@ -6,7 +6,7 @@
   그림은 롬의 점을 그대로 쓰고, **실제 화면 비율**(640점 × 210줄이 4:3 화면에 차므로 주사선 높이 ≈ 점 폭 × 2.3)로 점을 세로로 긴 직사각형으로 그리고, 가로 번짐 없이 주사선과 약한 형광 번짐만 더해 **사진 속 모니터처럼**(연노랑 점, 어두운 회녹색 화면, 주사선 틈은 옅게 — 사진에서 세로획이 거의 이어져 보임) 그린다. 메인 화면에는 MC6845 블록 커서(0~8줄, R10 = E0 / R11 = 08)도 키 입력 위치에 그린다 ([`tools/crt.py`](../tools/crt.py)).
   512칸 중 0x000~0x101만 글자이고 나머지는 줄무늬 채움 데이터.
 - 그림: [font_table.png](font_table.png) — 화면에 보이는 모양(10줄, CRT 표시), 0x00~0xFF (`python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100`)
-- 롬에 저장된 그대로(16줄, 점 늘리기 없음): [font_table_raw.png](font_table_raw.png) (같은 명령 끝에 `raw`)
+- 롬에 저장된 그대로(16줄 전부, 점 하나 = 네모 하나): [font_table_raw.png](font_table_raw.png) (같은 명령 끝에 `raw`). 화면에 나오지 않는 10~15행은 가로줄 아래에 흐리게 표시
 - 프로그램(ROM-B)의 화면 문자열을 실제 화면처럼(10줄, CRT 표시) 그린 그림: [screen_strings.png](screen_strings.png) (`python tools/screen.py strings docs/screen_strings.png`)
 - 코드 → 글자 대응은 [`tools/charmap.py`](../tools/charmap.py)에 있고, `tools/dasm.py`가 디스어셈블할 때 문자열을 한글로 풀어 준다.
 

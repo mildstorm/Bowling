@@ -20,6 +20,8 @@ ASPECT = (3 / 210) / (4 / 640)  # scan line height / dot width = 2.29
 BG = (34, 40, 38)
 MID = (196, 186, 112)
 FG = (246, 246, 226)
+PAGE = (22, 26, 25)              # page around the screens / tables
+LABEL = (205, 195, 120)          # code / address labels
 
 
 def text_mask(lines, cols=None, cursor=None):
