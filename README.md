@@ -28,7 +28,7 @@
 | [`photos/`](photos/) | 보드·칩 사진 원본 ([사진 목록](photos/README.md)) |
 | [`rom/`](rom/) | EPROM 덤프와 체크섬 ([덤프 기록](rom/README.md)) |
 | [`disasm/`](disasm/) | Z80 디스어셈블(`romB.asm`)과 분석 노트(`NOTES.md`) |
-| [`docs/`](docs/) | 보드 레이아웃(`layout.html`), 글꼴 코드표, 화면 그림, 측정용 사진 |
+| [`docs/`](docs/) | 보드 레이아웃(`layout.html`, 사진 위에 칩 표시한 `layout_main.jpg`·`layout_io.jpg`), 글꼴 코드표, 화면 그림, 측정용 사진 |
 | [`tools/`](tools/) | 분석 스크립트 (디스어셈블러, 글꼴·화면 그리기, 문자 코드표) |
 
 ## 하드웨어 구성
@@ -46,7 +46,7 @@
 | RTC | RICOH RP5C01 | 시계 (0xD000-0xD00F) |
 | 디코더 | 74LS139 (IC6), 74LS138 (IC7) | 메모리 / I/O 선택 |
 
-**I/O 드라이버 보드** ("SEMI AUTOCOM…" 인쇄): 74LS06 오픈 컬렉터 버퍼, TC4013, 파워 드라이버 7채널 (+ 미실장 4채널).
+**I/O 드라이버 보드** (실크 "SEMI AUTOCOM-50?2"): IN74LS06N 오픈 컬렉터 버퍼, TC401x(TC4013 추정) CMOS, MC1458x(슈미트 트리거 추정), 파워 드라이버 8채널 (+ 미실장 4채널).
 당구대 조명 등 출력 제어와 테이블 스위치 입력용으로 추정.
 
 ## 메모리·I/O 맵
@@ -64,7 +64,7 @@
 
 ## 진행 상황
 
-- [x] 보드 사진 촬영, 칩 위치 레이아웃 ([docs/layout.html](docs/layout.html))
+- [x] 보드 사진 촬영, 칩 위치 레이아웃 ([docs/layout.html](docs/layout.html), [메인](docs/layout_main.jpg) · [I/O](docs/layout_io.jpg) 사진 위 표시)
 - [x] ROM 덤프 (ROM-A 2764, ROM-B 27128) — 두 번 읽어 체크섬 확인
 - [x] 주소 디코딩 측정 (ROM-B 소켓 = 27128, IC6 1Y0, A14·A15)
 - [x] ROM-B 전체 디스어셈블, 주요 루틴 파악
