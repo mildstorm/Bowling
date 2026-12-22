@@ -1,4 +1,4 @@
-"""Z80 disassembler for the bowling board ROMs (linear sweep + labels).
+"""Z80 disassembler for the SEMI AUTOCOM billiards board ROMs (linear sweep + labels).
 
 Usage: python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm
 Requires: pip install z80dis
