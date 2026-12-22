@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세미오토콤 당구장시스템 에뮬레이터</title>
+<style>
+  :root { --beige: #e9e3d0; --beige2: #d6cfb8; --ink: #2b2b28; }
+  body { margin: 0; background: #3a3d3c; color: #eee; font-family: "Malgun Gothic", sans-serif; }
+  header { padding: 10px 18px; font-size: 15px; color: #cfcab4; }
+  header b { color: #fff; font-size: 17px; }
+  .wrap { display: flex; gap: 22px; padding: 0 18px 18px; flex-wrap: wrap; align-items: flex-start; }
+  .monitor { background: var(--beige); border-radius: 18px; padding: 34px 38px 46px; box-shadow: 0 6px 18px #0008, inset 0 -6px 0 var(--beige2); }
+  .bezel { background: #1b1d1c; border-radius: 26px / 30px; padding: 22px 26px; box-shadow: inset 0 0 22px #000; }
+  #crt { display: block; width: min(76vw, 960px); aspect-ratio: 4 / 3; height: auto; border-radius: 18px / 22px;
+         box-shadow: 0 0 40px #0008 inset; image-rendering: auto; }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: #9f6; box-shadow: 0 0 6px #9f6; margin: 14px 0 0 auto; }
+  .side { display: flex; flex-direction: column; gap: 16px; min-width: 270px; }
+  .panel { background: var(--beige); color: var(--ink); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 12px #0006; }
+  .panel h3 { margin: 0 0 8px; font-size: 14px; }
+  #pad { display: grid; grid-template-columns: repeat(4, 56px); gap: 8px; }
+  #pad button { height: 50px; font-size: 20px; font-weight: bold; border: 0; border-radius: 8px; background: #47494a; color: #fff;
+                box-shadow: 0 3px 0 #222; cursor: pointer; line-height: 1; }
+  #pad button small { display: block; font-size: 10px; font-weight: normal; margin-top: 2px; color: #ddd; }
+  #pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 #222; background: #6a6d6e; }
+  #pad button.blank { visibility: hidden; }
+  .tables { display: flex; gap: 14px; }
+  .trow { display: flex; align-items: center; gap: 5px; margin: 3px 0; font-size: 13px; }
+  .trow .no { width: 22px; font-weight: bold; font-family: Consolas, monospace; }
+  .trow button { border: 1px solid #999; border-radius: 5px; padding: 3px 7px; background: #f6f3ea; cursor: pointer; font-size: 12px; }
+  .trow .sw.on { background: #3a8f4c; color: #fff; border-color: #2c6b39; }
+  .trow .call.on { background: #c0392b; color: #fff; }
+  .ctl button { margin: 3px 4px 3px 0; padding: 5px 9px; border-radius: 6px; border: 1px solid #999; background: #f6f3ea; cursor: pointer; font-size: 12px; }
+  .ctl label { font-size: 12px; }
+  .help { font-size: 12px; line-height: 1.6; color: #444; max-width: 290px; }
+</style>
+</head>
+<body>
+<header><b>세미오토콤 당구장시스템</b> — 원본 롬(ROM-B 27128 프로그램, ROM-A 2764 글꼴)을 Z80 에뮬레이터로 그대로 실행</header>
+<div class="wrap">
+  <div class="monitor">
+    <div class="bezel"><canvas id="crt"></canvas></div>
+    <div class="led"></div>
+  </div>
+  <div class="side">
+    <div class="panel">
+      <h3>키패드 (PC 키보드: 숫자, Enter = E, Esc/Backspace = B, F, G)</h3>
+      <div id="pad"></div>
+    </div>
+    <div class="panel">
+      <h3>당구대 스위치 / 호출 버튼</h3>
+      <div class="tables"><div id="tablesL"></div><div id="tablesR"></div></div>
+    </div>
+    <div class="panel ctl">
+      <h3>기계</h3>
+      <button id="fwd10">시계 +10분</button><button id="fwd60">시계 +1시간</button><button id="now">시계 = 현재</button><br>
+      <button id="reset">전원 껐다 켜기</button><button id="battery">배터리 RAM 지우기</button><button id="pause">일시정지</button>
+      <label><input type="checkbox" id="sound" checked> 소리</label>
+      <p class="help">
+        처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → 금액 네 자리(예: 1500) → <b>E</b>로 먼저 요금을 넣으세요.<br>
+        스위치를 켜면 시작 시각이, 끄면 종료 시각·사용 시간·요금이 표시됩니다. 3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
+        암호가 필요한 메뉴(5, F, G)의 기본 암호는 <b>1234</b>입니다. 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+const ROM_B = "w2gA///////////////////////////////////////////////////////////////////////tTf/////////////////////////////////////////////////////////////zMfBfrzIN0CEA0BEMQgEGAO2wMg7QMg/QPDIN0DIK0K8yDdARANAhDEIBBgDtsD4IMg3QrzIAQM31AM0sATrzQP4SIAc68kD+NCgQPhIy80Ay8UA+NDLyQDLwQM2wAc2SBM0dBc1+BT7/IQZCdxEHQgEFAO2wryGgRXcRoUUBFwDtsD7/MgBAzfQGGPs+MDJ7RjL7Rq8y+0XNLAHdIRwBBhCvT3kyAMDdfgAyAcDdIwwQ8cl7UGA/Gw4VGQAJ4AgAAAQArzJ7RDL7RM1SAa9PGAc6e0RPOvtE9c1VAc14AQ4A8Tz+GDjxGAA6+0RXyyfLJ4Ih+0WGV8s/yz/LP8s/MvtDessnyyfLJ8snMntDyT6gzYQBDHn+UDj1ycsnRzr7Rss/yxjNmgF75gHGgGdqcMk6e0OBVzr7Q84AX8sn5gwhAMCFb37JzSwBrzJgQDJhQM3tAyAgICAgICAgICAgICAgICAgICAgIOLRIGZnIKanIHh5IGJjICAgbm8gcnMgdncgensgfn8ggoMgAK8yYEA+ATJhQM3tAyAgIEFNIDAwOjAwEzAwICAgICAgIOPTIGhpIMTFIMTFIGRlICAgcHEgdHUgcHEgfH0ggIEghIUgICAgICAgIP0wMv4gIDkyNAczNTQ1AK8yYEA+AjJhQM3tAxYaGh4aGhoaHhoaGhoaGh4aGhoaGhoeGhoaGh4aGh4aGhoaGhoeGhwWGhoeGhoaGh4aGhoaGhoeGhoaGhoaHhoaGhoeGhoeGhoaGhoaHhocAK8yYEA+AzJhQM3tAxVTVBUg/yAgFSAiICAjIBUgJCAgJSAVIiAgJhUnIBUgKCAgKSAVTRUVU1QVIP8gIBUgIiAgIyAVICQgICUgFSIgICYVJyAVICggICkgFU0VAK8yYEA+BDJhQM3tAxcaGh8aGhoaHxoaGhoaGh8aGhoaGhofGhoaGh8aGh8aGhoaGhofGh0XGhofGhoaGh8aGhoaGhofGhoaGhoaHxoaGhofGhofGhoaGhoaHxodAA4Sze0DFSAgFSAgICAVICAgICAgFSAgICAgIBUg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QSN+MhVBRzpoQCGARoVveL4gQH6nKAPN2SDNgBf+NiAgzYkG3SprQN1+Bfbw3XcFzWEFOmBAxiUyYEA+k83/A8n+RcA+DzL7RK8ye0TNOgHD2B7NciAhYEA1Om5A/v8gIM2AF/5FKAb+QsjDBSDNciAhYEA1PhAy+0SvMntEzToBOm1AIcgEhW8wASR+zQMFIWBANDTNMxg6gkDm8CgGOm1AMplGzYIhzckhzfYhOjhBIRNBhnc6OUEhFEGOdzoVQc4AMhVBIW1ANH7Dqh/15TpuQDz+BCAHPv8ybkAYDTJuQCFgQDYFxhAyYUDh8ck+FDJhQD4eMmBAze0DQCA/MCggPgA6FUEyIEE6FEEyIUE6E0EyIkE+/zI9QT4DzWYaISdBBgp+1oDN/wMjEPc+MM3/AyPJOplGMm1APhQyYUA+MjJgQM3tA5UgTiA/ICggID4gIACvMhNBMhRBMhVBOm1AVyGARjpoQIVver4oIs0zGDo4QSETQYZ3OjlBI453OhVBzgAyFUE6bUA8Mm1AGNE6E0EhF0GGdzoUQSOOdzoVQSOOdzoaQc4AMhpBOhVBMiBBOhRBMiFBOhNBMiJBPv8yPUE+A81mGiEnQQYKftaAzf8DIxD3PjDN/wMjyToIQc0DBT46zf8DOglBzQMFIWBANDQ6CkHNAwU+Os3/AzoLQc0DBSFgQDQ0OgVB5g/2MM3/Az46zf8DOgZBzQMFIWBANDTJOjlBMiBBOjhBMiFBrzI9QT4CzWYaISlBBgV+1oDN/wMjEPc+MM3/AyFgQDTJPiYyYEA6gkDm8CgIze0DCyAgIAA+LDJgQDqCQOYP/gcgBz5Bzf8DGBT+CCAHPkLN/wMYCf4JIAU+Q83/Az4vMmBAOoNApygHzQMFr80DBT41MmBAOoRApygHzQMFr80DBT5AMmBAOoVA/gDI5vAoDDqFQM0DBT4AzQMFyT4gzf8DOoVA5g/2MM3/Az4AzQMFyf////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////XF1eXd5f3lOgBApygJzSAozZIpzQ0r/eHd4eHRwfHJrzIN0N0hANAhAEIGBt1+AOYPdyPdIxD1PggyDdA6A0IhAkLLJ8snyyfLJ7YyFUI+ATIDQAYE3SEAQv0h5CghBkLdfgC+KA93/X4AMgRAfuYP9jDN6CjdI/0jIxDkIQpCOgRCviAGIzoFQr7IPgMyBEA6BEIyCkJvOgVCMgtCyyfLJ8snyye1bzIUQv4SOCE+UM3oKD4GMgRAff4SKA7mD/4CMAV91hgYA33WEs14Kck+Qc3oKD4GMgRAfacgAj4SzXgpyQ0MCgn1MgVAxdXl3eX95ToEQP5QOBSvMgRAOgNAPDIDQP4UOAU+FDIDQK8yBkBHOgNAyyfLEMsnyxDLJ8sQyyfLEFBfyyfLEMsnyxCDX3iKVzoEQINfMAEUOvtFDw8PD0fm8INfMAZ45g88GAN45g+CV8sn5gwhAMCFb3565gHGgGdrOgVAdyEEQDT94d3h4dHB8cn1yz/LP8s/yz/Nhynx5g/2MP46OALGB8PoKAYADgjbBP7/KBBXPmTN5SnbBLogBS9fze4pBggOENsF/v8oEFc+ZM3lKdsFuiAFL1/N7ikGEA4Y2wbmA/4DyFc+ZM3lKdsG5gO6wC/mA1/N7inJ9T0g/fE9IPjJyzs4BgR4uSD3yfXF5XgyIkIhoEWFb36nICrNOioGJs1XKv6AMAv+IDgHxoDN6CgYBCEEQDQQ6M0gKDoiQiGgRYVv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QjILQD4GzW8w/gIoC68yUkI6OUIyUULJOjpCMlFCOjlCMlJCyTpSQjI5QjpRQjI6Qq8yVkI+As1vMCFCQgYFftaAzegoIxD3PjDN6CgjIQRANMmvMhBAOiJCb8snhSEARYVvfjITQCN+MhRAI34yFUA6EED+HigizXE1OlFCIRNAhncjOlJCjnc6FUDOADIVQDoQQDwyEEAY2joiQm/LJ4UhAEWFbzoTQHcjOhRAdyM6FUB3yc2pNd0qAUDdfgAyI0IyFkDdfgEyJEIyF0DdfgIyJUIyGEDdfgMyJkIyGUDdfgQyAEPN0y7NrS/J9cXV5ToiQssnISUthW8wASROI0Y6EED+JjgCPiZfJgBvyyXLFMslyxTLJcsUe4VvMAEkCXwyAkB9MgFA4dHB8cmvMhBAzak1rzIRQAZI3SoBQCoBQD4OhW8wASQkft13AN0jIxD3IQ4Br913AN0jK3y1IPUhgEY6IkKFbzYIyf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==", ROM_A = "AAAICAgICAgUIkGAAAAAAKoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACqAAAAAAAAVIKCglQAEBCqAAAAAAAAAKoiJlKKAICAqgAAAAAAAAAoqlSCVACqEBAAAAAAqAAAqhAQKESCEBCqAAAAACoAAAAAAACqAAAAAAAAAACqAACCqoKqAKqIgKoAAAAAAAAAKKoQECiCEBCqAAAAAAAAAKoCAgCqqoKCqgAAAAAAAACqgqqCqgCqgqoAAAAAAAAAio6qjqoAgICqAAAAAAAAAKoOChaiVIKCVAAAAAAAAADqqqq6qqqq6gIAAAAAAAAAgICAqgCqJCQkAAAAAAAAACIiKlKKAICAqgAAAAAAAADqiu6K6gCqAgIAAAAAAAAAACgoACgoAAAAAAAAAAAAAAAAAAAoKAAAAAAAAAAAAAAAAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAAAAKCAgICAgICAgICAgICAgICggICAgICAgICAgIAAAAAKgAAAAAAAAAAAAAAAgICAioAAAAAAAAAAAAAAAAAAAAqgAAAAAAAAAAAAAACAgICKoAAAAAAAAAAAAAAAAAAACoCAgICAgICAgICAgICAgIqAgICAgICAgICAgIAAAAAKoICAgICAgICAgICAgICAiqCAgICAgICAgICAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIiIiJSioqKigAAAAAAAACqIiNSigCqAgIAAAAAAAAAqhCqEKpUgoJUAAAAAAAAAKoCqoCqACQkqgAAAAAAAACqCgkSogCAgKoAAAAAAAAAEBAoggCqEBAQAAAAAAAAAKoqOio6KipKigAAAAAAAAAiIiJTigKAgKoAAAAAAAAAqgqqioqqiqoKAAAAAAAAAFKKioqKioqKUgAAAAAAAAAAAAAAKCgIEAAAAAAAAAAAioquiqoAgICqAAAAAAAAACiqVIKCVBAQqgAAAAAAAACqqoCqqqqqgKoAAAAAAAAAKESKkqJEKAAAAAAAAAAAABBQEBAQEFQAAAAAAAAAAABUgoIUIECqAAAAAAAAAAAAqgQIFAKCVAAAAAAAAAAAABQkRISqBAQAAAAAAAAAAACqgKgCAoJUAAAAAAAAAAAAKECAVIKCVAAAAAAAAAAAAKoCBAgQICAAAAAAAAAAAABUgoJUgoJUAAAAAAAAAAAAVIKCVAIEKAAAAAAAAAAAAAAoKAAoKAAAAAAAAAAAAACqDqqGqgCqAgIAAAAAAAAAUqoCUouKiopSAAAAAAAAAFSCgoJUACgoqgAAAAAAAAAQKCgoKCgQABAAAAAAAAAAUqpSi4pSgqqqAAAAAAAAACiqEKoQqlSCVAAAAAAAAAAQKESCqoKCAAAAAAAAAAAAqioqOioqKkqKAAAAAAAAAFKKilICqoKCqgAAAAAAAABSi4pSAKqCgqoAAAAAAAAAgoKqgqoAEBCqAAAAAAAAAKqqgKoQqlSCVAAAAAAAAACqqoCqAKqqAgIAAAAAAAAAqgoKrhIiQoICAAAAAAAAAAKqUlJSUlKqAgAAAAAAAAAiIiJSioqqAgIAAAAAAAAAqoKDgqoCqoKqAAAAAAAAAKqqqu6qqqrqCgAAAAAAAACCRKqSgoKCAAAAAAAAAAAAqoqKjoqKiqoKAAAAAAAAREQoEBAQEBAQEAAAAAAAAACohISogICAAAAAAAAAAAAAAAAAADhEeEQ4AAAAAAAAAAAAAAA8QDgEeAAAAAAAAAAAAILCopKKhoIAAAAAAAAAAAAAABwiIiIcAAAAAAAAAEpKSkpOqqqqqgAAAAAAAACqIiJSigCAgKoAAAAAAAAASqpKrqpKVIJUAAAAAAAAAKoiKlKKVIKCVAAAAAAAAACqIiIiIiJSigIAAAAAAAAAAAAqICAqAgJVAAAAAAAAAAAAqAAAqAAAVAAAAAAAAAAKECAgEAoAAAAAAAAAAAAAoBAICBCgAAAAAAAAAAAAAAAAChEgICAgICAAAAAAAAAAEBAQkJCQkJSQAAAAAAAAICAgEQoAAAAAAAAAAAAAAJCQkBAQEAAAAAAAAAAAAAAAACoAACoAAAEqAAAAAAAAAAiIiIioiIgICAAAAAAAAAAqICAgKgAAAAAAAAAAAAAAqAgICKgAAAAAAAAAAAAAAAAAqoCAgICAgAAAAAAAAAAEBISEhISEhIQAAAAAAACAgICAqgAAAAAAAAAAAAAAhISEhIQEBAAAAAAAAAAAAAAAKiAgKiAgIiAAAAAAAAAACIgICIgICKgIAAAAAAAAICAqAAAAAAAAAAAAAAAAAAgIiAgICAAAAAAAAAAAAAAAACogICAgICoAAAAAAAAAABCQEBAUEBCQEAAAAAAAAAoQICAQCgAAAAAAAAAAAACgEAgIEKAAAAAAAAAAAAAAAAAqAAAAAAAAqgAAAAAAAAAAqAgICAgIAKoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgICAgICAAAAAAAAAAAAAAAAAKgQEChEgQAAAAAAAAAAAEJAQEBAUkFAQAAAAAAAAAAAqICAqICAqAAAAAAAAAAAAqAAAoAAAqAAAAAAAAAAAAAQEBAQEBAQKAAAAAAAAAAgICAgICAgICAAAAAAAABEgQIAAAAAAAAAAAAAAAAAIiEgoCAgAAAAAAAAAAAAAAAACAgICAgIFCAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAQIEAAAKoAAAAAAAAAAAAAQCAQAACoAAAAAAAAAAAAAAAAqoCAqoCFgKoAAAAAAAAASEhISEhISEhIAAAAAAAAAKqAgICqAAAAAAAAAAAAAACoCAgIqAAAAAAAAAAAAACqEBAQEBAQAAAAAAAAAAAAqoCAqICAqgAAAAAAAAAAAICAgICAgKoAAAAAAAAAAAAAAACqAAAAAAAAAAAAAAAAioqKio6KiqoKAAAAAAAAAKoKCqqCgoKqAgAAAAAAAAAQEBAoRIKCAKoAAAAAAAAAUoqKUgKqIiIiAAAAAAAAAFKqIiIiIlKKAgAAAAAAAACqgoKCqgAQEKoAAAAAAAAAAFRAQEBAQFQAAAAAAAAAAAAQEChEREREAAAAAAAAAAAAVAQEVAQIUAAAAAAAAAAAAFRAQFRAQFQAAAAAAAAAAKqAqhCqAFSCVAAAAAAAAACqCgsSogCqAgIAAAAAAAAAAAAAKiAgICAgIAAAAAAAAAAAJKQkJCQkPCQAAAAAAAAgICAgKgAAAAAAAAAAAAAAJCQkJKQkAAAAAAAAAAAAAAAACqoAKkBAQCoAAAAAAAAAAAioCIhISkiIAAAAAAAAACAgKiAqAAAAAAAAAAAAAAgICKgIqAAAAAAAAAAAAAAAAKoCAgICAgIEAAAAAAAAAABISEjISEjISAAAAAAAAAgQIECAAAAAAAAAAAAAAABISEhISAgAAAAAAAAAAAAAAAAKqgICBagCAgAAAAAAAAAAgFQAAACoAAAAAAAAAACqAFWAgFUAAAAAAAAAAAAAqABQCAhQAAAAAAAAAAAAAAAAKkCAgICAKgAAAAAAAAAAAKAQCAgIEKAAAAAAAAAACAgICAiqAAAAAAAAAAAAAICAgICAqAAAAAAAAAAAAAAAAKoAAAAAAKoAAAAAAAAAAACoCAgICACqAAAAAAAAAACqgICAqgAAAAAAAAAAAAAAqAgICKgAAAAAAAAAAAAAAABVAgICBQgQIAAAAAAAAAAAUAAAAACAQCAAAAAAAADHu3VtXbvH////////////98f39/f3wf///////////8O9/ePfv4H///////////+B+/fj/b3D////////////+/Pr24H7+////////////4G/g/39vcP////////////h37+Dvb3D////////////gf379+/f3////////////8O9vcO9vcP////////////Dvb3B/fuH/////////////+fn/+fn/////////////wAAAAAAAACoAKgAAAAAAAACAgICAgIAAAAAAAAAAAAAQEBAQEBAAAAAAAAAAAAAAAAAqgICAgIECFAAAAAAAAAAICAgICggICAgAAAAAAAAAKoAAAAAAAAAAAAAAAAA/+fbvb2Bvb3///////////8AAKqAgICAgKoAAAAAAAAAAACoCAgICAioAAAAAAAAAAACAgICqgAAAAAAAAAAAKoAAAAAAKgAAAAAAAAAAACqUoqKUgCCqoKqAAAAAAAAAIKCqgCqqqqAqgAAAAAAAAAAEBAQEFAQEBAQAAAAAAD/AAAqIiIiIiIiIgAAAAAAAAACAgICKgAAAAAAAAAAAAAAAAAAAKgAAAAAAAAAAAAAAACqEBAQKESCAAAAAAAAAHA5VW19fX3///////////8qQICAQCoAAAAAAAAAAAAAoBAICBCgAAAAAAAAAAAAAIO9vYO/v7////////////8AEhISEhISshISAAAAAAAAIiIiIioAAAAAAAAAAAAAABISEhISEgAAAAAAAAAAAAAAAICAgICAqgCqAAAAAAAAAKAgICAgAAAAAAAAAAAAABAQEBAQEAAAAAAAAAAAAAAiIiIiKgAAAAAAAAAAAAAADwAAAAAAAAAA/wAAAAAA/6gICAgQIAAAAKoAAAAAAKqqACoBAQIEKQFVAAAAAAAAqgCoAACAQCgAVAAAAAAAAFUVICAgFQAAAKoAAAAAAKpUUAgICFAAAACqAAAAAACqqgAqAAAqICAgKgAAAAAAAKoAqAgIqAAAAKgAAAAAAAAACAgICCoAAACqAKqqqqqqAEBAQECoAAAAqqqqqqqqqgAAAAQECAgQFCQAAAAAAAAiQkGBgAAAAAAAAAAAAAAAgABAQEBVAAAAAAAAAAAAACAAAAAAVAAAAAAAAAAAAAAAAAQEBAoRICAgAAAAAAAAAAgICAgIKIiIiAAAAAAAACAAICAgKgAAAAAAAAAAAACICAAAAKgAAAAAAAAAAAAAAABUQEBUQEBUAAAAAAAAAABISEhISGhISEgAAAAAAAAAKgAAAAAAAAAAAAAAAAAAAKgICAgIAAAAAAAAAAAAAAAABwgIAAAAAQIAAAAAAAAAAMAgICBAgAAAAAAAAAAABAQEAAQEAAAAAAAAAAAAAAAACBgoCAgICAgAAAAAAAAICAgIPgAAAAAAAAAAAAAAAAA8QkICAgQIEAAAAAAAACBAQEBAfgAAAAAAAAAAAAAAADxCQgICPAICAAAAAAAAAgICQkI8AAAAAAAAAAAAAAAABAgQJEREREQAAAAAAAB+BAQEBAQAAAAAAAAAAAAAAAB+QEBAfEICAgAAAAAAAAICAkJCPAAAAAAAAAAAAAAAAAMDAwMAAAAAAAAAAAAACAgQIECAAAAAAAAAAAAAABAgQEBAQEAgEAAAAAAAAAAIBAICAgICBAgAAAAAAAAAUopSqiJKgoCqAAAAAAAAAAAACAgICAgIFCJCgAAAAAAAACgoKCgoqCgoKCgoKAAAAAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH//AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH//AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH//AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH//AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH//AAB/fwAAf38AAH9/AAB//wAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf/8AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38AAH9/AAB/fwAAf38=";
+// Z80 CPU core (documented instructions + common undocumented ones: IXH/IXL, SLL, DDCB copies).
+// Usage: const cpu = new Z80({read(a), write(a, v), input(port), output(port, v)}); cycles = cpu.step();
+(function (root) {
+  "use strict";
+  const FC = 1, FN = 2, FPV = 4, F3 = 8, FH = 16, F5 = 32, FZ = 64, FS = 128;
+  const SZ = new Uint8Array(256), SZP = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    const s = (i & 0xa8) | (i ? 0 : FZ);
+    let p = i; p ^= p >> 4; p ^= p >> 2; p ^= p >> 1;
+    SZ[i] = s; SZP[i] = s | (p & 1 ? 0 : FPV);
+  }
+  // base T-states of unprefixed opcodes (conditional ops: not-taken value)
+  const CYC = new Uint8Array(256);
+  const X0 = [4,10,7,6,4,4,7,4, 4,11,7,6,4,4,7,4, 8,10,7,6,4,4,7,4, 12,11,7,6,4,4,7,4,
+              7,10,16,6,4,4,7,4, 7,11,16,6,4,4,7,4, 7,10,13,6,11,11,10,4, 7,11,13,6,4,4,7,4];
+  const X3 = [5,10,10,10,10,11,7,11, 5,10,10,0,10,17,7,11, 5,10,10,11,10,11,7,11, 5,4,10,11,10,0,7,11,
+              5,10,10,19,10,11,7,11, 5,4,10,4,10,0,7,11, 5,10,10,4,10,11,7,11, 5,6,10,4,10,0,7,11];
+  for (let o = 0; o < 64; o++) { CYC[o] = X0[o]; CYC[192 + o] = X3[o]; }
+  for (let o = 64; o < 192; o++) CYC[o] = ((o & 7) === 6 || (o >= 0x70 && o < 0x78)) ? 7 : 4;
+  CYC[0x76] = 4;
+
+  class Z80 {
+    constructor(bus) {
+      this.bus = bus;
+      this.reset();
+    }
+    reset() {
+      this.a = 0xff; this.f = 0xff; this.b = this.c = this.d = this.e = this.h = this.l = 0;
+      this.a_ = this.f_ = this.b_ = this.c_ = this.d_ = this.e_ = this.h_ = this.l_ = 0;
+      this.ix = this.iy = 0xffff; this.sp = 0xffff; this.pc = 0;
+      this.i = 0; this.r = 0; this.iff1 = this.iff2 = 0; this.im = 0; this.halted = false;
+      this.cycles = 0;
+    }
+    // ---- memory helpers
+    rd(a) { return this.bus.read(a & 0xffff); }
+    wr(a, v) { this.bus.write(a & 0xffff, v & 0xff); }
+    fetch() { const v = this.rd(this.pc); this.pc = (this.pc + 1) & 0xffff; return v; }
+    fetch16() { const lo = this.fetch(); return lo | (this.fetch() << 8); }
+    rd16(a) { return this.rd(a) | (this.rd(a + 1) << 8); }
+    wr16(a, v) { this.wr(a, v); this.wr(a + 1, v >> 8); }
+    push(v) { this.sp = (this.sp - 1) & 0xffff; this.wr(this.sp, v >> 8); this.sp = (this.sp - 1) & 0xffff; this.wr(this.sp, v); }
+    pop() { const v = this.rd16(this.sp); this.sp = (this.sp + 2) & 0xffff; return v; }
+    // ---- register pairs
+    get bc() { return (this.b << 8) | this.c; } set bc(v) { this.b = (v >> 8) & 255; this.c = v & 255; }
+    get de() { return (this.d << 8) | this.e; } set de(v) { this.d = (v >> 8) & 255; this.e = v & 255; }
+    get hl() { return (this.h << 8) | this.l; } set hl(v) { this.h = (v >> 8) & 255; this.l = v & 255; }
+    get af() { return (this.a << 8) | this.f; } set af(v) { this.a = (v >> 8) & 255; this.f = v & 255; }
+    // index-aware HL (idx: 0 = HL, 1 = IX, 2 = IY)
+    getXY() { return this.idx === 0 ? this.hl : this.idx === 1 ? this.ix : this.iy; }
+    setXY(v) { v &= 0xffff; if (this.idx === 0) this.hl = v; else if (this.idx === 1) this.ix = v; else this.iy = v; }
+    getRP(p) { return p === 0 ? this.bc : p === 1 ? this.de : p === 2 ? this.getXY() : this.sp; }
+    setRP(p, v) { v &= 0xffff; if (p === 0) this.bc = v; else if (p === 1) this.de = v; else if (p === 2) this.setXY(v); else this.sp = v; }
+    getRP2(p) { return p === 3 ? this.af : this.getRP(p); }
+    setRP2(p, v) { if (p === 3) this.af = v & 0xffff; else this.setRP(p, v); }
+    // address of (HL) / (IX+d) - fetches displacement once
+    memAddr() {
+      if (this.idx === 0) return this.hl;
+      const d = this.fetch(); this.extra += 8;
+      return ((this.idx === 1 ? this.ix : this.iy) + (d << 24 >> 24)) & 0xffff;
+    }
+    // 8-bit register r (0 B,1 C,2 D,3 E,4 H,5 L,7 A); plain = ignore IX/IY substitution
+    getR(r, plain) {
+      switch (r) {
+        case 0: return this.b; case 1: return this.c; case 2: return this.d; case 3: return this.e;
+        case 4: return plain || this.idx === 0 ? this.h : ((this.idx === 1 ? this.ix : this.iy) >> 8);
+        case 5: return plain || this.idx === 0 ? this.l : ((this.idx === 1 ? this.ix : this.iy) & 255);
+        case 7: return this.a;
+      }
+    }
+    setR(r, v, plain) {
+      v &= 255;
+      switch (r) {
+        case 0: this.b = v; break; case 1: this.c = v; break; case 2: this.d = v; break; case 3: this.e = v; break;
+        case 4: if (plain || this.idx === 0) this.h = v; else if (this.idx === 1) this.ix = (this.ix & 255) | (v << 8); else this.iy = (this.iy & 255) | (v << 8); break;
+        case 5: if (plain || this.idx === 0) this.l = v; else if (this.idx === 1) this.ix = (this.ix & 0xff00) | v; else this.iy = (this.iy & 0xff00) | v; break;
+        case 7: this.a = v; break;
+      }
+    }
+    cond(y) {
+      const f = this.f;
+      switch (y) {
+        case 0: return !(f & FZ); case 1: return !!(f & FZ); case 2: return !(f & FC); case 3: return !!(f & FC);
+        case 4: return !(f & FPV); case 5: return !!(f & FPV); case 6: return !(f & FS); default: return !!(f & FS);
+      }
+    }
+    // ---- ALU
+    add8(v, c) {
+      const a = this.a, r = a + v + c;
+      this.f = SZ[r & 255] | ((r >> 8) & 1) | ((a ^ v ^ r) & FH) | ((((v ^ a ^ 0x80) & (v ^ r)) & 0x80) >> 5);
+      this.a = r & 255;
+    }
+    sub8(v, c, store) {
+      const a = this.a, r = a - v - c;
+      let f = SZ[r & 255] | ((r >> 8) & 1) | FN | ((a ^ v ^ r) & FH) | ((((v ^ a) & (a ^ r)) & 0x80) >> 5);
+      if (store) this.a = r & 255; else f = (f & ~0x28) | (v & 0x28);
+      this.f = f;
+    }
+    alu(y, v) {
+      switch (y) {
+        case 0: this.add8(v, 0); break;
+        case 1: this.add8(v, this.f & FC); break;
+        case 2: this.sub8(v, 0, true); break;
+        case 3: this.sub8(v, this.f & FC, true); break;
+        case 4: this.a &= v; this.f = SZP[this.a] | FH; break;
+        case 5: this.a ^= v; this.f = SZP[this.a]; break;
+        case 6: this.a |= v; this.f = SZP[this.a]; break;
+        case 7: this.sub8(v, 0, false); break;
+      }
+    }
+    inc8(v) { const r = (v + 1) & 255; this.f = (this.f & FC) | SZ[r] | (r === 0x80 ? FPV : 0) | ((r & 15) === 0 ? FH : 0); return r; }
+    dec8(v) { const r = (v - 1) & 255; this.f = (this.f & FC) | SZ[r] | FN | (v === 0x80 ? FPV : 0) | ((v & 15) === 0 ? FH : 0); return r; }
+    add16(a, b) {
+      const r = a + b;
+      this.f = (this.f & (FS | FZ | FPV)) | ((r >> 16) & 1) | (((a ^ b ^ r) >> 8) & FH) | ((r >> 8) & 0x28);
+      return r & 0xffff;
+    }
+    adc16(v) {
+      const hl = this.hl, r = hl + v + (this.f & FC);
+      this.f = ((r >> 16) & 1) | (((hl ^ v ^ r) >> 8) & FH) | ((((v ^ hl ^ 0x8000) & (v ^ r)) & 0x8000) >> 13) | ((r >> 8) & 0xa8) | ((r & 0xffff) ? 0 : FZ);
+      this.hl = r & 0xffff;
+    }
+    sbc16(v) {
+      const hl = this.hl, r = hl - v - (this.f & FC);
+      this.f = FN | ((r >> 16) & 1) | (((hl ^ v ^ r) >> 8) & FH) | ((((v ^ hl) & (hl ^ r)) & 0x8000) >> 13) | ((r >> 8) & 0xa8) | ((r & 0xffff) ? 0 : FZ);
+      this.hl = r & 0xffff;
+    }
+    rot(y, v) {
+      let c;
+      switch (y) {
+        case 0: c = v >> 7; v = ((v << 1) | c) & 255; break;
+        case 1: c = v & 1; v = (v >> 1) | (c << 7); break;
+        case 2: c = v >> 7; v = ((v << 1) | (this.f & FC)) & 255; break;
+        case 3: c = v & 1; v = (v >> 1) | ((this.f & FC) << 7); break;
+        case 4: c = v >> 7; v = (v << 1) & 255; break;
+        case 5: c = v & 1; v = (v >> 1) | (v & 0x80); break;
+        case 6: c = v >> 7; v = ((v << 1) | 1) & 255; break;
+        default: c = v & 1; v = v >> 1; break;
+      }
+      this.f = SZP[v] | c;
+      return v;
+    }
+    // ---- execution
+    step() {
+      if (this.halted) { this.cycles += 4; return 4; }
+      this.idx = 0; this.extra = 0;
+      let op = this.fetch(), t = 0;
+      this.r = (this.r & 0x80) | ((this.r + 1) & 0x7f);
+      while (op === 0xdd || op === 0xfd) {      // index prefixes
+        this.idx = op === 0xdd ? 1 : 2; t += 4;
+        op = this.fetch(); this.r = (this.r & 0x80) | ((this.r + 1) & 0x7f);
+      }
+      if (op === 0xcb) t += this.execCB();
+      else if (op === 0xed) { this.idx = 0; t += this.execED(); }
+      else t += this.execMain(op);
+      t += this.extra;
+      this.cycles += t;
+      return t;
+    }
+    execMain(op) {
+      const x = op >> 6, y = (op >> 3) & 7, z = op & 7, p = y >> 1, q = y & 1;
+      let t = CYC[op];
+      if (x === 1) {
+        if (op === 0x76) { this.halted = true; return t; }
+        if (z === 6) this.setR(y, this.rd(this.memAddr()), true);
+        else if (y === 6) this.wr(this.memAddr(), this.getR(z, true));
+        else this.setR(y, this.getR(z));
+        return t;
+      }
+      if (x === 2) { this.alu(y, z === 6 ? this.rd(this.memAddr()) : this.getR(z)); return t; }
+      if (x === 0) {
+        switch (z) {
+          case 0:
+            if (y === 0) {}
+            else if (y === 1) { let v = this.a; this.a = this.a_; this.a_ = v; v = this.f; this.f = this.f_; this.f_ = v; }
+            else if (y === 2) { const d = this.fetch(); this.b = (this.b - 1) & 255; if (this.b) { this.pc = (this.pc + (d << 24 >> 24)) & 0xffff; t += 5; } }
+            else if (y === 3) { const d = this.fetch(); this.pc = (this.pc + (d << 24 >> 24)) & 0xffff; }
+            else { const d = this.fetch(); if (this.cond(y - 4)) { this.pc = (this.pc + (d << 24 >> 24)) & 0xffff; t += 5; } }
+            break;
+          case 1:
+            if (q === 0) this.setRP(p, this.fetch16());
+            else this.setXY(this.add16(this.getXY(), this.getRP(p)));
+            break;
+          case 2:
+            if (q === 0) {
+              if (p === 0) this.wr(this.bc, this.a); else if (p === 1) this.wr(this.de, this.a);
+              else if (p === 2) this.wr16(this.fetch16(), this.getXY()); else this.wr(this.fetch16(), this.a);
+            } else {
+              if (p === 0) this.a = this.rd(this.bc); else if (p === 1) this.a = this.rd(this.de);
+              else if (p === 2) this.setXY(this.rd16(this.fetch16())); else this.a = this.rd(this.fetch16());
+            }
+            break;
+          case 3: this.setRP(p, this.getRP(p) + (q ? -1 : 1)); break;
+          case 4: case 5: {
+            const f = z === 4 ? this.inc8.bind(this) : this.dec8.bind(this);
+            if (y === 6) { const a = this.memAddr(); this.wr(a, f(this.rd(a))); }
+            else this.setR(y, f(this.getR(y)));
+            break;
+          }
+          case 6:
+            if (y === 6) { const a = this.memAddr(); this.wr(a, this.fetch()); this.extra -= this.idx ? 3 : 0; }
+            else this.setR(y, this.fetch());
+            break;
+          case 7: {
+            const a = this.a, f = this.f & (FS | FZ | FPV);
+            switch (y) {
+              case 0: this.a = ((a << 1) | (a >> 7)) & 255; this.f = f | (a >> 7) | (this.a & 0x28); break;
+              case 1: this.a = (a >> 1) | ((a & 1) << 7); this.f = f | (a & 1) | (this.a & 0x28); break;
+              case 2: this.a = ((a << 1) | (this.f & FC)) & 255; this.f = f | (a >> 7) | (this.a & 0x28); break;
+              case 3: this.a = (a >> 1) | ((this.f & FC) << 7); this.f = f | (a & 1) | (this.a & 0x28); break;
+              case 4: {
+                let c = this.f & FC, h = this.f & FH, n = this.f & FN, adj = 0, hn;
+                if (h || (a & 15) > 9) adj = 6;
+                if (c || a > 0x99) { adj |= 0x60; c = 1; }
+                if (n) { hn = h && (a & 15) < 6; this.a = (a - adj) & 255; }
+                else { hn = (a & 15) > 9; this.a = (a + adj) & 255; }
+                this.f = SZP[this.a] | (c ? FC : 0) | n | (hn ? FH : 0);
+                break;
+              }
+              case 5: this.a = a ^ 255; this.f = (this.f & (FS | FZ | FPV | FC)) | FH | FN | (this.a & 0x28); break;
+              case 6: this.f = f | FC | (a & 0x28); break;
+              case 7: this.f = f | ((this.f & FC) ? FH : FC) | (a & 0x28); break;
+            }
+            break;
+          }
+        }
+        return t;
+      }
+      // x === 3
+      switch (z) {
+        case 0: if (this.cond(y)) { this.pc = this.pop(); t += 6; } break;
+        case 1:
+          if (q === 0) this.setRP2(p, this.pop());
+          else if (p === 0) this.pc = this.pop();
+          else if (p === 1) {
+            let v;
+            v = this.b; this.b = this.b_; this.b_ = v; v = this.c; this.c = this.c_; this.c_ = v;
+            v = this.d; this.d = this.d_; this.d_ = v; v = this.e; this.e = this.e_; this.e_ = v;
+            v = this.h; this.h = this.h_; this.h_ = v; v = this.l; this.l = this.l_; this.l_ = v;
+          } else if (p === 2) this.pc = this.getXY();
+          else this.sp = this.getXY();
+          break;
+        case 2: { const a = this.fetch16(); if (this.cond(y)) this.pc = a; break; }
+        case 3:
+          switch (y) {
+            case 0: this.pc = this.fetch16(); break;
+            case 2: { const n = this.fetch(); this.bus.output((this.a << 8) | n, this.a); break; }
+            case 3: { const n = this.fetch(); this.a = this.bus.input((this.a << 8) | n) & 255; break; }
+            case 4: { const v = this.rd16(this.sp); this.wr16(this.sp, this.getXY()); this.setXY(v); break; }
+            case 5: { const v = this.de; this.de = this.hl; this.hl = v; break; }
+            case 6: this.iff1 = this.iff2 = 0; break;
+            case 7: this.iff1 = this.iff2 = 1; break;
+          }
+          break;
+        case 4: { const a = this.fetch16(); if (this.cond(y)) { this.push(this.pc); this.pc = a; t += 7; } break; }
+        case 5:
+          if (q === 0) this.push(this.getRP2(p));
+          else { const a = this.fetch16(); this.push(this.pc); this.pc = a; }
+          break;
+        case 6: this.alu(y, this.fetch()); break;
+        case 7: this.push(this.pc); this.pc = y * 8; break;
+      }
+      return t;
+    }
+    execCB() {
+      let addr, op, t;
+      if (this.idx) {               // DD CB d op
+        const d = this.fetch(); op = this.fetch();
+        addr = ((this.idx === 1 ? this.ix : this.iy) + (d << 24 >> 24)) & 0xffff;
+        t = ((op >> 6) === 1) ? 16 : 19;
+      } else {
+        op = this.fetch(); this.r = (this.r & 0x80) | ((this.r + 1) & 0x7f);
+        addr = this.hl;
+        t = (op & 7) === 6 ? (((op >> 6) === 1) ? 12 : 15) : 8;
+      }
+      const x = op >> 6, y = (op >> 3) & 7, z = op & 7;
+      const useMem = this.idx || z === 6;
+      const v = useMem ? this.rd(addr) : this.getR(z, true);
+      let r;
+      if (x === 0) r = this.rot(y, v);
+      else if (x === 1) {
+        const m = v & (1 << y);
+        this.f = (this.f & FC) | FH | (m ? (m & FS) : (FZ | FPV)) | (v & 0x28);
+        return t;
+      } else if (x === 2) r = v & ~(1 << y);
+      else r = v | (1 << y);
+      if (useMem) { this.wr(addr, r); if (this.idx && z !== 6) this.setR(z, r, true); }
+      else this.setR(z, r, true);
+      return t;
+    }
+    execED() {
+      const op = this.fetch(); this.r = (this.r & 0x80) | ((this.r + 1) & 0x7f);
+      const x = op >> 6, y = (op >> 3) & 7, z = op & 7, p = y >> 1, q = y & 1;
+      if (x === 1) {
+        switch (z) {
+          case 0: { const v = this.bus.input(this.bc) & 255; if (y !== 6) this.setR(y, v); this.f = (this.f & FC) | SZP[v]; return 12; }
+          case 1: this.bus.output(this.bc, y === 6 ? 0 : this.getR(y)); return 12;
+          case 2: if (q === 0) this.sbc16(this.getRP(p)); else this.adc16(this.getRP(p)); return 15;
+          case 3: { const a = this.fetch16(); if (q === 0) this.wr16(a, this.getRP(p)); else this.setRP(p, this.rd16(a)); return 20; }
+          case 4: { const v = this.a; this.a = 0; this.sub8(v, 0, true); return 8; }
+          case 5: this.pc = this.pop(); this.iff1 = this.iff2; return 14;
+          case 6: this.im = [0, 0, 1, 2][y & 3]; return 8;
+          case 7:
+            switch (y) {
+              case 0: this.i = this.a; return 9;
+              case 1: this.r = this.a; return 9;
+              case 2: this.a = this.i; this.f = (this.f & FC) | SZ[this.a] | (this.iff2 ? FPV : 0); return 9;
+              case 3: this.a = this.r; this.f = (this.f & FC) | SZ[this.a] | (this.iff2 ? FPV : 0); return 9;
+              case 4: { const m = this.rd(this.hl); this.wr(this.hl, (this.a << 4) | (m >> 4)); this.a = (this.a & 0xf0) | (m & 15); this.f = (this.f & FC) | SZP[this.a]; return 18; }
+              case 5: { const m = this.rd(this.hl); this.wr(this.hl, (m << 4) | (this.a & 15)); this.a = (this.a & 0xf0) | (m >> 4); this.f = (this.f & FC) | SZP[this.a]; return 18; }
+              default: return 8;
+            }
+        }
+      }
+      if (x === 2 && y >= 4 && z <= 3) {
+        const dir = (y & 1) ? -1 : 1, rep = y >= 6;
+        let t = 16;
+        if (z === 0) {            // LDI/LDD/LDIR/LDDR
+          const v = this.rd(this.hl); this.wr(this.de, v);
+          this.hl = this.hl + dir; this.de = this.de + dir; this.bc = this.bc - 1;
+          const n = v + this.a;
+          this.f = (this.f & (FS | FZ | FC)) | (this.bc ? FPV : 0) | (n & F3) | ((n & 2) << 4);
+          if (rep && this.bc) { this.pc = (this.pc - 2) & 0xffff; t += 5; }
+        } else if (z === 1) {     // CPI/CPD/CPIR/CPDR
+          const v = this.rd(this.hl), r = (this.a - v) & 255, h = (this.a ^ v ^ r) & FH;
+          this.hl = this.hl + dir; this.bc = this.bc - 1;
+          const n = r - (h ? 1 : 0);
+          this.f = (this.f & FC) | (SZ[r] & ~0x28) | h | FN | (this.bc ? FPV : 0) | (n & F3) | ((n & 2) << 4);
+          if (rep && this.bc && r) { this.pc = (this.pc - 2) & 0xffff; t += 5; }
+        } else if (z === 2) {     // INI/IND/INIR/INDR
+          const v = this.bus.input(this.bc) & 255; this.wr(this.hl, v);
+          this.hl = this.hl + dir; this.b = (this.b - 1) & 255;
+          this.f = SZ[this.b] | FN | (this.f & FC);
+          if (rep && this.b) { this.pc = (this.pc - 2) & 0xffff; t += 5; }
+        } else {                  // OUTI/OUTD/OTIR/OTDR
+          const v = this.rd(this.hl); this.b = (this.b - 1) & 255; this.bus.output(this.bc, v);
+          this.hl = this.hl + dir;
+          this.f = SZ[this.b] | FN | (this.f & FC);
+          if (rep && this.b) { this.pc = (this.pc - 2) & 0xffff; t += 5; }
+        }
+        return t;
+      }
+      return 8;                   // ED NOPs
+    }
+  }
+  if (typeof module !== "undefined" && module.exports) module.exports = Z80; else root.Z80 = Z80;
+})(this);
+
+// SEMI AUTOCOM billiards system main board (Z80 + MC6845 + RP5C01), as worked out in docs/io_map.md.
+//
+// Memory (IC6 74LS139, A15/A14):
+//   0000-3FFF ROM-B 27128          4000-7FFF work RAM 8K (6000 = mirror), battery backed
+//   8000-BFFF video RAM window: 8000-81FF (A8 = window bit), bank (VRAM A9-A10) chosen by reading C000/C004/C008/C00C
+//   C000 write: MC6845 address reg, C001 write: data reg     D000-D00F: RP5C01 (4-bit)
+//   E000 read: toggle the speaker                              F000 write: keypad row latch (low 4 bits)
+// I/O (IC7 74LS138, A0-A2 + /IORQ only):
+//   00 keypad columns (bit0-3, 0 = pressed)   01-03 table switches (0 = on)   04-06 call buttons (0 = pressed)
+(function (root) {
+  "use strict";
+  const Z80 = typeof module !== "undefined" && module.exports ? require("./z80.js") : root.Z80;
+
+  // keypad matrix: F000 row (bit = 0 selects) x port 00 bit
+  const KEYMAP = [["7", "4", "1", "B"], ["8", "5", "2", "0"], ["9", "6", "3", "E"], ["F", "G", null, null]];
+
+  class RP5C01 {
+    constructor() {
+      this.mode = 0; this.h24 = 1; this.leap = 0;
+      this.alarm = new Uint8Array(13); this.ram = new Uint8Array(26);
+      this.d = new Uint8Array(13);          // s1 s10 m1 m10 h1 h10 wd D1 D10 M1 M10 Y1 Y10
+      this.fromDate(new Date());
+      this.last = Date.now();
+    }
+    fromDate(t) {
+      const v = [t.getSeconds(), t.getMinutes(), t.getHours()], d = this.d;
+      for (let i = 0; i < 3; i++) { d[i * 2] = v[i] % 10; d[i * 2 + 1] = (v[i] / 10) | 0; }
+      d[6] = t.getDay();
+      const dm = [t.getDate(), t.getMonth() + 1, t.getFullYear() % 100];
+      for (let i = 0; i < 3; i++) { d[7 + i * 2] = dm[i] % 10; d[8 + i * 2] = (dm[i] / 10) | 0; }
+    }
+    toDate() {
+      const d = this.d, s = d[1] * 10 + d[0], m = d[3] * 10 + d[2], h = d[5] * 10 + d[4];
+      const D = d[8] * 10 + d[7], M = d[10] * 10 + d[9], Y = 2000 + d[12] * 10 + d[11];
+      if (s > 59 || m > 59 || h > 23 || D < 1 || D > 31 || M < 1 || M > 12) return null;
+      return new Date(Y, M - 1, D, h, m, s);
+    }
+    addSeconds(n) { const t = this.toDate(); if (t) this.fromDate(new Date(t.getTime() + n * 1000)); }
+    tick() {
+      const el = Math.floor((Date.now() - this.last) / 1000);
+      if (el > 0) { this.last += el * 1000; this.addSeconds(el); }
+    }
+    read(r) {
+      if (r === 13) return 0xf0 | this.mode;
+      if (r > 13) return 0xff;
+      const bank = this.mode & 3;
+      if (bank === 0) { this.tick(); return 0xf0 | this.d[r]; }
+      if (bank === 1) return 0xf0 | (r === 10 ? this.h24 : r === 11 ? this.leap : this.alarm[r]);
+      return 0xf0 | this.ram[(bank - 2) * 13 + r];
+    }
+    write(r, v) {
+      v &= 15;
+      if (r === 13) { this.mode = v; return; }
+      if (r > 13) return;                   // test / reset registers
+      const bank = this.mode & 3;
+      if (bank === 0) { this.tick(); this.d[r] = v; }
+      else if (bank === 1) { if (r === 10) this.h24 = v & 1; else if (r === 11) this.leap = v & 3; else this.alarm[r] = v; }
+      else this.ram[(bank - 2) * 13 + r] = v;
+    }
+  }
+
+  class Board {
+    constructor(romB, romA) {
+      this.rom = new Uint8Array(16384); this.rom.set(romB.subarray(0, 16384));
+      this.font = romA;
+      this.ram = new Uint8Array(8192);
+      this.vram = new Uint8Array(2048);
+      this.crtc = new Uint8Array(18); this.crtcAddr = 0;
+      this.bank = 0;
+      this.kbdRow = 0x0f;
+      this.keys = new Set();
+      this.switches = new Uint8Array(18);   // 1 = table switch on
+      this.buttons = new Uint8Array(18);    // 1 = call button held
+      this.rtc = new RP5C01();
+      this.toggles = [];                    // CPU cycle of each speaker toggle
+      this.dirty = true;
+      this.clock = 17430000 / 4;            // 17.430 MHz crystal / 4 (estimate)
+      this.cpu = new Z80(this);
+    }
+    reset() { this.cpu.reset(); this.kbdRow = 0x0f; this.dirty = true; }
+    read(a) {
+      switch (a >> 14) {
+        case 0: return this.rom[a];
+        case 1: return this.ram[a & 0x1fff];
+        case 2: return this.vram[(this.bank << 9) | (a & 0x1ff)];
+        default:
+          switch ((a >> 12) & 3) {
+            case 0: this.bank = (a >> 2) & 3; return 0xff;
+            case 1: return this.rtc.read(a & 15);
+            case 2: this.toggles.push(this.cpu.cycles); return 0xff;
+            default: return 0xff;
+          }
+      }
+    }
+    write(a, v) {
+      switch (a >> 14) {
+        case 0: return;
+        case 1: this.ram[a & 0x1fff] = v; return;
+        case 2: this.vram[(this.bank << 9) | (a & 0x1ff)] = v; this.dirty = true; return;
+        default:
+          switch ((a >> 12) & 3) {
+            case 0: if (a & 1) { if (this.crtcAddr < 18) this.crtc[this.crtcAddr] = v; this.dirty = true; } else this.crtcAddr = v & 31; return;
+            case 1: this.rtc.write(a & 15, v); return;
+            case 3: this.kbdRow = v & 15; return;
+          }
+      }
+    }
+    input(port) {
+      const p = port & 7;
+      if (p === 0) {
+        let cols = 0x0f;
+        for (let r = 0; r < 4; r++) {
+          if (this.kbdRow & (1 << r)) continue;
+          for (let c = 0; c < 4; c++) if (KEYMAP[r][c] && this.keys.has(KEYMAP[r][c])) cols &= ~(1 << c);
+        }
+        return 0xf0 | cols;
+      }
+      if (p === 7) return 0xff;
+      const src = p <= 3 ? this.switches : this.buttons, base = ((p - 1) % 3) * 8;
+      let v = 0xff;
+      for (let b = 0; b < 8; b++) if (base + b < 18 && src[base + b]) v &= ~(1 << b);
+      return v;
+    }
+    output() {}                             // the ROM has no OUT instruction
+    run(cycles) {
+      const end = this.cpu.cycles + cycles, cpu = this.cpu;
+      while (cpu.cycles < end) cpu.step();
+    }
+    // text of the visible screen (for tests): rows of character codes
+    screenCodes() {
+      const c = this.crtc, cols = c[1], rows = c[6], start = (c[12] << 8) | c[13], out = [];
+      for (let r = 0; r < rows; r++) {
+        const row = [];
+        for (let x = 0; x < cols; x++) row.push(this.vram[(start + r * cols + x) & 0x7ff]);
+        out.push(row);
+      }
+      return out;
+    }
+  }
+  Board.KEYMAP = KEYMAP;
+  if (typeof module !== "undefined" && module.exports) module.exports = Board; else root.Board = Board;
+})(this);
+
+// Browser front end: CRT canvas, keypad, 18 table switches, call buttons, speaker, battery RAM.
+(function () {
+  "use strict";
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const board = new Board(b64(ROM_B), b64(ROM_A));
+  const RAM_KEY = "semiautocom-ram";
+  try { const s = localStorage.getItem(RAM_KEY); if (s) board.ram.set(b64(s)); } catch (e) {}
+  const saveRam = () => { try { localStorage.setItem(RAM_KEY, btoa(String.fromCharCode(...board.ram))); } catch (e) {} };
+
+  // ---------- screen (same look as tools/crt.py: dots as stored, 4:3, pale yellow on grey-green)
+  const SX = 2, LINES = 210, W = 640 * SX, H = 960;
+  const cv = document.getElementById("crt"), ctx = cv.getContext("2d");
+  cv.width = W; cv.height = H;
+  const glow = document.createElement("canvas"); glow.width = W; glow.height = H;
+  const gctx = glow.getContext("2d");
+  const img = ctx.createImageData(W, H), px = new Uint32Array(img.data.buffer);
+  const rgb = (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r;
+  const BG = rgb(34, 40, 38), FG = rgb(246, 246, 226), GAP = rgb(211, 208, 172);
+  const y0 = [], y1 = [];
+  for (let s = 0; s <= LINES; s++) y0.push(Math.round(s * H / LINES));
+  for (let s = 0; s < LINES; s++) y1.push(y0[s + 1]);
+  let fields = 0, lastBlink = -1;
+
+  function render() {
+    const c = board.crtc, cols = c[1] || 80, rows = c[6] || 21, rl = (c[9] & 31) + 1;
+    const start = (c[12] << 8) | c[13], curs = ((c[14] << 8) | c[15]) & 0x7ff;
+    const cs = c[10] & 31, ce = c[11] & 31, bm = (c[10] >> 5) & 3;
+    const blinkOn = bm === 0 ? true : bm === 1 ? false : ((fields >> (bm === 2 ? 3 : 4)) & 1) === 0;
+    px.fill(BG);
+    const font = board.font, vram = board.vram;
+    for (let r = 0; r < rows; r++) {
+      for (let ln = 0; ln < rl; ln++) {
+        const sl = r * rl + ln;
+        if (sl >= LINES) break;
+        const ya = y0[sl], yb = y1[sl];
+        for (let x = 0; x < cols && x < 80; x++) {
+          const ma = (start + r * cols + x) & 0x7ff;
+          let bits = ln < 16 ? font[vram[ma] * 16 + ln] : 0;
+          if (ma === curs && blinkOn && ln >= cs && ln <= ce) bits = 0xff;
+          if (!bits) continue;
+          for (let d = 0; d < 8; d++) {
+            if (!(bits & (0x80 >> d))) continue;
+            const xo = (x * 8 + d) * SX;
+            for (let yy = ya; yy < yb; yy++) {
+              const col = yy === yb - 1 ? GAP : FG, o = yy * W + xo;
+              for (let k = 0; k < SX; k++) px[o + k] = col;
+            }
+          }
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // faint glow, like the phosphor in the photo
+    gctx.clearRect(0, 0, W, H); gctx.filter = "blur(2px)"; gctx.drawImage(cv, 0, 0);
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.22; ctx.drawImage(glow, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+  }
+
+  // ---------- speaker: E000 reads toggle a square wave
+  let audio = null, nextT = 0, level = 0;
+  const soundBox = document.getElementById("sound");
+  function ensureAudio() {
+    if (!audio && soundBox.checked) { try { audio = new AudioContext(); } catch (e) {} }
+    if (audio && audio.state === "suspended") audio.resume();
+  }
+  function playToggles(t0, t1) {
+    const tg = board.toggles; board.toggles = [];
+    if (!audio || !soundBox.checked || !tg.length) return;
+    const sr = audio.sampleRate, dur = (t1 - t0) / board.clock, n = Math.max(1, Math.ceil(dur * sr));
+    const buf = audio.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    let i = 0, lv = level;
+    for (const t of tg) {
+      const e = Math.min(n, Math.floor((t - t0) / board.clock * sr));
+      for (; i < e; i++) d[i] = lv ? 0.12 : -0.12;
+      lv ^= 1;
+    }
+    const last = tg[tg.length - 1];
+    for (; i < n; i++) d[i] = (t1 - last) / board.clock < 0.01 ? (lv ? 0.12 : -0.12) : 0;
+    level = lv;
+    const src = audio.createBufferSource(); src.buffer = buf; src.connect(audio.destination);
+    nextT = Math.max(nextT, audio.currentTime + 0.03); src.start(nextT); nextT += dur;
+  }
+
+  // ---------- main loop
+  let lastTime = performance.now(), running = true;
+  function frame(now) {
+    const dt = Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
+    if (running) {
+      const t0 = board.cpu.cycles;
+      board.run(Math.round(board.clock * dt));
+      playToggles(t0, board.cpu.cycles);
+      fields += dt * 59.8;
+      const blink = (Math.floor(fields) >> 4) & 1;
+      if (board.dirty || blink !== lastBlink) { board.dirty = false; lastBlink = blink; render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  setInterval(saveRam, 3000);
+  addEventListener("beforeunload", saveRam);
+
+  // ---------- keypad (physical layout guessed from the matrix: one column per F000 row)
+  const PAD = [["7", "8", "9", "F"], ["4", "5", "6", "G"], ["1", "2", "3", ""], ["B", "0", "E", ""]];
+  const LABEL = { B: "B<small>취소</small>", E: "E<small>확인</small>", F: "F<small>초기화</small>", G: "G<small>암호</small>" };
+  const pad = document.getElementById("pad"), keyEls = {}, downAt = {};
+  // the ROM scans the keypad between other work: hold every key at least 100 ms so a quick tap is never missed
+  function keyDown(k) {
+    if (board.keys.has(k)) return;
+    ensureAudio(); board.keys.add(k); downAt[k] = performance.now(); keyEls[k] && keyEls[k].classList.add("on");
+  }
+  function keyUp(k) {
+    if (!board.keys.has(k)) return;
+    const wait = Math.max(0, 100 - (performance.now() - downAt[k]));
+    setTimeout(() => { board.keys.delete(k); keyEls[k] && keyEls[k].classList.remove("on"); }, wait);
+  }
+  for (const row of PAD) for (const k of row) {
+    const el = document.createElement("button");
+    if (!k) { el.disabled = true; el.className = "blank"; pad.appendChild(el); continue; }
+    el.innerHTML = LABEL[k] || k; keyEls[k] = el;
+    el.addEventListener("pointerdown", (e) => { e.preventDefault(); keyDown(k); });
+    el.addEventListener("pointerup", () => keyUp(k)); el.addEventListener("pointerleave", () => keyUp(k));
+    pad.appendChild(el);
+  }
+  const KB = { Enter: "E", Backspace: "B", Escape: "B", e: "E", b: "B", f: "F", g: "G" };
+  const mapKey = (e) => /^[0-9]$/.test(e.key) ? e.key : KB[e.key] || KB[e.key.toLowerCase()];
+  addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT" && e.target.type !== "checkbox") return;
+    const k = mapKey(e); if (!k) return;
+    e.preventDefault(); keyDown(k);
+  });
+  addEventListener("keyup", (e) => { const k = mapKey(e); if (k) keyUp(k); });
+
+  // ---------- tables: switch (on/off) + call button
+  for (const side of [0, 1]) {
+    const box = document.getElementById(side ? "tablesR" : "tablesL");
+    for (let i = 0; i < 9; i++) {
+      const t = side * 9 + i, row = document.createElement("div");
+      row.className = "trow";
+      row.innerHTML = `<span class="no">${String(t + 1).padStart(2, "0")}</span>` +
+        `<button class="sw">꺼짐</button><button class="call">호출</button>`;
+      const sw = row.querySelector(".sw"), call = row.querySelector(".call");
+      sw.onclick = () => {
+        ensureAudio(); board.switches[t] ^= 1;
+        sw.classList.toggle("on", !!board.switches[t]); sw.textContent = board.switches[t] ? "켜짐" : "꺼짐";
+      };
+      let cAt = 0;
+      const cdown = (e) => { e.preventDefault(); ensureAudio(); board.buttons[t] = 1; cAt = performance.now(); call.classList.add("on"); };
+      const cup = () => {
+        if (!board.buttons[t]) return;
+        setTimeout(() => { board.buttons[t] = 0; call.classList.remove("on"); }, Math.max(0, 150 - (performance.now() - cAt)));
+      };
+      call.addEventListener("pointerdown", cdown); call.addEventListener("pointerup", cup); call.addEventListener("pointerleave", cup);
+      box.appendChild(row);
+    }
+  }
+
+  // ---------- machine controls
+  const $ = (id) => document.getElementById(id);
+  $("fwd10").onclick = () => board.rtc.addSeconds(600);
+  $("fwd60").onclick = () => board.rtc.addSeconds(3600);
+  $("now").onclick = () => { board.rtc.fromDate(new Date()); board.rtc.last = Date.now(); };
+  $("reset").onclick = () => { saveRam(); board.reset(); };
+  $("battery").onclick = () => {
+    if (!confirm("배터리 백업 RAM(요금·기록·암호)을 모두 지우고 다시 켭니다.")) return;
+    board.ram.fill(0); saveRam(); board.reset();
+  };
+  $("pause").onclick = () => { running = !running; $("pause").textContent = running ? "일시정지" : "계속"; lastTime = performance.now(); };
+  soundBox.onchange = ensureAudio;
+})();
+
+</script>
+</body>
+</html>

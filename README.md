@@ -28,6 +28,7 @@
 | [`photos/`](photos/) | 보드·칩 사진 원본 ([사진 목록](photos/README.md)) |
 | [`rom/`](rom/) | EPROM 덤프와 체크섬 ([덤프 기록](rom/README.md)) |
 | [`disasm/`](disasm/) | Z80 디스어셈블(`romB.asm`)과 분석 노트(`NOTES.md`) |
+| [`emu/`](emu/) | **에뮬레이터** — `index.html`을 브라우저로 열면 원본 롬이 그대로 실행됨 (키패드, 당구대 스위치 18개, 호출 버튼) |
 | [`docs/`](docs/) | 보드 레이아웃(`layout.html`, 사진 위에 칩 표시한 `layout_main.jpg`·`layout_io.jpg`), 글꼴 코드표, 화면 그림, 측정용 사진 |
 | [`tools/`](tools/) | 분석 스크립트 (디스어셈블러, 글꼴·화면 그리기, 문자 코드표) |
 
@@ -71,10 +72,11 @@
 - [x] ROM-A 글꼴 코드표, 화면 문구 해독 — 당구장 시스템으로 확인
 - [x] 메인 루프·키패드·메뉴 분석 ([disasm/NOTES.md](disasm/NOTES.md)) — 기본 암호 `1234`
 - [x] 당구대 시작/종료, 요금 계산 — 10분당 요금, 3분 미만 무료, 최소 10분 (`python tools/fee.py`)
+python tools/build_emu.py                              # emu/index.html 다시 만들기
 - [x] I/O 포트 정리 — 롬에 `OUT` 없음, 입력만 읽음 ([docs/io_map.md](docs/io_map.md))
 - [x] I/O 포트 디코더 측정: IC7 = 포트 선택, IC2 = CPU 데이터 버스 버퍼, IC19 = 키패드 열 입력 ([docs/io_map.md](docs/io_map.md))
 - [ ] (선택) 나머지 칩 단위 측정 — 프로그램 실행(에뮬레이션)에는 필요 없음
-- [ ] 에뮬레이터로 롬 프로그램 실행
+- [x] 에뮬레이터로 롬 프로그램 실행 ([emu/](emu/) — `emu/index.html`을 브라우저로 열기)
 
 ## 주의
 

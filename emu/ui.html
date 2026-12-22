@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세미오토콤 당구장시스템 에뮬레이터</title>
+<style>
+  :root { --beige: #e9e3d0; --beige2: #d6cfb8; --ink: #2b2b28; }
+  body { margin: 0; background: #3a3d3c; color: #eee; font-family: "Malgun Gothic", sans-serif; }
+  header { padding: 10px 18px; font-size: 15px; color: #cfcab4; }
+  header b { color: #fff; font-size: 17px; }
+  .wrap { display: flex; gap: 22px; padding: 0 18px 18px; flex-wrap: wrap; align-items: flex-start; }
+  .monitor { background: var(--beige); border-radius: 18px; padding: 34px 38px 46px; box-shadow: 0 6px 18px #0008, inset 0 -6px 0 var(--beige2); }
+  .bezel { background: #1b1d1c; border-radius: 26px / 30px; padding: 22px 26px; box-shadow: inset 0 0 22px #000; }
+  #crt { display: block; width: min(76vw, 960px); aspect-ratio: 4 / 3; height: auto; border-radius: 18px / 22px;
+         box-shadow: 0 0 40px #0008 inset; image-rendering: auto; }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: #9f6; box-shadow: 0 0 6px #9f6; margin: 14px 0 0 auto; }
+  .side { display: flex; flex-direction: column; gap: 16px; min-width: 270px; }
+  .panel { background: var(--beige); color: var(--ink); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 12px #0006; }
+  .panel h3 { margin: 0 0 8px; font-size: 14px; }
+  #pad { display: grid; grid-template-columns: repeat(4, 56px); gap: 8px; }
+  #pad button { height: 50px; font-size: 20px; font-weight: bold; border: 0; border-radius: 8px; background: #47494a; color: #fff;
+                box-shadow: 0 3px 0 #222; cursor: pointer; line-height: 1; }
+  #pad button small { display: block; font-size: 10px; font-weight: normal; margin-top: 2px; color: #ddd; }
+  #pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 #222; background: #6a6d6e; }
+  #pad button.blank { visibility: hidden; }
+  .tables { display: flex; gap: 14px; }
+  .trow { display: flex; align-items: center; gap: 5px; margin: 3px 0; font-size: 13px; }
+  .trow .no { width: 22px; font-weight: bold; font-family: Consolas, monospace; }
+  .trow button { border: 1px solid #999; border-radius: 5px; padding: 3px 7px; background: #f6f3ea; cursor: pointer; font-size: 12px; }
+  .trow .sw.on { background: #3a8f4c; color: #fff; border-color: #2c6b39; }
+  .trow .call.on { background: #c0392b; color: #fff; }
+  .ctl button { margin: 3px 4px 3px 0; padding: 5px 9px; border-radius: 6px; border: 1px solid #999; background: #f6f3ea; cursor: pointer; font-size: 12px; }
+  .ctl label { font-size: 12px; }
+  .help { font-size: 12px; line-height: 1.6; color: #444; max-width: 290px; }
+</style>
+</head>
+<body>
+<header><b>세미오토콤 당구장시스템</b> — 원본 롬(ROM-B 27128 프로그램, ROM-A 2764 글꼴)을 Z80 에뮬레이터로 그대로 실행</header>
+<div class="wrap">
+  <div class="monitor">
+    <div class="bezel"><canvas id="crt"></canvas></div>
+    <div class="led"></div>
+  </div>
+  <div class="side">
+    <div class="panel">
+      <h3>키패드 (PC 키보드: 숫자, Enter = E, Esc/Backspace = B, F, G)</h3>
+      <div id="pad"></div>
+    </div>
+    <div class="panel">
+      <h3>당구대 스위치 / 호출 버튼</h3>
+      <div class="tables"><div id="tablesL"></div><div id="tablesR"></div></div>
+    </div>
+    <div class="panel ctl">
+      <h3>기계</h3>
+      <button id="fwd10">시계 +10분</button><button id="fwd60">시계 +1시간</button><button id="now">시계 = 현재</button><br>
+      <button id="reset">전원 껐다 켜기</button><button id="battery">배터리 RAM 지우기</button><button id="pause">일시정지</button>
+      <label><input type="checkbox" id="sound" checked> 소리</label>
+      <p class="help">
+        처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → 금액 네 자리(예: 1500) → <b>E</b>로 먼저 요금을 넣으세요.<br>
+        스위치를 켜면 시작 시각이, 끄면 종료 시각·사용 시간·요금이 표시됩니다. 3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
+        암호가 필요한 메뉴(5, F, G)의 기본 암호는 <b>1234</b>입니다. 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+const ROM_B = "/*@ROM_B@*/", ROM_A = "/*@ROM_A@*/";
+/*@Z80@*/
+/*@BOARD@*/
+/*@UI@*/
+</script>
+</body>
+</html>
