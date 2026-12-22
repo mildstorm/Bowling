@@ -5,10 +5,10 @@ Picture shape: the MC6845 setup (011C) gives 80 x 8 = 640 dots across and
 (3/210) / (4/640) = 2.3 times taller than a dot is wide, so dots are drawn as
 tall rectangles (SX : SY close to 1 : 2.3), not squares.
 
-The font dots are used exactly as stored (no dot stretching). Each dot leaks a
-little sideways (limited video bandwidth), so dots one pixel apart (#.#.#)
-blur into a line while a lone dot stays thin. Scan lines leave a dark gap
-between them, and a faint phosphor glow is added.
+The font dots are used exactly as stored: no dot stretching and no sideways
+blur, because the font puts separate vertical strokes only two dots apart
+(#.#.#.#.) and any blur merges them. Scan lines leave a dark gap between
+them, and a faint phosphor glow is added.
 """
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
@@ -39,23 +39,23 @@ def crt(mask, sx=2):
     sx = screen pixels per dot across; the line height follows ASPECT."""
     sy = max(2, round(sx * ASPECT))
     w, h = mask.size
-    # sideways leak: about a third of a dot's brightness into each neighbour
-    leak = Image.new("L", mask.size, 90)
-    side = ImageChops.add(ImageChops.multiply(ImageChops.offset(mask, 1, 0), leak),
-                          ImageChops.multiply(ImageChops.offset(mask, -1, 0), leak))
-    a = ImageChops.lighter(mask, side)
-    a = a.resize((w * sx, h), Image.BILINEAR)          # smooth along the line
-    a = a.resize((w * sx, h * sy), Image.NEAREST)      # one band per scan line
-    # dark gap at the top and bottom edge of every scan line
-    lines = Image.new("L", a.size, 255)
-    d = ImageDraw.Draw(lines)
+    # no sideways smear: in this font "#.#.#.#." is very often separate
+    # vertical strokes two dots apart (e.g. the legs of ㅅ next to ㅐ), and
+    # filling the gaps turns small Hangul into solid blocks
+    a = mask.resize((w * sx, h * sy), Image.NEAREST)
+    # dark gap between scan lines, and a thin dark edge on the right of each dot
+    grid = Image.new("L", a.size, 255)
+    d = ImageDraw.Draw(grid)
     for y in range(a.height):
         if y % sy in (0, sy - 1):
-            d.line([(0, y), (a.width, y)], fill=60)
-    a = ImageChops.multiply(a, lines)
+            d.line([(0, y), (a.width, y)], fill=70)
+    if sx >= 3:
+        for x in range(sx - 1, a.width, sx):
+            d.line([(x, 0), (x, a.height)], fill=150)
+    a = ImageChops.multiply(a, grid)
     # faint phosphor glow
-    glow = a.filter(ImageFilter.GaussianBlur(sx * 0.75))
-    a = ImageChops.screen(a, ImageChops.multiply(glow, Image.new("L", a.size, 90)))
+    glow = a.filter(ImageFilter.GaussianBlur(sx * 0.6))
+    a = ImageChops.screen(a, ImageChops.multiply(glow, Image.new("L", a.size, 60)))
     return ImageOps.colorize(a, black=BG, white=FG)
 
 
