@@ -93,3 +93,7 @@ python tools/screen.py title docs/screen_title.png
 python tools/fee.py 600 13:05 14:22
 python tools/build_emu.py
 ```
+
+## 권리 안내
+
+`rom/`의 롬 덤프(와 그것을 담은 `emu/index.html`, 디스어셈블 목록)는 원 제작사(세미컴퓨터, 1993년경)에 권리가 있으며, 단종된 기계의 기록·연구 목적으로 보관한다. 권리자가 요청하면 내린다.
