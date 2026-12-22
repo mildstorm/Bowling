@@ -58,7 +58,9 @@
 | 8000-81FF | 비디오 RAM 창 (C000/C004/C008/C00C 읽기로 뱅크 선택) |
 | D000-D00F | RP5C01 RTC |
 | E000 | 비퍼 (읽을 때마다 토글) |
-| I/O 01-06 | 당구대 입력 (18비트 × 2) |
+| I/O 00 + F000 | 키패드 (4×4 매트릭스) |
+| I/O 01-03 | 당구대 스위치 (18비트, 켜면 시작 / 끄면 종료·요금 계산) |
+| I/O 04-06 | 호출 버튼으로 추정 (18비트, 줄 반전 + 비프음) |
 
 ## 진행 상황
 
@@ -68,7 +70,7 @@
 - [x] ROM-B 전체 디스어셈블, 주요 루틴 파악
 - [x] ROM-A 글꼴 코드표, 화면 문구 해독 — 당구장 시스템으로 확인
 - [x] 메인 루프·키패드·메뉴 분석 ([disasm/NOTES.md](disasm/NOTES.md)) — 기본 암호 `1234`
-- [ ] 요금 계산, 당구대 시작/종료 처리
+- [x] 당구대 시작/종료, 요금 계산 — 10분당 요금, 3분 미만 무료, 최소 10분 (`python tools/fee.py`)
 - [ ] I/O 포트 ↔ I/O 보드 신호 대응
 
 ## 주의
@@ -82,4 +84,5 @@ pip install z80dis pillow
 python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm
 python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100
 python tools/screen.py docs/screen_title.png
+python tools/fee.py 600 13:05 14:22
 ```

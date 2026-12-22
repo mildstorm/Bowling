@@ -45,6 +45,20 @@ NAMES = {
     0x0FEB: "MENU3_MEMO",
     0x1626: "MENU2_TOTALS",
     0x1ED8: "MENU1_TABLE_DETAIL",
+    0x2800: "POLL",           # clock + call buttons + table switches (from GETKEY/PUTCHAR)
+    0x2820: "CLOCK_UPDATE",   # RTC -> 4200-4205, draw clock, 4214/4215 = hour/min BCD
+    0x2992: "SCAN_CALL_BUTTONS",  # IN 04-06: highlight row + 3 beeps
+    0x2B0D: "SCAN_SWITCHES",  # IN 01-03 change -> start (2BB9) / stop (2D49)
+    0x2BB9: "TABLE_START",
+    0x2CDD: "TABLE_REC_PTR",  # (4222)=table -> (4001)=current record
+    0x2D49: "TABLE_STOP",
+    0x2ED3: "ELAPSED_TIME",   # 4223/4224 start, 4225/4226 end -> 4227 h, 4228 m
+    0x2FAD: "CALC_FEE",       # minutes x rate -> 4242-4246 digits
+    0x306F: "MATH",           # A=op: 0 div, 5 mul16, 6 digits->bin, 1-4 bin->BCD
+    0x340C: "ROUND_FEE",      # round last digit half-up
+    0x34E1: "PRINT_FEE",
+    0x350F: "ROLL_TOTAL",     # record list full: first 30 fees -> 4500 carry total
+    0x35EA: "SHIFT_RECORDS",  # keep last 8 records
     0x03ED: "PRINT_INLINE",   # CALL then 00-terminated text
     0x03FF: "PUTCHAR",        # A = character
     0x0503: "PRINT_HEX2",     # A = byte printed as 2 hex/BCD digits

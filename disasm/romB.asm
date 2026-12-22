@@ -349,7 +349,7 @@ L046B:
     0481  77                    LD (HL),A
     0482  21 60 40              LD HL,0x4060    ; CUR_X
     0485  34                    INC (HL)
-    0486  CD 00 28              CALL 0x2800
+    0486  CD 00 28              CALL 0x2800    ; POLL
     0489  FD E1                 POP IY
     048B  DD E1                 POP IX
     048D  E1                    POP HL
@@ -928,14 +928,14 @@ L08D1:  ; === GETKEY ===  ; <- called x36
 
 L08D7:
     08D7  CD 23 09              CALL 0x0923    ; SCAN_KEYPAD
-    08DA  CD 00 28              CALL 0x2800
+    08DA  CD 00 28              CALL 0x2800    ; POLL
     08DD  A7                    AND A
     08DE  28 F7                 JR z,0x08d7
     08E0  32 67 40              LD (0x4067),A
 
 L08E3:
     08E3  CD 23 09              CALL 0x0923    ; SCAN_KEYPAD
-    08E6  CD 00 28              CALL 0x2800
+    08E6  CD 00 28              CALL 0x2800    ; POLL
     08E9  A7                    AND A
     08EA  20 F7                 JR nz,0x08e3
     08EC  C5                    PUSH BC
@@ -2632,7 +2632,7 @@ L1833:  ; <- called x3
     1879  32 85 40              LD (0x4085),A
     187C  CD CA 18              CALL 0x18ca
     187F  CD A4 19              CALL 0x19a4
-    1882  CD 00 28              CALL 0x2800
+    1882  CD 00 28              CALL 0x2800    ; POLL
     1885  C9                    RET
 
 L1886:  ; <- called x4
@@ -4026,7 +4026,7 @@ L2272:
     ; 2287-27FF  empty (FF x 1401)
 
 
-L2800:  ; <- called x4
+L2800:  ; === POLL ===  ; <- called x4
     2800  F5                    PUSH AF
     2801  C5                    PUSH BC
     2802  D5                    PUSH DE
@@ -4036,9 +4036,9 @@ L2800:  ; <- called x4
     2808  3A 00 40              LD A,(0x4000)
     280B  A7                    AND A
     280C  28 09                 JR z,0x2817
-    280E  CD 20 28              CALL 0x2820
-    2811  CD 92 29              CALL 0x2992
-    2814  CD 0D 2B              CALL 0x2b0d
+    280E  CD 20 28              CALL 0x2820    ; CLOCK_UPDATE
+    2811  CD 92 29              CALL 0x2992    ; SCAN_CALL_BUTTONS
+    2814  CD 0D 2B              CALL 0x2b0d    ; SCAN_SWITCHES
 
 L2817:
     2817  FD E1                 POP IY
@@ -4049,7 +4049,7 @@ L2817:
     281E  F1                    POP AF
     281F  C9                    RET
 
-L2820:  ; <- called x2
+L2820:  ; === CLOCK_UPDATE ===  ; <- called x2
     2820  AF                    XOR A
     2821  32 0D D0              LD (0xd00d),A    ; RTC_MODE
     2824  DD 21 00 D0           LD IX,0xd000    ; RTC_REG0
@@ -4279,7 +4279,7 @@ L2987:  ; <- called x1
 L298F:
     298F  C3 E8 28              JP 0x28e8
 
-L2992:  ; <- called x1
+L2992:  ; === SCAN_CALL_BUTTONS ===  ; <- called x1
     2992  06 00                 LD B,0
     2994  0E 08                 LD C,8
     2996  DB 04                 IN A,(0x0004)
@@ -4384,7 +4384,7 @@ L2A1F:
 
 L2A23:
     2A23  10 E8                 DJNZ 0x2a0d
-    2A25  CD 20 28              CALL 0x2820
+    2A25  CD 20 28              CALL 0x2820    ; CLOCK_UPDATE
     2A28  3A 22 42              LD A,(0x4222)
     2A2B  21 A0 45              LD HL,0x45a0
     2A2E  85                    ADD A,L
@@ -4539,7 +4539,7 @@ L2AFF:
     2B0B  C1                    POP BC
     2B0C  C9                    RET
 
-L2B0D:  ; <- called x1
+L2B0D:  ; === SCAN_SWITCHES ===  ; <- called x1
     2B0D  06 00                 LD B,0
     2B0F  0E 08                 LD C,8
     2B11  3A 1A 42              LD A,(0x421a)
@@ -4638,12 +4638,12 @@ L2BA4:  ; <- called x3
     2BA4  CB 3B                 SRL E
     2BA6  38 07                 JR c,0x2baf
     2BA8  CB 3A                 SRL D
-    2BAA  DA 49 2D              JP c,0x2d49
+    2BAA  DA 49 2D              JP c,0x2d49    ; TABLE_STOP
     2BAD  18 04                 JR 0x2bb3
 
 L2BAF:
     2BAF  CB 3A                 SRL D
-    2BB1  30 06                 JR nc,0x2bb9
+    2BB1  30 06                 JR nc,0x2bb9    ; TABLE_START
 
 L2BB3:
     2BB3  04                    INC B
@@ -4652,7 +4652,7 @@ L2BB3:
     2BB6  20 EC                 JR nz,0x2ba4
     2BB8  C9                    RET
 
-L2BB9:
+L2BB9:  ; === TABLE_START ===
     2BB9  F5                    PUSH AF
     2BBA  C5                    PUSH BC
     2BBB  D5                    PUSH DE
@@ -4784,7 +4784,7 @@ L2C97:
     2C9C  21 04 40              LD HL,0x4004
     2C9F  34                    INC (HL)
     2CA0  CD E8 28              CALL 0x28e8
-    2CA3  CD DD 2C              CALL 0x2cdd
+    2CA3  CD DD 2C              CALL 0x2cdd    ; TABLE_REC_PTR
     2CA6  DD 2A 01 40           LD IX,(0x4001)
     2CAA  3A 14 42              LD A,(0x4214)
     2CAD  DD 77 00              LD (IX),A
@@ -4812,7 +4812,7 @@ L2CC8:
     2CD9  F1                    POP AF
     2CDA  C3 B3 2B              JP 0x2bb3
 
-L2CDD:  ; <- called x2
+L2CDD:  ; === TABLE_REC_PTR ===  ; <- called x2
     2CDD  F5                    PUSH AF
     2CDE  C5                    PUSH BC
     2CDF  D5                    PUSH DE
@@ -4901,7 +4901,7 @@ L2D17:
     2D47  60                    LD H,B
     2D48  5E                    LD E,(HL)
 
-L2D49:
+L2D49:  ; === TABLE_STOP ===
     2D49  F5                    PUSH AF
     2D4A  C5                    PUSH BC
     2D4B  D5                    PUSH DE
@@ -4966,7 +4966,7 @@ L2DA7:
     2DB2  CD 78 29              CALL 0x2978
     2DB5  21 04 40              LD HL,0x4004
     2DB8  34                    INC (HL)
-    2DB9  CD DD 2C              CALL 0x2cdd
+    2DB9  CD DD 2C              CALL 0x2cdd    ; TABLE_REC_PTR
     2DBC  DD 2A 01 40           LD IX,(0x4001)
     2DC0  DD 7E 00              LD A,(IX)
     2DC3  32 23 42              LD (0x4223),A
@@ -4985,7 +4985,7 @@ L2DA7:
     2DE6  7E                    LD A,(HL)
     2DE7  DD 77 04              LD (IX+4),A
     2DEA  32 00 43              LD (0x4300),A
-    2DED  CD D3 2E              CALL 0x2ed3
+    2DED  CD D3 2E              CALL 0x2ed3    ; ELAPSED_TIME
     2DF0  3A 27 42              LD A,(0x4227)
     2DF3  E6 0F                 AND 15
     2DF5  F6 30                 OR 0x30
@@ -5047,8 +5047,8 @@ L2E6E:
     2E6F  CD 78 29              CALL 0x2978
     2E72  21 04 40              LD HL,0x4004
     2E75  34                    INC (HL)
-    2E76  CD AD 2F              CALL 0x2fad
-    2E79  CD E1 34              CALL 0x34e1
+    2E76  CD AD 2F              CALL 0x2fad    ; CALC_FEE
+    2E79  CD E1 34              CALL 0x34e1    ; PRINT_FEE
     2E7C  C3 C8 2C              JP 0x2cc8
 
 L2E7F:
@@ -5056,10 +5056,10 @@ L2E7F:
     2E81  CD 78 29              CALL 0x2978
     2E84  21 04 40              LD HL,0x4004
     2E87  34                    INC (HL)
-    2E88  CD AD 2F              CALL 0x2fad
-    2E8B  CD E1 34              CALL 0x34e1
-    2E8E  CD 0F 35              CALL 0x350f
-    2E91  CD EA 35              CALL 0x35ea
+    2E88  CD AD 2F              CALL 0x2fad    ; CALC_FEE
+    2E8B  CD E1 34              CALL 0x34e1    ; PRINT_FEE
+    2E8E  CD 0F 35              CALL 0x350f    ; ROLL_TOTAL
+    2E91  CD EA 35              CALL 0x35ea    ; SHIFT_RECORDS
     2E94  C3 C8 2C              JP 0x2cc8
     2E97  00                    NOP
     2E98  01 02 03              LD BC,0x302
@@ -5110,7 +5110,7 @@ L2ECE:
     2ED1  58                    LD E,B
     2ED2  59                    LD E,C
 
-L2ED3:  ; <- called x2
+L2ED3:  ; === ELAPSED_TIME ===  ; <- called x2
     2ED3  3A 25 42              LD A,(0x4225)
     2ED6  21 23 42              LD HL,0x4223
     2ED9  BE                    CP (HL)
@@ -5239,7 +5239,7 @@ L2F9F:
     2FA9  32 27 42              LD (0x4227),A
     2FAC  C9                    RET
 
-L2FAD:  ; <- called x3
+L2FAD:  ; === CALC_FEE ===  ; <- called x3
     2FAD  3E 42                 LD A,0x42
     2FAF  32 0B 40              LD (0x400b),A
     2FB2  3E 2A                 LD A,0x2a
@@ -5258,7 +5258,7 @@ L2FAD:  ; <- called x3
     2FD1  AF                    XOR A
     2FD2  32 2C 42              LD (0x422c),A
     2FD5  3E 06                 LD A,6
-    2FD7  CD 6F 30              CALL 0x306f
+    2FD7  CD 6F 30              CALL 0x306f    ; MATH
     2FDA  3A 39 42              LD A,(0x4239)
     2FDD  32 4C 42              LD (0x424c),A
     2FE0  3E 3C                 LD A,0x3c
@@ -5268,7 +5268,7 @@ L2FAD:  ; <- called x3
     2FE9  32 4E 42              LD (0x424e),A
     2FEC  32 50 42              LD (0x4250),A
     2FEF  3E 05                 LD A,5
-    2FF1  CD 6F 30              CALL 0x306f
+    2FF1  CD 6F 30              CALL 0x306f    ; MATH
     2FF4  3A 28 42              LD A,(0x4228)
     2FF7  CB 3F                 SRL A
     2FF9  CB 3F                 SRL A
@@ -5283,7 +5283,7 @@ L2FAD:  ; <- called x3
     300E  AF                    XOR A
     300F  32 2C 42              LD (0x422c),A
     3012  3E 06                 LD A,6
-    3014  CD 6F 30              CALL 0x306f
+    3014  CD 6F 30              CALL 0x306f    ; MATH
     3017  3A 39 42              LD A,(0x4239)
     301A  21 51 42              LD HL,0x4251
     301D  86                    ADD A,(HL)
@@ -5306,11 +5306,11 @@ L2FAD:  ; <- called x3
     3042  AF                    XOR A
     3043  32 2C 42              LD (0x422c),A
     3046  3E 06                 LD A,6
-    3048  CD 6F 30              CALL 0x306f
+    3048  CD 6F 30              CALL 0x306f    ; MATH
     304B  3A 39 42              LD A,(0x4239)
     304E  32 4F 42              LD (0x424f),A
     3051  3E 05                 LD A,5
-    3053  CD 6F 30              CALL 0x306f
+    3053  CD 6F 30              CALL 0x306f    ; MATH
     3056  3A 52 42              LD A,(0x4252)
     3059  32 39 42              LD (0x4239),A
     305C  3A 51 42              LD A,(0x4251)
@@ -5318,11 +5318,11 @@ L2FAD:  ; <- called x3
     3062  AF                    XOR A
     3063  32 56 42              LD (0x4256),A
     3066  3E 02                 LD A,2
-    3068  CD 6F 30              CALL 0x306f
-    306B  CD 0C 34              CALL 0x340c
+    3068  CD 6F 30              CALL 0x306f    ; MATH
+    306B  CD 0C 34              CALL 0x340c    ; ROUND_FEE
     306E  C9                    RET
 
-L306F:  ; <- called x8
+L306F:  ; === MATH ===  ; <- called x8
     306F  FE 00                 CP 0
     3071  CA A2 30              JP z,0x30a2
     3074  FE 05                 CP 5
@@ -5901,7 +5901,7 @@ L33FF:
 L340B:
     340B  C9                    RET
 
-L340C:  ; <- called x1
+L340C:  ; === ROUND_FEE ===  ; <- called x1
     340C  06 05                 LD B,5
     340E  DD 21 60 42           LD IX,0x4260
     3412  21 42 42              LD HL,0x4242
@@ -5992,7 +5992,7 @@ L34B2:
     34BB  3E 42                 LD A,0x42
     34BD  32 0B 40              LD (0x400b),A
     34C0  3E 06                 LD A,6
-    34C2  CD 6F 30              CALL 0x306f
+    34C2  CD 6F 30              CALL 0x306f    ; MATH
     34C5  FE 02                 CP 2
     34C7  28 0B                 JR z,0x34d4
     34C9  AF                    XOR A
@@ -6008,7 +6008,7 @@ L34D4:
     34DD  32 52 42              LD (0x4252),A
     34E0  C9                    RET
 
-L34E1:  ; <- called x2
+L34E1:  ; === PRINT_FEE ===  ; <- called x2
     34E1  3A 52 42              LD A,(0x4252)
     34E4  32 39 42              LD (0x4239),A
     34E7  3A 51 42              LD A,(0x4251)
@@ -6016,7 +6016,7 @@ L34E1:  ; <- called x2
     34ED  AF                    XOR A
     34EE  32 56 42              LD (0x4256),A
     34F1  3E 02                 LD A,2
-    34F3  CD 6F 30              CALL 0x306f
+    34F3  CD 6F 30              CALL 0x306f    ; MATH
     34F6  21 42 42              LD HL,0x4242
     34F9  06 05                 LD B,5
 
@@ -6033,7 +6033,7 @@ L34FB:
     350D  34                    INC (HL)
     350E  C9                    RET
 
-L350F:  ; <- called x1
+L350F:  ; === ROLL_TOTAL ===  ; <- called x1
     350F  AF                    XOR A
     3510  32 10 40              LD (0x4010),A
     3513  3A 22 42              LD A,(0x4222)
@@ -6108,8 +6108,8 @@ L3571:  ; <- called x1
     3599  32 19 40              LD (0x4019),A
     359C  DD 7E 04              LD A,(IX+4)
     359F  32 00 43              LD (0x4300),A
-    35A2  CD D3 2E              CALL 0x2ed3
-    35A5  CD AD 2F              CALL 0x2fad
+    35A2  CD D3 2E              CALL 0x2ed3    ; ELAPSED_TIME
+    35A5  CD AD 2F              CALL 0x2fad    ; CALC_FEE
     35A8  C9                    RET
 
 L35A9:  ; <- called x2
@@ -6162,7 +6162,7 @@ L35DC:
     35E8  F1                    POP AF
     35E9  C9                    RET
 
-L35EA:  ; <- called x1
+L35EA:  ; === SHIFT_RECORDS ===  ; <- called x1
     35EA  AF                    XOR A
     35EB  32 10 40              LD (0x4010),A
     35EE  CD A9 35              CALL 0x35a9
