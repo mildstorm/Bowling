@@ -1,5 +1,7 @@
 # 세미오토콤 당구장시스템 (SEMI AUTOCOM)
 
+**▶ [에뮬레이터 바로 실행](https://mildstorm.github.io/SemiAutocom/emu/)** — 원본 롬을 브라우저에서 그대로 돌린다 (설치 필요 없음)
+
 ![롬의 글꼴과 문자열로 재현한 화면](docs/screen_title.png)
 
 *위 그림은 롬에 들어 있는 글꼴(ROM-A)과 프로그램이 화면을 그리는 순서(ROM-B)만으로 재현한 메인 화면이다. 실제 모니터 사진([photos/monitor_main_screen.jpg](photos/monitor_main_screen.jpg))과 배치·글자가 일치한다.*

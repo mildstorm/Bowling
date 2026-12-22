@@ -1,7 +1,9 @@
 # 에뮬레이터
 
 원본 롬(`rom/romB_27128.bin` 프로그램, `rom/romA_2764.bin` 글꼴)을 브라우저에서 그대로 실행한다.
-**`emu/index.html`을 내려받아 더블클릭**하면 된다(파일 하나에 롬까지 들어 있음, 인터넷 필요 없음).
+**바로 실행: https://mildstorm.github.io/SemiAutocom/emu/** (GitHub Pages)
+
+또는 `emu/index.html`을 내려받아 더블클릭해도 된다(파일 하나에 롬까지 들어 있음, 인터넷 필요 없음).
 
 ## 사용법
 
