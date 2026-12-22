@@ -99,9 +99,14 @@
   setInterval(saveRam, 3000);
   addEventListener("beforeunload", saveRam);
 
-  // ---------- keypad (physical layout guessed from the matrix: one column per F000 row)
-  const PAD = [["7", "8", "9", "F"], ["4", "5", "6", "G"], ["1", "2", "3", ""], ["B", "0", "E", ""]];
-  const LABEL = { B: "B<small>취소</small>", E: "E<small>확인</small>", F: "F<small>초기화</small>", G: "G<small>암호</small>" };
+  // ---------- KEY BOARD, laid out like the real controller (photo): one column per F000 row
+  //   7 8 9 F / 4 5 6 G / 1 2 3 RESET / NO 0 YES   (NO = B, YES = E; RESET = CPU reset, spans two rows)
+  const PAD = [
+    ["7", "7", "", "y"], ["8", "8", "", "y"], ["9", "9", "", "y"], ["F", "초기화", "F", "r"],
+    ["4", "4", "요금조정", "y"], ["5", "5", "시간조정", "y"], ["6", "6", "정산", "y"], ["G", "비밀번호", "G", "r"],
+    ["1", "1", "각대합계", "y"], ["2", "2", "총합계", "y"], ["3", "3", "메모", "y"], ["RESET", "RESET", "", "r big"],
+    ["B", "NO", "", "r"], ["0", "0", "", "y"], ["E", "YES", "", "r"],
+  ];
   const pad = document.getElementById("pad"), keyEls = {}, downAt = {};
   // the ROM scans the keypad between other work: hold every key at least 100 ms so a quick tap is never missed
   function keyDown(k) {
@@ -113,15 +118,22 @@
     const wait = Math.max(0, 100 - (performance.now() - downAt[k]));
     setTimeout(() => { board.keys.delete(k); keyEls[k] && keyEls[k].classList.remove("on"); }, wait);
   }
-  for (const row of PAD) for (const k of row) {
+  for (const [k, main, sub, cls] of PAD) {
     const el = document.createElement("button");
-    if (!k) { el.disabled = true; el.className = "blank"; pad.appendChild(el); continue; }
-    el.innerHTML = LABEL[k] || k; keyEls[k] = el;
-    el.addEventListener("pointerdown", (e) => { e.preventDefault(); keyDown(k); });
-    el.addEventListener("pointerup", () => keyUp(k)); el.addEventListener("pointerleave", () => keyUp(k));
+    el.className = "key " + cls;
+    el.innerHTML = `<b>${main}</b>` + (sub ? `<small>${sub}</small>` : "");
+    if (k === "RESET") {
+      el.addEventListener("pointerdown", (e) => { e.preventDefault(); el.classList.add("on"); });
+      el.addEventListener("pointerup", () => { el.classList.remove("on"); saveRam(); board.reset(); });
+      el.addEventListener("pointerleave", () => el.classList.remove("on"));
+    } else {
+      keyEls[k] = el;
+      el.addEventListener("pointerdown", (e) => { e.preventDefault(); keyDown(k); });
+      el.addEventListener("pointerup", () => keyUp(k)); el.addEventListener("pointerleave", () => keyUp(k));
+    }
     pad.appendChild(el);
   }
-  const KB = { Enter: "E", Backspace: "B", Escape: "B", e: "E", b: "B", f: "F", g: "G" };
+  const KB = { Enter: "E", Backspace: "B", Escape: "B", e: "E", y: "E", b: "B", n: "B", f: "F", g: "G" };
   const mapKey = (e) => /^[0-9]$/.test(e.key) ? e.key : KB[e.key] || KB[e.key.toLowerCase()];
   addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" && e.target.type !== "checkbox") return;
@@ -130,36 +142,37 @@
   });
   addEventListener("keyup", (e) => { const k = mapKey(e); if (k) keyUp(k); });
 
-  // ---------- tables: switch (on/off) + call button
-  for (const side of [0, 1]) {
-    const box = document.getElementById(side ? "tablesR" : "tablesL");
-    for (let i = 0; i < 9; i++) {
-      const t = side * 9 + i, row = document.createElement("div");
-      row.className = "trow";
-      row.innerHTML = `<span class="no">${String(t + 1).padStart(2, "0")}</span>` +
-        `<button class="sw">꺼짐</button><button class="call">호출</button>`;
-      const sw = row.querySelector(".sw"), call = row.querySelector(".call");
-      sw.onclick = () => {
-        ensureAudio(); board.switches[t] ^= 1;
-        sw.classList.toggle("on", !!board.switches[t]); sw.textContent = board.switches[t] ? "켜짐" : "꺼짐";
-      };
-      let cAt = 0;
-      const cdown = (e) => { e.preventDefault(); ensureAudio(); board.buttons[t] = 1; cAt = performance.now(); call.classList.add("on"); };
-      const cup = () => {
-        if (!board.buttons[t]) return;
-        setTimeout(() => { board.buttons[t] = 0; call.classList.remove("on"); }, Math.max(0, 150 - (performance.now() - cAt)));
-      };
-      call.addEventListener("pointerdown", cdown); call.addEventListener("pointerup", cup); call.addEventListener("pointerleave", cup);
-      box.appendChild(row);
-    }
+  // ---------- ROOM SWITCH: 18 green keys, 6 per row. The I/O board latches each press (TC4013),
+  // so a key toggles its table on/off; the small lamp shows the latched state.
+  const room = document.getElementById("room");
+  for (let t = 0; t < 18; t++) {
+    const el = document.createElement("button");
+    el.className = "key g"; el.innerHTML = `<b>${t + 1}</b><i></i>`;
+    el.title = `테이블 ${t + 1} 시작/종료`;
+    el.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); ensureAudio(); board.switches[t] ^= 1; el.classList.toggle("lit", !!board.switches[t]);
+    });
+    room.appendChild(el);
   }
-
+  // ---------- call buttons (at each table, not on the controller)
+  const calls = document.getElementById("calls");
+  for (let t = 0; t < 18; t++) {
+    const el = document.createElement("button");
+    el.className = "call"; el.textContent = t + 1;
+    let cAt = 0;
+    el.addEventListener("pointerdown", (e) => { e.preventDefault(); ensureAudio(); board.buttons[t] = 1; cAt = performance.now(); el.classList.add("on"); });
+    const up = () => {
+      if (!board.buttons[t]) return;
+      setTimeout(() => { board.buttons[t] = 0; el.classList.remove("on"); }, Math.max(0, 150 - (performance.now() - cAt)));
+    };
+    el.addEventListener("pointerup", up); el.addEventListener("pointerleave", up);
+    calls.appendChild(el);
+  }
   // ---------- machine controls
   const $ = (id) => document.getElementById(id);
   $("fwd10").onclick = () => board.rtc.addSeconds(600);
   $("fwd60").onclick = () => board.rtc.addSeconds(3600);
   $("now").onclick = () => { board.rtc.fromDate(new Date()); board.rtc.last = Date.now(); };
-  $("reset").onclick = () => { saveRam(); board.reset(); };
   $("battery").onclick = () => {
     if (!confirm("배터리 백업 RAM(요금·기록·암호)을 모두 지우고 다시 켭니다.")) return;
     board.ram.fill(0); saveRam(); board.reset();

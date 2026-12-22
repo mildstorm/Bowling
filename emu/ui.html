@@ -15,21 +15,37 @@
   #crt { display: block; width: min(76vw, 960px); aspect-ratio: 4 / 3; height: auto; border-radius: 18px / 22px;
          box-shadow: 0 0 40px #0008 inset; image-rendering: auto; }
   .led { width: 8px; height: 8px; border-radius: 50%; background: #9f6; box-shadow: 0 0 6px #9f6; margin: 14px 0 0 auto; }
+  .main { display: flex; flex-direction: column; align-items: stretch; }
+  /* controller console (photo: beige case, blue plate, green ROOM SWITCH keys, yellow/red KEY BOARD) */
+  .console { margin-top: -6px; background: linear-gradient(#ece5cf, #ddd5bb); border-radius: 14px 14px 22px 22px; padding: 16px 26px 26px;
+             box-shadow: 0 8px 20px #0009, inset 0 2px 0 #fff8; box-sizing: border-box; }
+  .badge { display: inline-block; background: linear-gradient(#3b7fe0, #2457b8); color: #dbe8ff; font: italic 13px Arial, sans-serif;
+           padding: 4px 12px; border: 2px solid #c9cfd8; border-radius: 2px; margin: 0 0 12px 30px; letter-spacing: .5px; }
+  .plate { background: #1fa3e8; border-radius: 10px; padding: 12px 18px 20px; box-shadow: inset 0 0 0 3px #48b8f0, inset 0 0 0 5px #1fa3e8, inset 0 0 0 6px #b9e6fb; }
+  .ptitle { color: #123a8c; font: italic bold 15px Arial, sans-serif; border: 2px solid #7fd0f6; border-radius: 16px; padding: 3px 18px; display: inline-block; margin-left: 140px; }
+  .ptitle span { font-weight: normal; margin-left: 18px; letter-spacing: .5px; }
+  .sections { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; }
+  .pill { color: #135; font: 11px Arial, sans-serif; letter-spacing: 1px; border: 2px solid #7fd0f6; border-radius: 12px; padding: 1px 14px; display: inline-block; margin: 0 0 8px 60px; }
+  #room { display: grid; grid-template-columns: repeat(6, 52px); gap: 10px 10px; }
+  #pad { display: grid; grid-template-columns: repeat(4, 62px); grid-auto-rows: 38px; gap: 10px; }
+  .key { position: relative; border: 1px solid #0006; border-radius: 4px; cursor: pointer; font-family: Arial, sans-serif; color: #333;
+         box-shadow: 0 3px 0 #0005, inset 0 1px 0 #fff6; line-height: 1.05; padding: 0; height: 38px; }
+  .key b { font-size: 15px; } .key small { display: block; font-size: 9px; color: #6b5300; }
+  .key.y { background: linear-gradient(#f7e04a, #e8c812); }
+  .key.r { background: linear-gradient(#ff6a4a, #e8381c); color: #7a1206; } .key.r small { color: #7a1206; }
+  .key.r b { font-size: 12px; }
+  .key.g { background: linear-gradient(#3fd26b, #22a94a); color: #0b4a1e; }
+  .key.big { grid-row: span 2; height: auto; border-radius: 6px; } .key.big b { font-size: 13px; }
+  .key.on, .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0005; filter: brightness(.92); }
+  .key i { position: absolute; right: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #0b4a1e55; }
+  .key.lit { transform: translateY(2px); box-shadow: 0 1px 0 #0005, inset 0 0 6px #0004; }
+  .key.lit i { background: #ffef5a; box-shadow: 0 0 6px #ffef5a; }
+  #calls { display: grid; grid-template-columns: repeat(6, 34px); gap: 6px; }
+  .call { height: 28px; border-radius: 50%; border: 1px solid #777; background: radial-gradient(#fff, #ddd); cursor: pointer; font-size: 11px; }
+  .call.on { background: radial-gradient(#ff8a7a, #c0392b); color: #fff; }
   .side { display: flex; flex-direction: column; gap: 16px; min-width: 270px; }
   .panel { background: var(--beige); color: var(--ink); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 12px #0006; }
   .panel h3 { margin: 0 0 8px; font-size: 14px; }
-  #pad { display: grid; grid-template-columns: repeat(4, 56px); gap: 8px; }
-  #pad button { height: 50px; font-size: 20px; font-weight: bold; border: 0; border-radius: 8px; background: #47494a; color: #fff;
-                box-shadow: 0 3px 0 #222; cursor: pointer; line-height: 1; }
-  #pad button small { display: block; font-size: 10px; font-weight: normal; margin-top: 2px; color: #ddd; }
-  #pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 #222; background: #6a6d6e; }
-  #pad button.blank { visibility: hidden; }
-  .tables { display: flex; gap: 14px; }
-  .trow { display: flex; align-items: center; gap: 5px; margin: 3px 0; font-size: 13px; }
-  .trow .no { width: 22px; font-weight: bold; font-family: Consolas, monospace; }
-  .trow button { border: 1px solid #999; border-radius: 5px; padding: 3px 7px; background: #f6f3ea; cursor: pointer; font-size: 12px; }
-  .trow .sw.on { background: #3a8f4c; color: #fff; border-color: #2c6b39; }
-  .trow .call.on { background: #c0392b; color: #fff; }
   .ctl button { margin: 3px 4px 3px 0; padding: 5px 9px; border-radius: 6px; border: 1px solid #999; background: #f6f3ea; cursor: pointer; font-size: 12px; }
   .ctl label { font-size: 12px; }
   .help { font-size: 12px; line-height: 1.6; color: #444; max-width: 290px; }
@@ -38,33 +54,42 @@
 <body>
 <header><b>세미오토콤 당구장시스템</b> — 원본 롬(ROM-B 27128 프로그램, ROM-A 2764 글꼴)을 Z80 에뮬레이터로 그대로 실행</header>
 <div class="wrap">
-  <div class="monitor">
-    <div class="bezel"><canvas id="crt"></canvas></div>
-    <div class="led"></div>
+  <div class="main">
+    <div class="monitor">
+      <div class="bezel"><canvas id="crt"></canvas></div>
+      <div class="led"></div>
+    </div>
+    <div class="console">
+      <div class="badge">▦ SEMI COMPUTER</div>
+      <div class="plate">
+        <div class="ptitle">SEMI<span>AUTOMATIC Computer System Controller</span></div>
+        <div class="sections">
+          <div><div class="pill">ROOM SWITCH</div><div id="room"></div></div>
+          <div><div class="pill">KEY BOARD</div><div id="pad"></div></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="side">
     <div class="panel">
-      <h3>키패드 (PC 키보드: 숫자, Enter = E, Esc/Backspace = B, F, G)</h3>
-      <div id="pad"></div>
-    </div>
-    <div class="panel">
-      <h3>당구대 스위치 / 호출 버튼</h3>
-      <div class="tables"><div id="tablesL"></div><div id="tablesR"></div></div>
+      <h3>테이블 호출 버튼 (각 당구대에 있음)</h3>
+      <div id="calls"></div>
     </div>
     <div class="panel ctl">
       <h3>기계</h3>
       <button id="fwd10">시계 +10분</button><button id="fwd60">시계 +1시간</button><button id="now">시계 = 현재</button><br>
-      <button id="reset">전원 껐다 켜기</button><button id="battery">배터리 RAM 지우기</button><button id="pause">일시정지</button>
+      <button id="battery">배터리 RAM 지우기</button><button id="pause">일시정지</button>
       <label><input type="checkbox" id="sound" checked> 소리</label>
       <p class="help">
-        처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → 금액 네 자리(예: 1500) → <b>E</b>로 먼저 요금을 넣으세요.<br>
-        스위치를 켜면 시작 시각이, 끄면 종료 시각·사용 시간·요금이 표시됩니다. 3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
-        암호가 필요한 메뉴(5, F, G)의 기본 암호는 <b>1234</b>입니다. 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
+        PC 키보드: 숫자, <b>Enter</b>/Y = YES, <b>Esc</b>/N = NO, F, G.<br>
+        처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → <b>1 5</b> → <b>YES</b>로 10분당 1,500원을 넣으세요.<br>
+        초록 ROOM SWITCH를 누르면 그 테이블이 시작, 다시 누르면 종료되어 시간과 요금이 표시됩니다(켜진 키는 램프가 켜짐).
+        3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
+        암호가 필요한 메뉴(5, F 초기화, G 비밀번호)의 기본 암호는 <b>1234</b>. RESET은 CPU 리셋이고, 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
       </p>
     </div>
   </div>
-</div>
-<script>
+</div><script>
 const ROM_B = "/*@ROM_B@*/", ROM_A = "/*@ROM_A@*/";
 /*@Z80@*/
 /*@BOARD@*/

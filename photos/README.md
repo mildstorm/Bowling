@@ -20,3 +20,4 @@
 | `monitor_main_screen_2.jpg` | 같은 화면을 정면에서 (PM 04:28.18, "메뉴 선택 ?" 뒤 블록 커서) |
 | `20261222_200443.jpg` | IC19 확대: HD74LS125AP (키패드 열 입력 버퍼), 위에 AR2 5A472G (4.7kΩ 풀업) |
 | `20261222_200655.jpg` | IC12 확대: 16핀, 표기는 "HD74L" 뒤가 지워져 판독 불가 |
+| `controller_keyboard.jpg` | 컨트롤러 조작판: ROOM SWITCH 1~18(초록), KEY BOARD(노랑 숫자, 빨강 NO/YES/F/G/RESET) |
