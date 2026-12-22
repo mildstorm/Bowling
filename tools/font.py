@@ -22,6 +22,7 @@ RAW = len(sys.argv) > 4 and sys.argv[4] == "raw"
 CW, CH = 8, (16 if RAW else 10)   # glyph size drawn
 COLS = 16
 DX, DY = (S, S) if RAW else cell_size(SX)
+DY = round(DY)
 CELL_W, CELL_H = CW * DX + 14, CH * DY + 14
 LEFT, TOP = 60, 30
 rows = (count + COLS - 1) // COLS

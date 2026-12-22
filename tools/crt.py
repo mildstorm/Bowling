@@ -1,4 +1,4 @@
-"""Draw ROM-A glyphs the way a green CRT monitor would show them.
+"""Draw ROM-A glyphs the way the machine's CRT monitor shows them.
 
 Picture shape: the MC6845 setup (011C) gives 80 x 8 = 640 dots across and
 21 x 10 = 210 scan lines down. Filling a 4:3 tube, one scan line is about
@@ -15,8 +15,11 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 FONT = open("rom/romA_2764.bin", "rb").read()
 ROWS = 10                       # scan lines per text row (CRTC R9 = 9)
 ASPECT = (3 / 210) / (4 / 640)  # scan line height / dot width = 2.29
-BG = (4, 14, 6)
-FG = (150, 255, 160)
+# colours taken from a photo of the real monitor: pale yellow-white dots on a
+# dark grey-green tube face
+BG = (34, 40, 38)
+MID = (196, 186, 112)
+FG = (246, 246, 226)
 
 
 def text_mask(lines, cols=None):
@@ -56,12 +59,16 @@ def crt(mask, sx=2):
     # faint phosphor glow
     glow = a.filter(ImageFilter.GaussianBlur(sx * 0.6))
     a = ImageChops.screen(a, ImageChops.multiply(glow, Image.new("L", a.size, 60)))
-    return ImageOps.colorize(a, black=BG, white=FG)
+    # squeeze to the exact 4:3 picture shape (sy was rounded up)
+    exact = round(h * sx * ASPECT)
+    if exact != a.height:
+        a = a.resize((a.width, exact), Image.LANCZOS)
+    return ImageOps.colorize(a, black=BG, mid=MID, white=FG)
 
 
 def cell_size(sx=2):
-    """Screen pixels of one dot across and one scan line down."""
-    return sx, max(2, round(sx * ASPECT))
+    """Screen pixels of one dot across and one scan line down (may be fractional)."""
+    return sx, sx * ASPECT
 
 
 def render_lines(lines, cols=None, sx=2):
