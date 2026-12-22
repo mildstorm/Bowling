@@ -83,6 +83,6 @@
 pip install z80dis pillow
 python tools/dasm.py rom/romB_27128.bin 0 disasm/romB.asm
 python tools/font.py rom/romA_2764.bin docs/font_table.png 0x100
-python tools/screen.py docs/screen_title.png
+python tools/screen.py title docs/screen_title.png
 python tools/fee.py 600 13:05 14:22
 ```
