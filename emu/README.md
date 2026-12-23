@@ -7,10 +7,10 @@
 
 ## 사용법
 
-- 조작판은 실제 컨트롤러 사진(SEMI AUTOMATIC Computer System Controller)대로 그렸다. 노란 숫자 키는 7-4-1 / 8-5-2 / 9-6-3 세 열, 빨간 키는 NO(= B 취소), YES(= E 확인), F·G, RESET(CPU 리셋). 숫자 키 아래 작은 글씨와 F·G 자리의 이름(총삭제, 비밀번호)은 이 컨트롤러를 정면에서 찍은 사진([photos/controller_semi_panel.jpg](../photos/controller_semi_panel.jpg))에서 읽었다(6 팀변경은 글자가 또렷한 같은 계열 기계 사진 [photos/controller_sammi.jpg](../photos/controller_sammi.jpg)로 확인). 제목 아래 전화번호 (02)924-3545도 조작판에 인쇄되어 있다.
+- 조작판은 실제 컨트롤러 사진(SEMI AUTOMATIC Computer System Controller)대로 그렸다. 색·크기·간격은 정면 사진([photos/controller_semi_panel.jpg](../photos/controller_semi_panel.jpg))에서 재어 맞췄다. 노란 숫자 키는 7-4-1 / 8-5-2 / 9-6-3 세 열, 연보라 키는 NO(= B 취소), YES(= E 확인), F·G, RESET(CPU 리셋). 숫자 키 아래 작은 글씨와 F·G 자리의 이름(총삭제, 비밀번호)은 이 컨트롤러를 정면에서 찍은 사진([photos/controller_semi_panel.jpg](../photos/controller_semi_panel.jpg))에서 읽었다(6 팀변경은 글자가 또렷한 같은 계열 기계 사진 [photos/controller_sammi.jpg](../photos/controller_sammi.jpg)로 확인). 제목 아래 전화번호 (02)924-3545도 조작판에 인쇄되어 있다.
 - PC 키보드: 숫자, `Enter`/`Y` = YES, `Esc`/`N` = NO, `F`, `G`
 - 처음에는 요금이 0000이다. `4`(요금조정) → `0`(보통) → `1` `5` → `E` 로 10분당 1,500원을 넣는다.
-- 초록 POINT SWITCH 1~18을 누르면 그 테이블 시작, 다시 누르면 종료(종료 시각·사용 시간·요금 표시). 실제 기계는 I/O 보드의 플립플롭(TC4013)이 누를 때마다 켜짐/꺼짐을 바꾸는 것으로 보이며, 켜진 키에는 램프를 그렸다. 3분 미만은 기록하지 않으므로 "시계 +10분"으로 시간을 보낸다.
+- 초록 POINT SWITCH 1~18을 누르면 그 테이블 시작, 다시 누르면 종료(종료 시각·사용 시간·요금 표시). 실제 기계는 I/O 보드의 플립플롭(TC4013)이 누를 때마다 켜짐/꺼짐을 바꾸는 것으로 보인다. 실제 키에는 램프가 없어서, 켜진 테이블은 눌린 채로 조금 밝게 그렸다. 3분 미만은 기록하지 않으므로 "시계 +10분"으로 시간을 보낸다.
 - 호출 버튼(당구대에 있는 것, 오른쪽 패널): 그 테이블 줄이 반전되고 비프음 3번. 그 테이블 스위치를 끄거나 켜면 반전이 풀린다.
 - POINT SWITCH는 2초 안에 다시 누르면 무시한다. 롬이 스위치를 화면 갱신 사이에만 읽어서, 1초 안에 껐다 켜면 종료도 시작도 기록되지 않기 때문이다.
 - 암호가 필요한 메뉴(5 시간조정, F 총삭제, G 비밀번호)의 기본 암호는 `1234`.

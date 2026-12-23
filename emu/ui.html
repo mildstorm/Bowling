@@ -20,36 +20,44 @@
   .monitor { position: relative; z-index: 2; }
   .neck { width: 170px; height: 22px; background: linear-gradient(90deg, #cfc7ad, #ebe5d2 50%, #cfc7ad); position: relative; z-index: 1; }
   .foot { width: 330px; height: 18px; border-radius: 50%; background: radial-gradient(#efe9d6, #cbc3a8); box-shadow: 0 6px 10px #0007; position: relative; z-index: 1; margin-bottom: -12px; }
-  /* controller console (photo: beige case, blue plate, green POINT SWITCH keys, yellow/red KEY BOARD) */
-  /* side margin: the tilted deck's lower edge is wider than the box (about 30px each side) */
-  .console { width: min(80vw, 1060px); min-width: 860px; margin: 0 36px; perspective: 1800px; }
-  .shelf { background: linear-gradient(#f1ebd8, #ddd5bb); border-radius: 16px 16px 0 0; height: 58px; padding: 22px 0 0 30px; box-sizing: border-box;
-           box-shadow: inset 0 2px 0 #fff9, 0 -2px 8px #0005; }
-  .deck { transform: rotateX(18deg); transform-origin: top center; background: linear-gradient(#e6dfc8, #d6ceb2);
-          border-radius: 0 0 24px 24px; padding: 10px 26px 30px; box-shadow: 0 14px 24px #000a; }
-  .badge { display: inline-block; background: linear-gradient(#3b7fe0, #2457b8); color: #dbe8ff; font: italic 13px Arial, sans-serif;
-           padding: 4px 12px; border: 2px solid #c9cfd8; border-radius: 2px; letter-spacing: .5px; }
-  .plate { background: #1fa3e8; border-radius: 10px; padding: 12px 18px 20px; box-shadow: inset 0 0 0 3px #48b8f0, inset 0 0 0 5px #1fa3e8, inset 0 0 0 6px #b9e6fb; }
-  .ptitle { color: #123a8c; font: italic bold 15px Arial, sans-serif; border: 2px solid #7fd0f6; border-radius: 16px; padding: 3px 18px; display: inline-block; margin-left: 140px; }
-  .ptitle span { font-weight: normal; margin-left: 18px; letter-spacing: .5px; }
-  .tel { color: #123a8c; font: 12px Arial, sans-serif; letter-spacing: 1px; text-align: center; margin: 4px 0 -14px; }
-  .sections { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; margin-top: 10px; }
-  .pill { color: #135; font: 11px Arial, sans-serif; letter-spacing: 1px; border: 2px solid #7fd0f6; border-radius: 12px; padding: 1px 14px; display: inline-block; margin: 0 0 8px 60px; }
-  #room { display: grid; grid-template-columns: repeat(6, 52px); gap: 10px 10px; }
-  #pad { display: grid; grid-template-columns: repeat(4, 62px); grid-auto-rows: 38px; gap: 10px; }
-  .key { position: relative; border: 1px solid #0006; border-radius: 4px; cursor: pointer; font-family: Arial, sans-serif; color: #333;
-         box-shadow: 0 3px 0 #0005, inset 0 1px 0 #fff6; line-height: 1.05; padding: 0; height: 38px; }
-  .key b { font-size: 15px; } .key small { display: block; font-size: 9px; color: #6b5300; }
-  .key.y small { border-top: 1px solid #8a6d00; margin: 1px 9px 0; padding-top: 1px; }  /* photo: number, rule, caption */
-  .key.y { background: linear-gradient(#f7e04a, #e8c812); }
-  .key.r { background: linear-gradient(#ff6a4a, #e8381c); color: #7a1206; } .key.r small { color: #7a1206; }
-  .key.r b { font-size: 12px; }
-  .key.g { background: linear-gradient(#3fd26b, #22a94a); color: #0b4a1e; }
-  .key.big { grid-row: span 2; height: auto; border-radius: 6px; } .key.big b { font-size: 13px; }
-  .key.on, .key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0005; filter: brightness(.92); }
-  .key i { position: absolute; right: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #0b4a1e55; }
-  .key.lit { transform: translateY(2px); box-shadow: 0 1px 0 #0005, inset 0 0 6px #0004; }
-  .key.lit i { background: #ffef5a; box-shadow: 0 0 6px #ffef5a; }
+  /* controller console, drawn after photos/controller_semi_panel.jpg (plate 1620x425 px in the 2x photo -> 1060x278 here, scale 0.654) */
+  /* side margin: the tilted deck's lower edge is wider than the box */
+  .console { width: 1060px; margin: 0 30px; perspective: 1800px; }
+  .shelf { background: linear-gradient(#ece6dc, #e1dad1); border-radius: 16px 16px 0 0; height: 74px; padding: 22px 0 0 26px; box-sizing: border-box;
+           box-shadow: inset 0 2px 0 #fffa, 0 -2px 8px #0005; }
+  .deck { transform: rotateX(12deg); transform-origin: top center; background: linear-gradient(#e3dcd3, #d9d1c6);
+          border-radius: 0 0 20px 20px; padding: 6px 0 28px; box-shadow: 0 14px 24px #000a; }
+  .badge { display: inline-flex; align-items: stretch; background: #2f86c6; border: 3px solid #d7e4ee; outline: 1px solid #9fb6c8; height: 38px; }
+  .badge .lg { width: 44px; border-right: 3px solid #d7e4ee; display: flex; align-items: center; justify-content: center; }
+  .badge .tx { color: #fff; font: 19px Arial, sans-serif; letter-spacing: .3px; padding: 0 9px; display: flex; align-items: center; }
+  .plate { position: relative; height: 278px; background: linear-gradient(#2a8ccd, #1f7fc0); border-radius: 3px; margin: 0 8px; box-shadow: 0 0 0 2px #f4f0ea; }
+  .plogo { position: absolute; left: 114px; top: 10px; }
+  .ptitle { position: absolute; left: 207px; top: 9px; width: 680px; height: 28px; border: 2px solid #163f72; border-radius: 16px;
+            font: bold 15px Arial, sans-serif; color: #163f72; display: flex; align-items: center; }
+  .ptitle b { color: #f2f6fa; font: bold 20px Arial, sans-serif; letter-spacing: 1px; margin: 0 44px 0 52px; }
+  .ptitle span { letter-spacing: .8px; word-spacing: 8px; }
+  .tel { position: absolute; left: 0; right: 0; top: 42px; text-align: center; color: #163f72; font: 15px Arial, sans-serif; letter-spacing: 1.5px; padding-left: 50px; }
+  .frame { position: absolute; left: 52px; right: 30px; top: 68px; bottom: 11px; border: 2px solid #cdeafb; border-radius: 14px; }
+  .pill { position: absolute; top: 58px; height: 18px; background: #2788c9; border: 2px solid #cdeafb; border-radius: 11px;
+          color: #163f72; font: bold 11px Arial, sans-serif; letter-spacing: 1.5px; display: flex; align-items: center; justify-content: center; }
+  .pill.ps { left: 230px; width: 178px; } .pill.kb { left: 690px; width: 146px; }
+  #room { position: absolute; left: 100px; top: 96px; display: grid; grid-template-columns: repeat(6, 68px); grid-auto-rows: 32px; gap: 33px 9px; }
+  #pad { position: absolute; left: 636px; top: 96px; display: grid; grid-template-columns: repeat(4, 70px); grid-auto-rows: 33px; gap: 12px 12px; }
+  .key { position: relative; border: 2px solid #1b3043; border-radius: 4px; cursor: pointer; font-family: Arial, sans-serif; color: #26261e;
+         box-shadow: 0 2px 0 #0005; line-height: 1; padding: 0; height: 33px; }
+  .key b { font-size: 14px; }
+  .key small { display: block; font-size: 8px; font-family: "Malgun Gothic", sans-serif; }
+  .key.y { background: linear-gradient(#f3efb4, #e3de98); }
+  .key.y:has(small) b { font-size: 11px; }
+  .key.y small { border-top: 1px solid #4a4630; margin: 1px 7px 0; padding-top: 1px; }  /* photo: number, rule, caption */
+  .key.r { background: linear-gradient(#d4bdcc, #c2a9b9); color: #3d2b38; }
+  .key.r b { font-size: 10px; font-family: "Malgun Gothic", Arial, sans-serif; } .key.r small { font-size: 7px; color: #6d5566; }
+  .key.g { height: 32px; background: linear-gradient(#4b9c6c, #3b8a5c); color: #15291d; }
+  .key.g b { font-size: 16px; }
+  .key.big { grid-row: span 2; height: auto; margin: 0 -8px 0 8px; } .key.big b { font-size: 10px; }
+  .key.on, .key:active { transform: translateY(2px); box-shadow: 0 0 0 #0005; filter: brightness(.9); }
+  /* the real keys have no lamp; a table that is on shows as a key held down and slightly lit */
+  .key.lit { transform: translateY(2px); box-shadow: inset 0 0 8px #e9ffd8aa; background: linear-gradient(#63b585, #4ea171); }
   #calls { display: grid; grid-template-columns: repeat(6, 34px); gap: 6px; }
   .call { height: 28px; border-radius: 50%; border: 1px solid #777; background: radial-gradient(#fff, #ddd); cursor: pointer; font-size: 11px; }
   .call.on { background: radial-gradient(#ff8a7a, #c0392b); color: #fff; }
@@ -71,14 +79,14 @@
     </div>
     <div class="neck"></div><div class="foot"></div>
     <div class="console">
-      <div class="shelf"><div class="badge">▦ SEMI COMPUTER</div></div>
+      <div class="shelf"><div class="badge"><span class="lg" style="color:#e8f1f8"><svg width="30" height="20" viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6h14M8 6v4h14v4H8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tx">SEMI COMPUTER</span></div></div>
       <div class="deck"><div class="plate">
-        <div class="ptitle">SEMI<span>AUTOMATIC Computer System Controller</span></div>
+        <span class="plogo" style="color:#bfe0f5"><svg width="30" height="20" viewBox="0 0 30 20"><rect x="1" y="1" width="28" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 6h14M8 6v4h14v4H8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <div class="ptitle"><b>SEMI</b><span>AUTOMATIC Computer System Controller</span></div>
         <div class="tel">(02)924-3545</div>
-        <div class="sections">
-          <div><div class="pill">POINT SWITCH</div><div id="room"></div></div>
-          <div><div class="pill">KEY BOARD</div><div id="pad"></div></div>
-        </div>
+        <div class="frame"></div>
+        <div class="pill ps">POINT SWITCH</div><div class="pill kb">KEY BOARD</div>
+        <div id="room"></div><div id="pad"></div>
       </div></div>
     </div>
   </div>
@@ -95,7 +103,7 @@
       <p class="help">
         PC 키보드: 숫자, <b>Enter</b>/Y = YES, <b>Esc</b>/N = NO, F, G.<br>
         처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → <b>1 5</b> → <b>YES</b>로 10분당 1,500원을 넣으세요.<br>
-        초록 POINT SWITCH를 누르면 그 테이블이 시작, 다시 누르면 종료되어 시간과 요금이 표시됩니다(켜진 키는 램프가 켜짐).
+        초록 POINT SWITCH를 누르면 그 테이블이 시작, 다시 누르면 종료되어 시간과 요금이 표시됩니다(켜진 키는 눌린 채로 밝게 보임).
         3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
         암호가 필요한 메뉴(5 시간조정, F 총삭제, G 비밀번호)의 기본 암호는 <b>1234</b>. RESET은 CPU 리셋이고, 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
       </p>

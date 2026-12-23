@@ -144,11 +144,11 @@
   addEventListener("keyup", (e) => { const k = mapKey(e); if (k) keyUp(k); });
 
   // ---------- POINT SWITCH: 18 green keys, 6 per row. The I/O board latches each press (TC4013),
-  // so a key toggles its table on/off; the small lamp shows the latched state.
+  // so a key toggles its table on/off; a table that is on is drawn as a held-down key.
   const room = document.getElementById("room");
   for (let t = 0; t < 18; t++) {
     const el = document.createElement("button");
-    el.className = "key g"; el.innerHTML = `<b>${t + 1}</b><i></i>`;
+    el.className = "key g"; el.innerHTML = `<b>${t + 1}</b>`;
     el.title = `테이블 ${t + 1} 시작/종료`;
     // The ROM polls the switches between screen updates; an off/on flip inside about a second
     // is never seen (no stop recorded, no start), so presses closer than 2 s are ignored.
