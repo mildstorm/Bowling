@@ -21,3 +21,4 @@
 | `20261222_200443.jpg` | IC19 확대: HD74LS125AP (키패드 열 입력 버퍼), 위에 AR2 5A472G (4.7kΩ 풀업) |
 | `20261222_200655.jpg` | IC12 확대: 16핀, 표기는 "HD74L" 뒤가 지워져 판독 불가 |
 | `controller_keyboard.jpg` | 컨트롤러 조작판: ROOM SWITCH 1~18(초록), KEY BOARD(노랑 숫자, 빨강 NO/YES/F/G/RESET) |
+| `controller_sammi.jpg` | 같은 프로그램을 쓰는 다른 기계(SAMMI COMPUTER, POINT CONTROLLER 1~24). 키 글자가 또렷함: 4 요금, 5 시간, 6 팀변경, 1 각대, 2 총합계, 3 메모, 종합삭제(F 자리), 암호변경(G 자리) |

@@ -101,10 +101,11 @@
 
   // ---------- KEY BOARD, laid out like the real controller (photo): one column per F000 row
   //   7 8 9 F / 4 5 6 G / 1 2 3 RESET / NO 0 YES   (NO = B, YES = E; RESET = CPU reset, spans two rows)
+  // key captions as printed on a sister controller (photos/controller_sammi.jpg); the small F / G is the PC key
   const PAD = [
-    ["7", "7", "", "y"], ["8", "8", "", "y"], ["9", "9", "", "y"], ["F", "초기화", "F", "r"],
-    ["4", "4", "요금조정", "y"], ["5", "5", "시간조정", "y"], ["6", "6", "정산", "y"], ["G", "비밀번호", "G", "r"],
-    ["1", "1", "각대합계", "y"], ["2", "2", "총합계", "y"], ["3", "3", "메모", "y"], ["RESET", "RESET", "", "r big"],
+    ["7", "7", "", "y"], ["8", "8", "", "y"], ["9", "9", "", "y"], ["F", "종합삭제", "F", "r"],
+    ["4", "4", "요금", "y"], ["5", "5", "시간", "y"], ["6", "6", "팀변경", "y"], ["G", "암호변경", "G", "r"],
+    ["1", "1", "각대", "y"], ["2", "2", "총합계", "y"], ["3", "3", "메모", "y"], ["RESET", "RESET", "", "r big"],
     ["B", "NO", "", "r"], ["0", "0", "", "y"], ["E", "YES", "", "r"],
   ];
   const pad = document.getElementById("pad"), keyEls = {}, downAt = {};
