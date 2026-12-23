@@ -101,10 +101,10 @@
 
   // ---------- KEY BOARD, laid out like the real controller (photo): one column per F000 row
   //   7 8 9 F / 4 5 6 G / 1 2 3 RESET / NO 0 YES   (NO = B, YES = E; RESET = CPU reset, spans two rows)
-  // key captions as printed on a sister controller (photos/controller_sammi.jpg); the small F / G is the PC key
+  // key captions as printed on this controller (photos/controller_semi_panel.jpg); the small F / G is the PC key
   const PAD = [
-    ["7", "7", "", "y"], ["8", "8", "", "y"], ["9", "9", "", "y"], ["F", "종합삭제", "F", "r"],
-    ["4", "4", "요금", "y"], ["5", "5", "시간", "y"], ["6", "6", "팀변경", "y"], ["G", "암호변경", "G", "r"],
+    ["7", "7", "", "y"], ["8", "8", "", "y"], ["9", "9", "", "y"], ["F", "총삭제", "F", "r"],
+    ["4", "4", "요금조정", "y"], ["5", "5", "시간조정", "y"], ["6", "6", "팀변경", "y"], ["G", "비밀번호", "G", "r"],
     ["1", "1", "각대", "y"], ["2", "2", "총합계", "y"], ["3", "3", "메모", "y"], ["RESET", "RESET", "", "r big"],
     ["B", "NO", "", "r"], ["0", "0", "", "y"], ["E", "YES", "", "r"],
   ];
@@ -143,7 +143,7 @@
   });
   addEventListener("keyup", (e) => { const k = mapKey(e); if (k) keyUp(k); });
 
-  // ---------- ROOM SWITCH: 18 green keys, 6 per row. The I/O board latches each press (TC4013),
+  // ---------- POINT SWITCH: 18 green keys, 6 per row. The I/O board latches each press (TC4013),
   // so a key toggles its table on/off; the small lamp shows the latched state.
   const room = document.getElementById("room");
   for (let t = 0; t < 18; t++) {

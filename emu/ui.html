@@ -20,7 +20,7 @@
   .monitor { position: relative; z-index: 2; }
   .neck { width: 170px; height: 22px; background: linear-gradient(90deg, #cfc7ad, #ebe5d2 50%, #cfc7ad); position: relative; z-index: 1; }
   .foot { width: 330px; height: 18px; border-radius: 50%; background: radial-gradient(#efe9d6, #cbc3a8); box-shadow: 0 6px 10px #0007; position: relative; z-index: 1; margin-bottom: -12px; }
-  /* controller console (photo: beige case, blue plate, green ROOM SWITCH keys, yellow/red KEY BOARD) */
+  /* controller console (photo: beige case, blue plate, green POINT SWITCH keys, yellow/red KEY BOARD) */
   /* side margin: the tilted deck's lower edge is wider than the box (about 30px each side) */
   .console { width: min(80vw, 1060px); min-width: 860px; margin: 0 36px; perspective: 1800px; }
   .shelf { background: linear-gradient(#f1ebd8, #ddd5bb); border-radius: 16px 16px 0 0; height: 58px; padding: 22px 0 0 30px; box-sizing: border-box;
@@ -32,6 +32,7 @@
   .plate { background: #1fa3e8; border-radius: 10px; padding: 12px 18px 20px; box-shadow: inset 0 0 0 3px #48b8f0, inset 0 0 0 5px #1fa3e8, inset 0 0 0 6px #b9e6fb; }
   .ptitle { color: #123a8c; font: italic bold 15px Arial, sans-serif; border: 2px solid #7fd0f6; border-radius: 16px; padding: 3px 18px; display: inline-block; margin-left: 140px; }
   .ptitle span { font-weight: normal; margin-left: 18px; letter-spacing: .5px; }
+  .tel { color: #123a8c; font: 12px Arial, sans-serif; letter-spacing: 1px; text-align: center; margin: 4px 0 -14px; }
   .sections { display: flex; gap: 40px; align-items: flex-start; justify-content: space-between; margin-top: 10px; }
   .pill { color: #135; font: 11px Arial, sans-serif; letter-spacing: 1px; border: 2px solid #7fd0f6; border-radius: 12px; padding: 1px 14px; display: inline-block; margin: 0 0 8px 60px; }
   #room { display: grid; grid-template-columns: repeat(6, 52px); gap: 10px 10px; }
@@ -39,6 +40,7 @@
   .key { position: relative; border: 1px solid #0006; border-radius: 4px; cursor: pointer; font-family: Arial, sans-serif; color: #333;
          box-shadow: 0 3px 0 #0005, inset 0 1px 0 #fff6; line-height: 1.05; padding: 0; height: 38px; }
   .key b { font-size: 15px; } .key small { display: block; font-size: 9px; color: #6b5300; }
+  .key.y small { border-top: 1px solid #8a6d00; margin: 1px 9px 0; padding-top: 1px; }  /* photo: number, rule, caption */
   .key.y { background: linear-gradient(#f7e04a, #e8c812); }
   .key.r { background: linear-gradient(#ff6a4a, #e8381c); color: #7a1206; } .key.r small { color: #7a1206; }
   .key.r b { font-size: 12px; }
@@ -72,8 +74,9 @@
       <div class="shelf"><div class="badge">▦ SEMI COMPUTER</div></div>
       <div class="deck"><div class="plate">
         <div class="ptitle">SEMI<span>AUTOMATIC Computer System Controller</span></div>
+        <div class="tel">(02)924-3545</div>
         <div class="sections">
-          <div><div class="pill">ROOM SWITCH</div><div id="room"></div></div>
+          <div><div class="pill">POINT SWITCH</div><div id="room"></div></div>
           <div><div class="pill">KEY BOARD</div><div id="pad"></div></div>
         </div>
       </div></div>
@@ -92,9 +95,9 @@
       <p class="help">
         PC 키보드: 숫자, <b>Enter</b>/Y = YES, <b>Esc</b>/N = NO, F, G.<br>
         처음에는 요금이 0000입니다. <b>4</b>(요금조정) → <b>0</b>(보통) → <b>1 5</b> → <b>YES</b>로 10분당 1,500원을 넣으세요.<br>
-        초록 ROOM SWITCH를 누르면 그 테이블이 시작, 다시 누르면 종료되어 시간과 요금이 표시됩니다(켜진 키는 램프가 켜짐).
+        초록 POINT SWITCH를 누르면 그 테이블이 시작, 다시 누르면 종료되어 시간과 요금이 표시됩니다(켜진 키는 램프가 켜짐).
         3분 미만은 기록되지 않으니 "시계 +10분"으로 시간을 보내 보세요.<br>
-        암호가 필요한 메뉴(5 시간, F 종합삭제, G 암호변경)의 기본 암호는 <b>1234</b>. RESET은 CPU 리셋이고, 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
+        암호가 필요한 메뉴(5 시간조정, F 총삭제, G 비밀번호)의 기본 암호는 <b>1234</b>. RESET은 CPU 리셋이고, 요금·기록은 브라우저에 저장됩니다(배터리 백업 RAM).
       </p>
     </div>
   </div>
